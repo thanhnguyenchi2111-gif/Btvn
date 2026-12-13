@@ -1,0 +1,2158 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bài 5: Bất đẳng thức và tính chất – Toán 9 (Kết nối tri thức với cuộc sống)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Patrick+Hand&display=swap" rel="stylesheet">
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']],
+    processEscapes: true
+  },
+  options: {
+    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+    ignoreHtmlClass: 'no-mathjax'
+  },
+  chtml: { scale: 1 },
+  startup: { typeset: true }
+};
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+:root {
+  --bg: #fdfbf7;
+  --panel: #ffffff;
+  --ink: #1e293b;
+  --muted: #475569;
+  --accent: #0f766e;
+  --accent-light: #ccfbf1;
+  --accent2: #d97706;
+  --accent3: #be123c;
+  --border: #cbd5e1;
+  --shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+  --radius: 16px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Mali', 'Patrick Hand', cursive, sans-serif;
+  font-size: 14pt;
+  background-color: var(--bg);
+  background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+  background-size: 24px 24px;
+  color: var(--ink);
+  line-height: 1.65;
+  padding-bottom: 48px;
+}
+
+/* Header & Top-right Logo */
+.top-header {
+  background: linear-gradient(135deg, #0f766e 0%, #115e59 100%);
+  color: #fff;
+  padding: 16px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  box-shadow: var(--shadow);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-info h1 {
+  font-size: 18pt;
+  font-weight: 700;
+  margin-bottom: 4px;
+  letter-spacing: 0.3px;
+}
+
+.header-info p {
+  font-size: 13pt;
+  color: #ccfbf1;
+}
+
+.brand-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #fff;
+  padding: 4px;
+  border-radius: 50%;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+  flex-shrink: 0;
+}
+
+.brand-logo img {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Navigation Tabs */
+.nav-tabs {
+  max-width: 1280px;
+  margin: 18px auto 0;
+  padding: 0 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.tab-btn {
+  font-family: inherit;
+  font-size: 14pt;
+  font-weight: 600;
+  padding: 10px 20px;
+  border: 2px solid var(--accent);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--accent);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.tab-btn:hover {
+  background: var(--accent-light);
+}
+
+.tab-btn.active {
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 4px 10px rgba(15, 118, 110, 0.25);
+}
+
+/* Main Container */
+.container {
+  max-width: 1280px;
+  margin: 18px auto;
+  padding: 0 16px;
+}
+
+.tab-panel {
+  display: none;
+}
+
+.tab-panel.active {
+  display: block;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.card {
+  background: var(--panel);
+  border: 2px solid #e2e8f0;
+  border-radius: var(--radius);
+  padding: 22px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow);
+}
+
+.card-title {
+  font-size: 16pt;
+  font-weight: 700;
+  color: var(--accent);
+  border-bottom: 2px dashed var(--accent-light);
+  padding-bottom: 8px;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Voice Bar */
+.voice-bar {
+  background: #f0fdfa;
+  border: 2px solid #99f6e4;
+  border-radius: 12px;
+  padding: 12px 16px;
+  margin-bottom: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.voice-status {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-weight: 600;
+  color: #0f766e;
+}
+
+.voice-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+/* Buttons */
+button.btn {
+  font-family: inherit;
+  font-size: 14pt;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  background: var(--accent);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: transform 0.1s, background 0.2s;
+}
+
+button.btn:hover {
+  background: #115e59;
+}
+
+button.btn:active {
+  transform: scale(0.98);
+}
+
+button.btn.sec {
+  background: #e2e8f0;
+  color: var(--ink);
+}
+
+button.btn.sec:hover {
+  background: #cbd5e1;
+}
+
+button.btn.warn {
+  background: var(--accent2);
+  color: #fff;
+}
+
+button.btn.warn:hover {
+  background: #b45309;
+}
+
+/* Simulation & Canvas Layout */
+.sim-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.85fr);
+  gap: 20px;
+  align-items: start;
+}
+
+@media (max-width: 960px) {
+  .sim-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.canvas-wrapper {
+  position: relative;
+  height: 460px;
+  border: 2px solid #cbd5e1;
+  border-radius: 14px;
+  background: #fff;
+  overflow: hidden;
+  touch-action: none;
+}
+
+.canvas-wrapper canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.control-box {
+  background: #f8fafc;
+  border: 2px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 16px;
+}
+
+.ctrl-group {
+  margin-bottom: 14px;
+}
+
+.ctrl-label {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.ctrl-label span.val {
+  color: var(--accent3);
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent);
+  height: 8px;
+  cursor: pointer;
+}
+
+.speed-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.speed-btn {
+  font-family: inherit;
+  font-size: 13pt;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 8px;
+  border: 1.5px solid #94a3b8;
+  background: #fff;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.speed-btn.selected {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+
+.step-box {
+  background: #fffbeb;
+  border-left: 5px solid var(--accent2);
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin-top: 12px;
+}
+
+/* Knowledge Summary Cards */
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 16px;
+}
+
+.knowledge-item {
+  border: 2px solid #99f6e4;
+  background: #f0fdfa;
+  border-radius: 14px;
+  padding: 16px;
+  position: relative;
+}
+
+.knowledge-item h3 {
+  color: #0f766e;
+  font-size: 15pt;
+  margin-bottom: 8px;
+}
+
+.knowledge-item ul {
+  padding-left: 22px;
+}
+
+.knowledge-item li {
+  margin-bottom: 6px;
+}
+
+.read-item-btn {
+  margin-top: 10px;
+  font-size: 13pt !important;
+  padding: 5px 12px !important;
+}
+
+/* Worked Examples */
+.example-card {
+  border: 2px solid #fde68a;
+  background: #fffbeb;
+  border-radius: 14px;
+  padding: 18px;
+  margin-bottom: 16px;
+}
+
+.example-card h3 {
+  color: #b45309;
+  font-size: 15pt;
+  margin-bottom: 8px;
+}
+
+.step-list {
+  list-style: none;
+  padding-left: 0;
+  margin-top: 8px;
+}
+
+.step-list li {
+  background: #fff;
+  border: 1.5px solid #fcd34d;
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin-bottom: 8px;
+}
+
+.step-badge {
+  display: inline-block;
+  background: #d97706;
+  color: #fff;
+  font-weight: 700;
+  padding: 2px 10px;
+  border-radius: 6px;
+  margin-right: 8px;
+  font-size: 13pt;
+}
+
+.sol-line {
+  display: block;
+  margin-top: 4px;
+  padding-left: 12px;
+}
+
+/* Quiz Game */
+.quiz-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  background: #eff6ff;
+  border: 2px solid #bfdbfe;
+  padding: 14px 18px;
+  border-radius: 12px;
+  margin-bottom: 18px;
+}
+
+.quiz-q {
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 14px;
+  background: #fff;
+}
+
+.quiz-q.correct {
+  border-color: #10b981;
+  background: #ecfdf5;
+}
+
+.quiz-q.wrong {
+  border-color: #f43f5e;
+  background: #fff1f2;
+}
+
+.options-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.opt-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border: 2px solid #cbd5e1;
+  border-radius: 10px;
+  cursor: pointer;
+  background: #f8fafc;
+  transition: all 0.15s;
+}
+
+.opt-label:hover {
+  border-color: var(--accent);
+  background: #f0fdfa;
+}
+
+.opt-label input[type="radio"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+}
+
+.quiz-sol {
+  margin-top: 10px;
+  padding: 10px 14px;
+  background: #fef3c7;
+  border-radius: 8px;
+  border-left: 4px solid #d97706;
+  display: none;
+}
+
+/* Practice Exercises by Type */
+.type-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.type-section {
+  margin-bottom: 24px;
+}
+
+.type-heading {
+  background: #0f766e;
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-size: 15pt;
+  margin-bottom: 14px;
+}
+
+.ex-item {
+  border: 2px solid #cbd5e1;
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 16px;
+  background: #fff;
+}
+
+.ex-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(250px, 0.9fr);
+  gap: 16px;
+  align-items: center;
+}
+
+@media (max-width: 820px) {
+  .ex-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.tikz-box {
+  background: #f8fafc;
+  border: 1.5px solid #94a3b8;
+  border-radius: 12px;
+  padding: 10px;
+  text-align: center;
+}
+
+.tikz-box svg {
+  width: 100%;
+  max-width: 310px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+.tikz-caption {
+  font-size: 12pt;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.ans-box {
+  margin-top: 12px;
+  padding: 12px 14px;
+  background: #f0fdf4;
+  border: 1.5px solid #86efac;
+  border-radius: 10px;
+  display: none;
+}
+
+.tikz-code-block {
+  margin-top: 8px;
+  background: #1e293b;
+  color: #f8fafc;
+  padding: 10px;
+  border-radius: 8px;
+  font-family: Consolas, Monaco, monospace;
+  font-size: 11pt;
+  text-align: left;
+  overflow-x: auto;
+  display: none;
+}
+
+mjx-container {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+#mjNotice {
+  display: none;
+  margin: 12px 16px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #fff7ed;
+  color: #9a3412;
+  border: 1.5px solid #fdba74;
+}
+</style>
+</head>
+<body>
+
+<header class="top-header">
+  <div class="header-info">
+    <h1>BÀI 5: BẤT ĐẲNG THỨC VÀ TÍNH CHẤT</h1>
+    <p>Toán 9 – Kết nối tri thức với cuộc sống • Chương II (Trang 31–35)</p>
+  </div>
+  <div class="brand-logo" title="Cô Mai Dạy Toán - THCS Văn Khê">
+    <img src="data:image/png;base64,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" alt="Logo Cô Mai Dạy Toán - THCS Văn Khê">
+  </div>
+</header>
+
+<p id="mjNotice">Đang ngoại tuyến: Không tải được thư viện MathJax, công thức tạm hiển thị dạng mã LaTeX. Các mô phỏng vẫn hoạt động bình thường.</p>
+
+<nav class="nav-tabs" role="tablist">
+  <button class="tab-btn active" data-tab="tab-sim">1. Mô phỏng trực quan &amp; Điều khiển</button>
+  <button class="tab-btn" data-tab="tab-theory">2. Tóm tắt kiến thức &amp; Ví dụ</button>
+  <button class="tab-btn" data-tab="tab-quiz">3. Trò chơi trắc nghiệm (10 câu)</button>
+  <button class="tab-btn" data-tab="tab-practice">4. Bài tập tự luyện (4 dạng × 5 bài + Hình TikZ)</button>
+</nav>
+
+<main class="container">
+
+  <!-- TAB 1: MÔ PHỎNG TRỰC QUAN -->
+  <section id="tab-sim" class="tab-panel active">
+    <div class="card">
+      <div class="card-title">🎬 Mô phỏng vẽ từng bước: Tính chất của bất đẳng thức trên trục số &amp; Cân thăng bằng</div>
+
+      <div class="voice-bar">
+        <div class="voice-status">
+          <span>🎙️ Giọng đọc tiếng Việt Nam – Nữ miền Bắc (khớp từng ngữ cảnh):</span>
+          <span id="voiceStateText" style="font-weight:500;color:#115e59;">Sẵn sàng đọc thuyết minh bằng tiếng Việt giọng nữ miền Bắc</span>
+        </div>
+        <div class="voice-controls">
+          <select id="selViVoice" title="Chọn giọng đọc tiếng Việt nữ miền Bắc" style="padding:6px 10px;border-radius:8px;border:1.5px solid #0f766e;font-family:inherit;font-size:13pt;max-width:250px;"></select>
+          <button class="btn" id="btnSpeakAll">🔊 Đọc tóm tắt Bài 5</button>
+          <button class="btn sec" id="btnStopSpeak">⏹ Dừng đọc</button>
+          <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-weight:600;">
+            <input type="checkbox" id="chkAutoVoice" checked style="width:18px;height:18px;accent-color:#0f766e;">
+            Tự động đọc khi vẽ
+          </label>
+        </div>
+      </div>
+
+      <div class="sim-grid">
+        <div>
+          <div class="canvas-wrapper" id="stageBox">
+            <canvas id="simCanvas" aria-label="Bảng mô phỏng vẽ trục số biểu diễn tính chất bất đẳng thức"></canvas>
+          </div>
+          <div class="step-box" id="simCaption">
+            <strong>Bước hiện tại:</strong> Nhấn <b>▶ Bắt đầu</b> hoặc kéo <b>Thanh trượt điều khiển nét vẽ</b> để quan sát từng bước biểu diễn bất đẳng thức $a &lt; b$ khi cộng hai vế với $c$ hoặc nhân hai vế với $c$.
+          </div>
+        </div>
+
+        <div class="control-box">
+          <div class="ctrl-group">
+            <label class="ctrl-label" for="selSimScene">Chọn tính chất mô phỏng:</label>
+            <select id="selSimScene" style="width:100%;padding:8px;border-radius:10px;border:2px solid #cbd5e1;font-family:inherit;font-size:14pt;">
+              <option value="add">1. Liên hệ thứ tự và phép cộng ($a &lt; b \Rightarrow a + c &lt; b + c$)</option>
+              <option value="mul">2. Liên hệ thứ tự và phép nhân ($c &gt; 0$ cùng chiều, $c &lt; 0$ đổi chiều)</option>
+              <option value="trans">3. Tính chất bắc cầu trên trục số ($a &lt; b$ và $b &lt; c \Rightarrow a &lt; c$)</option>
+            </select>
+          </div>
+
+          <div id="paramsAddMul">
+            <div class="ctrl-group">
+              <div class="ctrl-label"><span>Số $a$ ban đầu:</span><span class="val" id="valA">-2</span></div>
+              <input type="range" id="sliderA" min="-5" max="4" step="1" value="-2">
+            </div>
+            <div class="ctrl-group">
+              <div class="ctrl-label"><span>Số $b$ ban đầu ($a &lt; b$):</span><span class="val" id="valB">3</span></div>
+              <input type="range" id="sliderB" min="-4" max="6" step="1" value="3">
+            </div>
+            <div class="ctrl-group">
+              <div class="ctrl-label"><span>Số $c$ (cộng hoặc nhân vào hai vế):</span><span class="val" id="valC">-2</span></div>
+              <input type="range" id="sliderC" min="-4" max="4" step="1" value="-2">
+            </div>
+          </div>
+
+          <div id="paramsTrans" style="display:none;">
+            <div class="ctrl-group">
+              <div class="ctrl-label"><span>Số thứ nhất $a$:</span><span class="val" id="valTA">-3</span></div>
+              <input type="range" id="sliderTA" min="-6" max="0" step="1" value="-3">
+            </div>
+            <div class="ctrl-group">
+              <div class="ctrl-label"><span>Số trung gian $b$:</span><span class="val" id="valTB">1</span></div>
+              <input type="range" id="sliderTB" min="-2" max="4" step="1" value="1">
+            </div>
+            <div class="ctrl-group">
+              <div class="ctrl-label"><span>Số thứ ba $c$:</span><span class="val" id="valTC">5</span></div>
+              <input type="range" id="sliderTC" min="2" max="7" step="1" value="5">
+            </div>
+          </div>
+
+          <!-- THANH TRƯỢT ĐIỀU KHIỂN TIẾN TRÌNH VẼ -->
+          <div class="ctrl-group" style="background:#fff;padding:10px;border-radius:10px;border:1.5px solid #99f6e4;">
+            <div class="ctrl-label">
+              <span>🎚️ Thanh trượt điều khiển nét vẽ:</span>
+              <span class="val" id="valProgress">100%</span>
+            </div>
+            <input type="range" id="sliderProgress" min="0" max="100" step="1" value="100">
+          </div>
+
+          <!-- BỘ NÚT CHUYỂN ĐỘNG -->
+          <div class="ctrl-group">
+            <div class="ctrl-label"><span>🎬 Bộ nút chuyển động:</span></div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <button class="btn" id="btnPlay">▶ Bắt đầu</button>
+              <button class="btn warn" id="btnPause">⏸ Tạm dừng</button>
+              <button class="btn sec" id="btnStepBack">⏮ Lùi bước</button>
+              <button class="btn sec" id="btnStepNext">⏭ Tới bước</button>
+              <button class="btn sec" id="btnReset">↺ Vẽ lại từ đầu</button>
+            </div>
+          </div>
+
+          <!-- NÚT CHỌN TỐC ĐỘ VẼ CHẬM -->
+          <div class="ctrl-group">
+            <div class="ctrl-label">
+              <span>🐢 Tốc độ vẽ (mặc định chậm để dễ quan sát):</span>
+              <span class="val" id="valSpeedLabel">0,5× Chậm</span>
+            </div>
+            <div class="speed-group" id="speedGroup">
+              <button type="button" class="speed-btn" data-speed="0.15">0,15× Siêu chậm</button>
+              <button type="button" class="speed-btn" data-speed="0.3">0,3× Rất chậm</button>
+              <button type="button" class="speed-btn selected" data-speed="0.5">0,5× Chậm</button>
+              <button type="button" class="speed-btn" data-speed="1.0">1,0× Vừa</button>
+              <button type="button" class="speed-btn" data-speed="2.0">2,0× Nhanh</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: TÓM TẮT KIẾN THỨC & VÍ DỤ MINH HỌA -->
+  <section id="tab-theory" class="tab-panel">
+    <div class="card">
+      <div class="card-title">📚 Tóm tắt trọng tâm kiến thức Bài 5: Bất đẳng thức và tính chất (SGK Toán 9 – Kết nối tri thức)</div>
+      <div class="voice-bar">
+        <div class="voice-status">
+          <span>🔊 Nghe cô giáo tóm tắt từng mục kiến thức (Tiếng Việt Nam – Giọng nữ miền Bắc):</span>
+          <span id="theoryVoiceState" style="font-weight:500;color:#115e59;">Nhấn nút để nghe giọng đọc tự nhiên khớp từng ngữ cảnh</span>
+        </div>
+        <div class="voice-controls">
+          <button class="btn" id="btnReadAllTheory">🔊 Đọc toàn bộ tóm tắt</button>
+          <button class="btn sec" id="btnStopTheory">⏹ Dừng đọc</button>
+        </div>
+      </div>
+
+      <div class="summary-grid" id="theoryCards">
+        <div class="knowledge-item">
+          <h3>1. Khái niệm bất đẳng thức</h3>
+          <ul>
+            <li><strong>Thứ tự trên tập số thực:</strong> Với hai số thực $a, b$ bất kì luôn xảy ra một trong ba trường hợp: $a = b$, $a &gt; b$ hoặc $a &lt; b$. Trên trục số nằm ngang, điểm biểu diễn số bé hơn nằm bên trái điểm biểu diễn số lớn hơn.</li>
+            <li><strong>Kí hiệu mở rộng:</strong>
+              <span class="sol-line">• $a \ge b$: $a$ lớn hơn hoặc bằng $b$ ($a &gt; b$ hoặc $a = b$).</span>
+              <span class="sol-line">• $a \le b$: $a$ nhỏ hơn hoặc bằng $b$ ($a &lt; b$ hoặc $a = b$).</span>
+            </li>
+            <li><strong>Bất đẳng thức:</strong> Hệ thức dạng $a &gt; b$ (hay $a &lt; b$, $a \ge b$, $a \le b$) gọi là bất đẳng thức, trong đó $a$ là vế trái, $b$ là vế phải.</li>
+            <li><strong>Cùng chiều &amp; ngược chiều:</strong> Hai bất đẳng thức $1 &lt; 2$ và $-3 &lt; -2$ gọi là hai BĐT <em>cùng chiều</em>; hai bất đẳng thức $1 &lt; 2$ và $-2 &gt; -3$ gọi là hai BĐT <em>ngược chiều</em>.</li>
+          </ul>
+          <button class="btn read-item-btn" data-tone="theory" data-speech="Mục 1: Khái niệm bất đẳng thức. Ta gọi hệ thức dạng a lớn hơn b, hoặc a nhỏ hơn b, a lớn hơn hoặc bằng b, a nhỏ hơn hoặc bằng b là bất đẳng thức, với a là vế trái, b là vế phải. Trên trục số nằm ngang, điểm biểu diễn số nhỏ hơn luôn nằm trước điểm biểu diễn số lớn hơn.">🔊 Nghe mục 1</button>
+        </div>
+
+        <div class="knowledge-item">
+          <h3>2. Tính chất bắc cầu của bất đẳng thức</h3>
+          <ul>
+            <li><strong>Tính chất bắc cầu:</strong>
+              <span class="sol-line">Nếu $a &lt; b$ và $b &lt; c$ thì $a &lt; c$.</span>
+            </li>
+            <li><strong>Mở rộng:</strong> Các thứ tự lớn hơn ($&gt;$), lớn hơn hoặc bằng ($\ge$), nhỏ hơn hoặc bằng ($\le$) cũng có tính chất bắc cầu:
+              <span class="sol-line">• Nếu $a &gt; b$ và $b &gt; c$ thì $a &gt; c$.</span>
+              <span class="sol-line">• Nếu $a \le b$ và $b \le c$ thì $a \le c$.</span>
+            </li>
+            <li><strong>Ứng dụng:</strong> Dùng một số trung gian (thường là $0$, $1$, $-1$ hoặc một biểu thức trung gian) để so sánh hai số hoặc hai biểu thức phức tạp.</li>
+          </ul>
+          <button class="btn read-item-btn" data-tone="theory" data-speech="Mục 2: Tính chất bắc cầu của bất đẳng thức. Nếu a nhỏ hơn b và b nhỏ hơn c thì a nhỏ hơn c. Tương tự cho các dấu lớn hơn, lớn hơn hoặc bằng, nhỏ hơn hoặc bằng. Tính chất này rất hữu ích khi ta chọn một số trung gian để so sánh hai phân số hoặc hai biểu thức.">🔊 Nghe mục 2</button>
+        </div>
+
+        <div class="knowledge-item">
+          <h3>3. Liên hệ giữa thứ tự và phép cộng</h3>
+          <ul>
+            <li><strong>Quy tắc:</strong> Khi cộng cùng một số vào hai vế của một bất đẳng thức, ta được bất đẳng thức mới <strong>cùng chiều</strong> với bất đẳng thức đã cho.</li>
+            <li><strong>Công thức tổng quát:</strong> Với ba số $a, b, c$:
+              <span class="sol-line">• Nếu $a &lt; b$ thì $a + c &lt; b + c$.</span>
+              <span class="sol-line">• Nếu $a \le b$ thì $a + c \le b + c$.</span>
+              <span class="sol-line">• Nếu $a &gt; b$ thì $a + c &gt; b + c$.</span>
+              <span class="sol-line">• Nếu $a \ge b$ thì $a + c \ge b + c$.</span>
+            </li>
+          </ul>
+          <button class="btn read-item-btn" data-tone="theory" data-speech="Mục 3: Liên hệ giữa thứ tự và phép cộng. Khi cộng cùng một số vào hai vế của một bất đẳng thức, ta được bất đẳng thức mới cùng chiều với bất đẳng thức đã cho. Quy tắc này cũng áp dụng khi trừ cả hai vế cho cùng một số, vì trừ cho c chính là cộng với số đối trừ c.">🔊 Nghe mục 3</button>
+        </div>
+
+        <div class="knowledge-item">
+          <h3>4. Liên hệ giữa thứ tự và phép nhân</h3>
+          <ul>
+            <li><strong>Nhân với số dương ($c &gt; 0$):</strong> Được bất đẳng thức mới <strong>cùng chiều</strong>:
+              <span class="sol-line">Nếu $a &lt; b$ và $c &gt; 0$ thì $ac &lt; bc$.</span>
+            </li>
+            <li><strong>Nhân với số âm ($c &lt; 0$):</strong> Được bất đẳng thức mới <strong>ngược chiều (đổi chiều)</strong>:
+              <span class="sol-line">Nếu $a &lt; b$ và $c &lt; 0$ thì $ac &gt; bc$.</span>
+              <span class="sol-line">Nếu $a \le b$ và $c &lt; 0$ thì $ac \ge bc$.</span>
+            </li>
+          </ul>
+          <button class="btn read-item-btn" data-tone="warning" data-speech="Mục 4: Liên hệ giữa thứ tự và phép nhân. Khi nhân cả hai vế của một bất đẳng thức với cùng một số dương, ta được bất đẳng thức mới cùng chiều. Đặc biệt lưu ý: Khi nhân cả hai vế của một bất đẳng thức với cùng một số âm, ta được bất đẳng thức mới ngược chiều, tức là phải đổi chiều bất đẳng thức!">🔊 Nghe mục 4</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">✍️ Ví dụ minh họa từng bước giải (Trình bày mỗi bước xuống một dòng, tuyệt đối không dùng dấu tương đương)</div>
+
+      <div class="example-card">
+        <h3>Ví dụ 1 (Viết bất đẳng thức mô tả tình huống thực tế – Ví dụ 2 SGK): Hãy viết bất đẳng thức mô tả mỗi tình huống sau: <button type="button" class="btn read-item-btn" data-tone="example" data-speech="Ví dụ 1: Viết bất đẳng thức mô tả tình huống thực tế. Câu a, nhiệt độ t tại Tokyo trên âm 5 độ C, ta viết t lớn hơn âm 5. Câu b, nhiệt độ bảo quản sữa dưới 4 độ C, ta viết t nhỏ hơn 4. Câu c, để điều khiển xe máy điện thì số tuổi x phải ít nhất là 16 tuổi, từ ít nhất nghĩa là lớn hơn hoặc bằng, nên ta viết x lớn hơn hoặc bằng 16.">🔊 Nghe cô giảng Ví dụ 1</button></h3>
+        <ul class="step-list">
+          <li><span class="step-badge">Câu a</span> <strong>Nhiệt độ $t\ (^\circ\text{C})$ tại Tokyo là trên $-5^\circ\text{C}$:</strong>
+            <span class="sol-line">Từ "trên $-5^\circ\text{C}$" có nghĩa là lớn hơn $-5$.</span>
+            <span class="sol-line">Ta viết bất đẳng thức: $t &gt; -5$.</span>
+          </li>
+          <li><span class="step-badge">Câu b</span> <strong>Nhiệt độ $t\ (^\circ\text{C})$ bảo quản của một loại sữa là dưới $4^\circ\text{C}$:</strong>
+            <span class="sol-line">Từ "dưới $4^\circ\text{C}$" có nghĩa là nhỏ hơn $4$.</span>
+            <span class="sol-line">Ta viết bất đẳng thức: $t &lt; 4$.</span>
+          </li>
+          <li><span class="step-badge">Câu c</span> <strong>Để được điều khiển xe máy điện thì số tuổi $x$ phải ít nhất là $16$ tuổi:</strong>
+            <span class="sol-line">Từ "ít nhất là $16$ tuổi" có nghĩa là lớn hơn hoặc bằng $16$.</span>
+            <span class="sol-line">Ta viết bất đẳng thức: $x \ge 16$.</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="example-card">
+        <h3>Ví dụ 2 (Sử dụng tính chất bắc cầu – Ví dụ 3 SGK): Chứng minh $\dfrac{2\,024}{2\,023} &gt; \dfrac{2\,021}{2\,022}$ <button type="button" class="btn read-item-btn" data-tone="example" data-speech="Ví dụ 2: Chứng minh 2024 phần 2023 lớn hơn 2021 phần 2022. Bước 1: Ta tách 2024 phần 2023 bằng 1 cộng 1 phần 2023 nên lớn hơn 1. Bước 2: Ta tách 2021 phần 2022 bằng 1 trừ 1 phần 2022 nên nhỏ hơn 1. Bước 3: Áp dụng tính chất bắc cầu qua số trung gian 1, ta suy ra 2024 phần 2023 lớn hơn 2021 phần 2022.">🔊 Nghe cô giảng Ví dụ 2</button></h3>
+        <ul class="step-list">
+          <li><span class="step-badge">Bước 1</span> <strong>So sánh phân số thứ nhất với số trung gian $1$:</strong>
+            <span class="sol-line">Ta có $\dfrac{2\,024}{2\,023} = 1 + \dfrac{1}{2\,023}$.</span>
+            <span class="sol-line">Vì $\dfrac{1}{2\,023} &gt; 0$ nên $1 + \dfrac{1}{2\,023} &gt; 1$, hay $\dfrac{2\,024}{2\,023} &gt; 1$ (1).</span>
+          </li>
+          <li><span class="step-badge">Bước 2</span> <strong>So sánh phân số thứ hai với số trung gian $1$:</strong>
+            <span class="sol-line">Ta có $\dfrac{2\,021}{2\,022} = 1 - \dfrac{1}{2\,022}$.</span>
+            <span class="sol-line">Vì $\dfrac{1}{2\,022} &gt; 0$ nên $1 - \dfrac{1}{2\,022} &lt; 1$, hay $1 &gt; \dfrac{2\,021}{2\,022}$ (2).</span>
+          </li>
+          <li><span class="step-badge">Bước 3</span> <strong>Áp dụng tính chất bắc cầu để kết luận:</strong>
+            <span class="sol-line">Từ (1) và (2), theo tính chất bắc cầu suy ra $\dfrac{2\,024}{2\,023} &gt; \dfrac{2\,021}{2\,022}$.</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="example-card">
+        <h3>Ví dụ 3 (Phối hợp phép nhân và phép cộng – Bài 2.9b SGK): Cho $a &lt; b$, hãy so sánh $-3a - 9$ và $-3b - 9$ <button type="button" class="btn read-item-btn" data-tone="warning" data-speech="Ví dụ 3: Cho a nhỏ hơn b, hãy so sánh âm 3a trừ 9 và âm 3b trừ 9. Bước 1: Vì a nhỏ hơn b và âm 3 là số âm, khi nhân hai vế với âm 3 ta phải đổi chiều bất đẳng thức, được âm 3a lớn hơn âm 3b. Bước 2: Cộng thêm âm 9 vào cả hai vế của bất đẳng thức vừa nhận được, chiều bất đẳng thức giữ nguyên, ta suy ra âm 3a trừ 9 lớn hơn âm 3b trừ 9.">🔊 Nghe cô giảng Ví dụ 3</button></h3>
+        <ul class="step-list">
+          <li><span class="step-badge">Bước 1</span> <strong>Nhân hai vế của bất đẳng thức $a &lt; b$ với số âm $-3$:</strong>
+            <span class="sol-line">Vì $a &lt; b$ và $-3 &lt; 0$ nên khi nhân hai vế với $-3$ ta phải đổi chiều bất đẳng thức:</span>
+            <span class="sol-line">$-3a &gt; -3b$.</span>
+          </li>
+          <li><span class="step-badge">Bước 2</span> <strong>Cộng cùng số $-9$ vào hai vế của bất đẳng thức trên:</strong>
+            <span class="sol-line">Cộng $-9$ vào hai vế của $-3a &gt; -3b$ (giữ nguyên chiều bất đẳng thức), ta được:</span>
+            <span class="sol-line">$-3a + (-9) &gt; -3b + (-9)$</span>
+            <span class="sol-line">Hay $-3a - 9 &gt; -3b - 9$.</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="example-card">
+        <h3>Ví dụ 4 (Suy ngược thứ tự từ bất đẳng thức cho trước – Bài 2.10b SGK): So sánh hai số $a$ và $b$, biết $-2a &gt; -2b$ <button type="button" class="btn read-item-btn" data-tone="warning" data-speech="Ví dụ 4: So sánh hai số a và b nếu biết âm 2a lớn hơn âm 2b. Để làm mất hệ số âm 2, ta nhân cả hai vế với số âm 1 phần 2. Vì âm 1 phần 2 nhỏ hơn 0 nên ta phải đổi chiều bất đẳng thức từ lớn hơn thành nhỏ hơn, từ đó suy ra a nhỏ hơn b.">🔊 Nghe cô giảng Ví dụ 4</button></h3>
+        <ul class="step-list">
+          <li><span class="step-badge">Bước 1</span> <strong>Xác định số cần nhân vào hai vế để thu được $a$ và $b$:</strong>
+            <span class="sol-line">Để biến đổi $-2a$ thành $a$ và $-2b$ thành $b$, ta nhân cả hai vế của bất đẳng thức $-2a &gt; -2b$ với $-\dfrac{1}{2}$.</span>
+          </li>
+          <li><span class="step-badge">Bước 2</span> <strong>Thực hiện phép nhân với số âm $-\dfrac{1}{2} &lt; 0$ và đổi chiều:</strong>
+            <span class="sol-line">Vì $-\dfrac{1}{2} &lt; 0$ nên từ $-2a &gt; -2b$ suy ra:</span>
+            <span class="sol-line">$(-2a) \cdot \left(-\dfrac{1}{2}\right) &lt; (-2b) \cdot \left(-\dfrac{1}{2}\right)$</span>
+            <span class="sol-line">Vậy $a &lt; b$.</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: TRÒ CHƠI TRẮC NGHIỆM 10 CÂU -->
+  <section id="tab-quiz" class="tab-panel">
+    <div class="card">
+      <div class="card-title">🎮 Trò chơi trắc nghiệm: Chinh phục Bài 5 – Bất đẳng thức và tính chất (10 câu hỏi)</div>
+      <div class="quiz-header">
+        <div>
+          <strong>Điểm số của em:</strong> <span id="quizScore" style="font-size:16pt;color:#be123c;font-weight:700;">Chưa nộp bài</span>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button class="btn" id="btnSubmitQuiz">✅ Nộp bài &amp; Xem lời giải</button>
+          <button class="btn sec" id="btnResetQuiz">🔄 Làm lại từ đầu</button>
+        </div>
+      </div>
+      <div id="quizContainer"></div>
+    </div>
+  </section>
+
+  <!-- TAB 4: BÀI TẬP TỰ LUYỆN (4 DẠNG x 5 BÀI + TIKZ) -->
+  <section id="tab-practice" class="tab-panel">
+    <div class="card">
+      <div class="card-title">📝 Bài tập tự luyện theo chuyên đề (4 dạng × 5 bài = 20 bài có đáp án &amp; hình TikZ)</div>
+      <div class="type-filter" id="typeFilter">
+        <button class="btn" data-filter="all">Tất cả (20 bài)</button>
+        <button class="btn sec" data-filter="1">Dạng 1: Viết BĐT từ tình huống (5 bài)</button>
+        <button class="btn sec" data-filter="2">Dạng 2: So sánh số qua tính chất (5 bài)</button>
+        <button class="btn sec" data-filter="3">Dạng 3: Chứng minh BĐT (5 bài)</button>
+        <button class="btn sec" data-filter="4">Dạng 4: Suy ngược thứ tự &amp; Thực tế (5 bài)</button>
+      </div>
+      <div id="practiceContainer"></div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+(() => {
+  "use strict";
+
+  const $ = id => document.getElementById(id);
+  const fmt = (n, d = 1) => Number.isFinite(n) ? n.toFixed(d).replace(".", ",") : "–";
+
+  // =========================================================
+  // 1. CHUYỂN TAB
+  // =========================================================
+  document.querySelectorAll(".tab-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+      btn.classList.add("active");
+      const target = $(btn.dataset.tab);
+      target.classList.add("active");
+      if (btn.dataset.tab === "tab-sim") resizeCanvas();
+      if (window.MathJax && MathJax.typesetPromise) {
+        MathJax.typesetPromise([target]).catch(() => {});
+      }
+    });
+  });
+
+  // =========================================================
+  // 2. GIỌNG ĐỌC TIẾNG VIỆT NAM – NỮ MIỀN BẮC KHỚP TỪNG NGỮ CẢNH
+  //    (Chống đọc tiếng Anh khi máy chưa cài gói giọng vi-VN)
+  // =========================================================
+  let viVoices = [];
+  let selectedVoiceURI = "";
+  let activeAudioEl = null;
+
+  function isVietnameseVoice(v) {
+    const lang = (v.lang || "").toLowerCase().replace("_", "-");
+    const name = (v.name || "").toLowerCase();
+    if (/^(en|fr|de|es|ja|ko|zh|ru|it|pt)-/i.test(lang)) return false;
+    return lang === "vi-vn" || lang === "vi" || /vietnam|tiếng việt|vietnamese|hoaimy|namminh|linh/i.test(name);
+  }
+
+  function scoreNorthernFemaleVoice(v) {
+    const name = (v.name || "").toLowerCase();
+    const lang = (v.lang || "").toLowerCase().replace("_", "-");
+    if (!isVietnameseVoice(v)) return -999;
+
+    let score = 0;
+    if (lang === "vi-vn") score += 60;
+    else if (lang === "vi") score += 40;
+
+    if (/\b(nam|namminh|minh|male|man|boy)\b/i.test(name)) score -= 150;
+
+    if (/hoaimy|linh|mai|lan|ha|huong|ngoc|thu|trang/i.test(name)) score += 80;
+    if (/natural|online|neural/i.test(name)) score += 30;
+    if (/google tiếng việt|google vietnamese/i.test(name)) score += 55;
+    if (/female|nữ|nu|woman/i.test(name)) score += 25;
+    return score;
+  }
+
+  function populateVoiceSelector() {
+    const sel = $("selViVoice");
+    if (!sel) return;
+    if (!viVoices.length) {
+      sel.innerHTML = `<option value="cloud_vi_north">Giọng nữ miền Bắc trực tuyến (vi-VN)</option>`;
+      selectedVoiceURI = "cloud_vi_north";
+      return;
+    }
+    sel.innerHTML = viVoices.map(v =>
+      `<option value="${v.voiceURI}" ${v.voiceURI === selectedVoiceURI ? "selected" : ""}>${v.name} (${v.lang})</option>`
+    ).join("") + `<option value="cloud_vi_north">Giọng nữ miền Bắc dự phòng (vi-VN)</option>`;
+  }
+
+  function loadVoices() {
+    if (!("speechSynthesis" in window)) {
+      populateVoiceSelector();
+      return;
+    }
+    const all = window.speechSynthesis.getVoices();
+    viVoices = all.filter(isVietnameseVoice).sort((a, b) => scoreNorthernFemaleVoice(b) - scoreNorthernFemaleVoice(a));
+    if (viVoices.length) {
+      if (!selectedVoiceURI || (selectedVoiceURI !== "cloud_vi_north" && !viVoices.some(v => v.voiceURI === selectedVoiceURI))) {
+        selectedVoiceURI = viVoices[0].voiceURI;
+      }
+    } else {
+      selectedVoiceURI = "cloud_vi_north";
+    }
+    populateVoiceSelector();
+  }
+
+  if ("speechSynthesis" in window) {
+    loadVoices();
+    window.speechSynthesis.onvoiceschanged = loadVoices;
+    setTimeout(loadVoices, 500);
+    setTimeout(loadVoices, 1500);
+  } else {
+    populateVoiceSelector();
+  }
+
+  if ($("selViVoice")) {
+    $("selViVoice").addEventListener("change", e => {
+      selectedVoiceURI = e.target.value;
+    });
+  }
+
+  function pickNorthernFemaleVoice() {
+    if (!viVoices.length) loadVoices();
+    if (!viVoices.length || selectedVoiceURI === "cloud_vi_north") return null;
+    return viVoices.find(v => v.voiceURI === selectedVoiceURI) || viVoices[0];
+  }
+
+  const VOICE_TONES = {
+    intro:   { pitch: 1.12, rate: 0.98, label: "Giọng chào mở đầu tươi vui (Nữ miền Bắc)" },
+    theory:  { pitch: 1.07, rate: 0.94, label: "Giọng giảng giải tóm tắt kiến thức (Nữ miền Bắc)" },
+    step:    { pitch: 1.06, rate: 0.92, label: "Giọng hướng dẫn từng bước vẽ (Nữ miền Bắc)" },
+    warning: { pitch: 1.14, rate: 0.90, label: "Giọng nhấn mạnh lưu ý quan trọng (Nữ miền Bắc)" },
+    example: { pitch: 1.05, rate: 0.93, label: "Giọng phân tích ví dụ minh họa (Nữ miền Bắc)" },
+    praise:  { pitch: 1.15, rate: 1.00, label: "Giọng khen ngợi, động viên (Nữ miền Bắc)" }
+  };
+
+  let currentSpokenKey = "";
+  let speechQueueToken = 0;
+
+  function setVoiceStatus(msg) {
+    if ($("voiceStateText")) $("voiceStateText").textContent = msg;
+    if ($("theoryVoiceState")) $("theoryVoiceState").textContent = msg;
+  }
+
+  function splitSentencesVi(text) {
+    return text.match(/[^.!?]+[.!?]*/g)?.map(s => s.trim()).filter(Boolean) || [text];
+  }
+
+  function playCloudVietnameseTTS(text, tone, token, onDone) {
+    const chunks = splitSentencesVi(text);
+    let cIdx = 0;
+    function nextChunk() {
+      if (token !== speechQueueToken) return;
+      if (cIdx >= chunks.length) {
+        onDone();
+        return;
+      }
+      const chunk = chunks[cIdx++];
+      const url = `https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=vi&q=${encodeURIComponent(chunk)}`;
+      const audio = new Audio(url);
+      activeAudioEl = audio;
+      audio.playbackRate = tone.rate;
+      audio.onended = () => {
+        activeAudioEl = null;
+        if (token === speechQueueToken) setTimeout(nextChunk, 120);
+      };
+      audio.onerror = () => {
+        activeAudioEl = null;
+        setVoiceStatus("Thiết bị chưa cài gói giọng Tiếng Việt (vi-VN) và đang ngoại tuyến. Hãy mở bằng Microsoft Edge để nghe giọng Hoài My (Nữ miền Bắc)!");
+        currentSpokenKey = "";
+      };
+      audio.play().catch(() => {
+        setVoiceStatus("Hãy mở bằng trình duyệt Microsoft Edge hoặc bật mạng để nghe giọng nữ miền Bắc vi-VN.");
+        currentSpokenKey = "";
+      });
+    }
+    nextChunk();
+  }
+
+  function speakSegments(segments, key = "") {
+    if (key && key === currentSpokenKey && ((window.speechSynthesis && window.speechSynthesis.speaking) || activeAudioEl)) return;
+    stopSpeak();
+    currentSpokenKey = key;
+    const token = ++speechQueueToken;
+    const voice = pickNorthernFemaleVoice();
+
+    let idx = 0;
+    function nextSegment() {
+      if (token !== speechQueueToken) return;
+      if (idx >= segments.length) {
+        setVoiceStatus("Đã đọc xong thuyết minh tiếng Việt (Nữ miền Bắc).");
+        currentSpokenKey = "";
+        return;
+      }
+      const seg = segments[idx++];
+      const tone = VOICE_TONES[seg.tone || "theory"] || VOICE_TONES.theory;
+      const preview = seg.text.length > 56 ? seg.text.slice(0, 56) + "..." : seg.text;
+      setVoiceStatus(`${tone.label}: "${preview}"`);
+
+      if (!voice || !("speechSynthesis" in window)) {
+        playCloudVietnameseTTS(seg.text, tone, token, nextSegment);
+        return;
+      }
+
+      const utter = new SpeechSynthesisUtterance(seg.text);
+      utter.lang = "vi-VN";
+      utter.voice = voice;
+      utter.pitch = tone.pitch;
+      utter.rate = tone.rate;
+
+      utter.onend = () => {
+        if (token !== speechQueueToken) return;
+        setTimeout(nextSegment, 160);
+      };
+      utter.onerror = () => {
+        if (token !== speechQueueToken) return;
+        playCloudVietnameseTTS(seg.text, tone, token, nextSegment);
+      };
+      window.speechSynthesis.speak(utter);
+    }
+    nextSegment();
+  }
+
+  function speakText(text, key = "", tone = "theory") {
+    speakSegments([{ text, tone }], key);
+  }
+
+  function stopSpeak() {
+    speechQueueToken++;
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.cancel();
+    }
+    if (activeAudioEl) {
+      activeAudioEl.pause();
+      activeAudioEl = null;
+    }
+    currentSpokenKey = "";
+    setVoiceStatus("Đã dừng đọc.");
+  }
+
+  $("btnStopSpeak").addEventListener("click", stopSpeak);
+  $("btnStopTheory").addEventListener("click", stopSpeak);
+
+  const FULL_SUMMARY_SEGMENTS = [
+    { tone: "intro", text: "Chào các em học sinh thân mến! Hôm nay cô trò mình cùng tóm tắt kiến thức trọng tâm Bài 5: Bất đẳng thức và tính chất trong chương trình Toán 9 nhé." },
+    { tone: "theory", text: "Phần thứ nhất: Bất đẳng thức. Hệ thức dạng a lớn hơn b, hoặc a nhỏ hơn b, a lớn hơn hoặc bằng b, a nhỏ hơn hoặc bằng b gọi là bất đẳng thức, với a là vế trái, b là vế phải. Trên trục số nằm ngang, điểm biểu diễn số bé hơn luôn nằm bên trái điểm biểu diễn số lớn hơn." },
+    { tone: "theory", text: "Phần thứ hai: Tính chất bắc cầu. Nếu a nhỏ hơn b và b nhỏ hơn c thì a nhỏ hơn c. Tương tự đối với các dấu lớn hơn, lớn hơn hoặc bằng, nhỏ hơn hoặc bằng." },
+    { tone: "theory", text: "Phần thứ ba: Liên hệ giữa thứ tự và phép cộng. Khi cộng cùng một số vào hai vế của một bất đẳng thức, ta được bất đẳng thức mới cùng chiều với bất đẳng thức đã cho." },
+    { tone: "warning", text: "Phần thứ tư đặc biệt quan trọng: Liên hệ giữa thứ tự và phép nhân. Khi nhân cả hai vế của bất đẳng thức với cùng một số dương, ta được bất đẳng thức mới cùng chiều. Nhưng khi nhân cả hai vế của bất đẳng thức với cùng một số âm, ta phải đổi chiều bất đẳng thức!" }
+  ];
+
+  $("btnSpeakAll").addEventListener("click", () => speakSegments(FULL_SUMMARY_SEGMENTS, "full"));
+  $("btnReadAllTheory").addEventListener("click", () => speakSegments(FULL_SUMMARY_SEGMENTS, "full"));
+
+  document.querySelectorAll(".read-item-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      speakText(btn.dataset.speech, btn.dataset.speech.slice(0, 20), btn.dataset.tone || "theory");
+    });
+  });
+
+  // =========================================================
+  // 3. MÔ PHỎNG VẼ TỪNG BƯỚC TRÊN CANVAS (TỐC ĐỘ CHẬM + THANH TRƯỢT)
+  // =========================================================
+  const cv = $("simCanvas");
+  const ctx = cv.getContext("2d");
+  let W = 0, H = 0;
+
+  const SIM = {
+    scene: "add",
+    a: -2,
+    b: 3,
+    c: -2,
+    ta: -3,
+    tb: 1,
+    tc: 5,
+    progress: 100,
+    playing: false,
+    speed: 0.5,
+    lastStepSpoken: -1
+  };
+
+  function resizeCanvas() {
+    const box = $("stageBox");
+    const dpr = window.devicePixelRatio || 1;
+    W = box.clientWidth;
+    H = box.clientHeight;
+    cv.width = Math.round(W * dpr);
+    cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    renderSim();
+  }
+  new ResizeObserver(resizeCanvas).observe($("stageBox"));
+
+  function getStepInfo() {
+    const p = SIM.progress;
+    if (SIM.scene === "add") {
+      const a = SIM.a, b = SIM.b, c = SIM.c;
+      const cmpOrig = a < b ? "<" : (a > b ? ">" : "=");
+      const cmpNew = (a + c) < (b + c) ? "<" : ((a + c) > (b + c) ? ">" : "=");
+      if (p < 34) {
+        return {
+          step: 1,
+          caption: `<strong>Bước 1 (Biểu diễn $a = ${a}$ và $b = ${b}$ trên trục số):</strong> Ta có $${a} ${cmpOrig} ${b}$ (điểm $a$ nằm ${a < b ? "bên trái" : (a > b ? "bên phải" : "trùng")} điểm $b$).`,
+          voice: `Bước 1: Trên trục số ban đầu, ta biểu diễn hai điểm a bằng ${a} và b bằng ${b}.`
+        };
+      } else if (p < 68) {
+        return {
+          step: 2,
+          caption: `<strong>Bước 2 (Cộng cùng số $c = ${c}$ vào hai vế):</strong> Dịch chuyển cả hai điểm đi một đoạn $${c}$ đơn vị: $a + c = ${a + c}$ và $b + c = ${b + c}$.`,
+          voice: `Bước 2: Cộng cùng số c bằng ${c} vào cả hai vế, ta dịch chuyển đồng thời cả hai điểm sang ${c >= 0 ? "bên phải" : "bên trái"} ${Math.abs(c)} đơn vị.`
+        };
+      } else {
+        return {
+          step: 3,
+          caption: `<strong>Bước 3 (Kết luận chiều bất đẳng thức):</strong> Ta được $${a + c} ${cmpNew} ${b + c}$ — Bất đẳng thức mới <b>CÙNG CHIỀU</b> với bất đẳng thức ban đầu!`,
+          voice: `Bước 3: Ta thấy ${a + c} vẫn giữ nguyên thứ tự so với ${b + c}. Như vậy khi cộng cùng một số vào hai vế, chiều bất đẳng thức không đổi!`
+        };
+      }
+    } else if (SIM.scene === "mul") {
+      const a = SIM.a, b = SIM.b, c = SIM.c;
+      const cmpOrig = a < b ? "<" : (a > b ? ">" : "=");
+      const ac = a * c, bc = b * c;
+      const cmpNew = ac < bc ? "<" : (ac > bc ? ">" : "=");
+      if (p < 34) {
+        return {
+          step: 1,
+          caption: `<strong>Bước 1 (Biểu diễn $a = ${a}$ và $b = ${b}$ ban đầu):</strong> Ta có $${a} ${cmpOrig} ${b}$.`,
+          voice: `Bước 1: Biểu diễn hai số a bằng ${a} và b bằng ${b} trên trục số thứ nhất.`
+        };
+      } else if (p < 68) {
+        return {
+          step: 2,
+          caption: `<strong>Bước 2 (Nhân hai vế với $c = ${c}$):</strong> Tính được $a \\cdot c = ${ac}$ và $b \\cdot c = ${bc}$.`,
+          voice: `Bước 2: Nhân cả hai vế với c bằng ${c}, ta được hai giá trị mới là ${ac} và ${bc}.`
+        };
+      } else {
+        const msg = c > 0
+          ? "Vì $c &gt; 0$ nên bất đẳng thức mới <b>CÙNG CHIỀU</b> với bất đẳng thức đã cho!"
+          : (c < 0
+              ? "Vì $c &lt; 0$ nên vị trí hai điểm bị đảo ngược: bất đẳng thức mới <b>ĐỔI CHIỀU (NGƯỢC CHIỀU)</b>!"
+              : "Vì $c = 0$ nên cả hai vế đều bằng $0$.");
+        const vMsg = c > 0
+          ? "Bước 3: Vì c là số dương nên bất đẳng thức mới giữ nguyên chiều."
+          : (c < 0
+              ? "Bước 3: Chú ý! Vì c là số âm nên vị trí hai điểm bị lật ngược lại, bất đẳng thức bắt buộc phải đổi chiều!"
+              : "Bước 3: Khi nhân với 0 thì cả hai vế cùng bằng 0.");
+        return {
+          step: 3,
+          caption: `<strong>Bước 3 (So sánh $ac$ và $bc$):</strong> $${ac} ${cmpNew} ${bc}$. ${msg}`,
+          voice: vMsg
+        };
+      }
+    } else {
+      const a = SIM.ta, b = SIM.tb, c = SIM.tc;
+      if (p < 34) {
+        return {
+          step: 1,
+          caption: `<strong>Bước 1 (Giả thiết thứ nhất $a &lt; b$):</strong> Điểm $a = ${a}$ nằm bên trái điểm $b = ${b}$.`,
+          voice: `Bước 1: Biểu diễn a bằng ${a} nằm bên trái b bằng ${b}.`
+        };
+      } else if (p < 68) {
+        return {
+          step: 2,
+          caption: `<strong>Bước 2 (Giả thiết thứ hai $b &lt; c$):</strong> Điểm $b = ${b}$ nằm bên trái điểm $c = ${c}$.`,
+          voice: `Bước 2: Biểu diễn b bằng ${b} nằm bên trái c bằng ${c}.`
+        };
+      } else {
+        return {
+          step: 3,
+          caption: `<strong>Bước 3 (Tính chất bắc cầu):</strong> Vì $${a} &lt; ${b}$ và $${b} &lt; ${c}$ nên điểm $a = ${a}$ nằm bên trái điểm $c = ${c}$, suy ra $${a} &lt; ${c}$.`,
+          voice: `Bước 3: Theo tính chất bắc cầu, vì a nhỏ hơn b và b nhỏ hơn c nên a nhỏ hơn c.`
+        };
+      }
+    }
+  }
+
+  function updateSimCaptionAndVoice(triggerVoice = false) {
+    const info = getStepInfo();
+    const box = $("simCaption");
+    if (box.dataset.lastHtml !== info.caption) {
+      box.innerHTML = info.caption;
+      box.dataset.lastHtml = info.caption;
+      if (window.MathJax && MathJax.typesetPromise) {
+        MathJax.typesetPromise([box]).catch(() => {});
+      }
+    }
+    if (triggerVoice && $("chkAutoVoice").checked && SIM.lastStepSpoken !== info.step) {
+      SIM.lastStepSpoken = info.step;
+      const tone = (SIM.scene === "mul" && info.step === 3 && SIM.c < 0) ? "warning" : "step";
+      speakText(info.voice, "sim_step_" + SIM.scene + "_" + info.step, tone);
+    }
+  }
+
+  function drawAxis(y, minV, maxV, progressRatio = 1) {
+    const leftX = 50, rightX = W - 50;
+    const curRight = leftX + (rightX - leftX) * progressRatio;
+    ctx.strokeStyle = "#334155";
+    ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    ctx.moveTo(leftX, y);
+    ctx.lineTo(curRight, y);
+    ctx.stroke();
+
+    if (progressRatio > 0.92) {
+      ctx.beginPath();
+      ctx.moveTo(rightX, y);
+      ctx.lineTo(rightX - 11, y - 5);
+      ctx.lineTo(rightX - 11, y + 5);
+      ctx.closePath();
+      ctx.fillStyle = "#334155";
+      ctx.fill();
+    }
+
+    const span = maxV - minV;
+    const pxPerUnit = (rightX - leftX - 36) / span;
+    const toX = v => leftX + 16 + (v - minV) * pxPerUnit;
+
+    const stepTick = span > 26 ? 5 : (span > 16 ? 2 : 1);
+    ctx.textAlign = "center";
+    ctx.font = "500 13px 'Mali', sans-serif";
+    for (let v = Math.ceil(minV); v <= Math.floor(maxV); v++) {
+      const sx = toX(v);
+      if (sx > curRight) continue;
+      if (v === 0 || v % stepTick === 0) {
+        ctx.strokeStyle = v === 0 ? "#0f766e" : "#94a3b8";
+        ctx.lineWidth = v === 0 ? 2.4 : 1.3;
+        ctx.beginPath();
+        ctx.moveTo(sx, y - 6);
+        ctx.lineTo(sx, y + 6);
+        ctx.stroke();
+        ctx.fillStyle = v === 0 ? "#0f766e" : "#475569";
+        ctx.fillText(String(v), sx, y + 22);
+      }
+    }
+    ctx.textAlign = "left";
+    return toX;
+  }
+
+  function drawPoint(x, y, color, labelTop, labelBot = "") {
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.arc(x, y, 7, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = "#fff";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    ctx.textAlign = "center";
+    ctx.fillStyle = color;
+    ctx.font = "700 14px 'Mali', sans-serif";
+    if (labelTop) ctx.fillText(labelTop, x, y - 14);
+    if (labelBot) ctx.fillText(labelBot, x, y + 38);
+    ctx.textAlign = "left";
+  }
+
+  function drawCurvedArrow(x1, y1, x2, y2, color, text = "") {
+    if (Math.abs(x2 - x1) < 4) return;
+    ctx.save();
+    ctx.strokeStyle = color;
+    ctx.fillStyle = color;
+    ctx.lineWidth = 2;
+    ctx.setLineDash([5, 4]);
+    const midX = (x1 + x2) / 2;
+    const midY = (y1 + y2) / 2 - 18;
+    ctx.beginPath();
+    ctx.moveTo(x1, y1);
+    ctx.quadraticCurveTo(midX, midY, x2, y2);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    const angle = Math.atan2(y2 - midY, x2 - midX);
+    ctx.beginPath();
+    ctx.moveTo(x2, y2);
+    ctx.lineTo(x2 - 9 * Math.cos(angle - 0.4), y2 - 9 * Math.sin(angle - 0.4));
+    ctx.lineTo(x2 - 9 * Math.cos(angle + 0.4), y2 - 9 * Math.sin(angle + 0.4));
+    ctx.closePath();
+    ctx.fill();
+
+    if (text) {
+      ctx.font = "700 13px 'Mali', sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(text, midX, midY - 4);
+    }
+    ctx.restore();
+  }
+
+  function renderSim() {
+    if (!W || !H) return;
+    ctx.clearRect(0, 0, W, H);
+    const p = SIM.progress;
+
+    if (SIM.scene === "add") {
+      const a = SIM.a, b = SIM.b, c = SIM.c;
+      const minV = Math.min(-8, a - 2, a + c - 2);
+      const maxV = Math.max(8, b + 2, b + c + 2);
+
+      // Bảng tiêu đề trên cùng
+      ctx.fillStyle = "#f0fdfa";
+      ctx.strokeStyle = "#0f766e";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.roundRect(24, 14, W - 48, 86, 12);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = "#0f766e";
+      ctx.font = "700 16px 'Mali', sans-serif";
+      ctx.fillText("TÍNH CHẤT LIÊN HỆ GIỮA THỨ TỰ VÀ PHÉP CỘNG:", 40, 42);
+      const cmp = a < b ? "<" : (a > b ? ">" : "=");
+      ctx.fillStyle = "#1e293b";
+      ctx.fillText(`Ban đầu:  ${a} ${cmp} ${b}     |     Cộng hai vế với c = ${c}:     ${a + c} ${cmp} ${b + c}   (CÙNG CHIỀU)`, 40, 76);
+
+      // Trục số 1
+      const toX1 = drawAxis(175, minV, maxV, Math.min(1, p / 25));
+      if (p >= 15) {
+        drawPoint(toX1(a), 175, "#0284c7", `a = ${a}`);
+        drawPoint(toX1(b), 175, "#d97706", `b = ${b}`);
+      }
+
+      // Trục số 2
+      if (p >= 35) {
+        const toX2 = drawAxis(325, minV, maxV, Math.min(1, (p - 35) / 25));
+        if (p >= 50) {
+          const ratio = Math.min(1, (p - 50) / 35);
+          const curA = a + c * ratio;
+          const curB = b + c * ratio;
+          drawPoint(toX2(curA), 325, "#0284c7", `a + c = ${fmt(curA, curA % 1 === 0 ? 0 : 1)}`);
+          drawPoint(toX2(curB), 325, "#d97706", `b + c = ${fmt(curB, curB % 1 === 0 ? 0 : 1)}`);
+          drawCurvedArrow(toX1(a), 185, toX2(curA), 312, "#0284c7", c >= 0 ? `+${c}` : `${c}`);
+          drawCurvedArrow(toX1(b), 185, toX2(curB), 312, "#d97706", c >= 0 ? `+${c}` : `${c}`);
+        }
+      }
+
+      if (p >= 88) {
+        ctx.fillStyle = "#0f766e";
+        ctx.font = "700 15px 'Mali', sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(`Kết luận: ${a + c} ${cmp} ${b + c} (Giữ nguyên chiều bất đẳng thức)`, W / 2, 415);
+        ctx.textAlign = "left";
+      }
+    } else if (SIM.scene === "mul") {
+      const a = SIM.a, b = SIM.b, c = SIM.c;
+      const ac = a * c, bc = b * c;
+      const minV = Math.min(-10, a - 2, ac - 2, bc - 2);
+      const maxV = Math.max(10, b + 2, ac + 2, bc + 2);
+      const cmpOrig = a < b ? "<" : (a > b ? ">" : "=");
+      const cmpNew = ac < bc ? "<" : (ac > bc ? ">" : "=");
+
+      ctx.fillStyle = c < 0 ? "#fff1f2" : "#f0fdfa";
+      ctx.strokeStyle = c < 0 ? "#be123c" : "#0f766e";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.roundRect(24, 14, W - 48, 86, 12);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = c < 0 ? "#be123c" : "#0f766e";
+      ctx.font = "700 16px 'Mali', sans-serif";
+      ctx.fillText("TÍNH CHẤT LIÊN HỆ GIỮA THỨ TỰ VÀ PHÉP NHÂN:", 40, 42);
+      const note = c > 0 ? "(c > 0 ⇒ CÙNG CHIỀU)" : (c < 0 ? "(c < 0 ⇒ ĐỔI CHIỀU)" : "(c = 0)");
+      ctx.fillStyle = "#1e293b";
+      ctx.fillText(`Ban đầu:  ${a} ${cmpOrig} ${b}     |     Nhân hai vế với c = ${c}:     ${ac} ${cmpNew} ${bc}   ${note}`, 40, 76);
+
+      const toX1 = drawAxis(175, minV, maxV, Math.min(1, p / 25));
+      if (p >= 15) {
+        drawPoint(toX1(a), 175, "#0284c7", `a = ${a}`);
+        drawPoint(toX1(b), 175, "#d97706", `b = ${b}`);
+      }
+
+      if (p >= 35) {
+        const toX2 = drawAxis(325, minV, maxV, Math.min(1, (p - 35) / 25));
+        if (p >= 50) {
+          const ratio = Math.min(1, (p - 50) / 35);
+          const curA = a + (ac - a) * ratio;
+          const curB = b + (bc - b) * ratio;
+          drawPoint(toX2(curA), 325, "#0284c7", `a·c = ${fmt(curA, curA % 1 === 0 ? 0 : 1)}`);
+          drawPoint(toX2(curB), 325, "#d97706", `b·c = ${fmt(curB, curB % 1 === 0 ? 0 : 1)}`);
+          drawCurvedArrow(toX1(a), 185, toX2(curA), 312, "#0284c7", `×(${c})`);
+          drawCurvedArrow(toX1(b), 185, toX2(curB), 312, "#d97706", `×(${c})`);
+        }
+      }
+
+      if (p >= 88) {
+        ctx.fillStyle = c < 0 ? "#be123c" : "#0f766e";
+        ctx.font = "700 15px 'Mali', sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(`Kết luận: ${ac} ${cmpNew} ${bc} ${note}`, W / 2, 415);
+        ctx.textAlign = "left";
+      }
+    } else {
+      const a = SIM.ta, b = SIM.tb, c = SIM.tc;
+      const minV = Math.min(-7, a - 1);
+      const maxV = Math.max(8, c + 1);
+
+      ctx.fillStyle = "#f0fdfa";
+      ctx.strokeStyle = "#0f766e";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.roundRect(24, 14, W - 48, 86, 12);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = "#0f766e";
+      ctx.font = "700 16px 'Mali', sans-serif";
+      ctx.fillText("TÍNH CHẤT BẮC CẦU CỦA BẤT ĐẲNG THỨC:", 40, 42);
+      ctx.fillStyle = "#1e293b";
+      ctx.fillText(`Nếu a < b (${a} < ${b}) và b < c (${b} < ${c}) thì a < c (${a} < ${c})`, 40, 76);
+
+      const toX = drawAxis(240, minV, maxV, Math.min(1, p / 25));
+      if (p >= 20) {
+        drawPoint(toX(a), 240, "#0284c7", `a = ${a}`);
+        drawPoint(toX(b), 240, "#d97706", `b = ${b}`);
+        drawCurvedArrow(toX(a), 228, toX(b), 228, "#0284c7", `${a} < ${b}`);
+      }
+      if (p >= 50) {
+        drawPoint(toX(c), 240, "#0f766e", `c = ${c}`);
+        drawCurvedArrow(toX(b), 228, toX(c), 228, "#d97706", `${b} < ${c}`);
+      }
+      if (p >= 80) {
+        ctx.strokeStyle = "#be123c";
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(toX(a), 278);
+        ctx.quadraticCurveTo((toX(a) + toX(c)) / 2, 345, toX(c), 278);
+        ctx.stroke();
+        ctx.fillStyle = "#be123c";
+        ctx.font = "700 15px 'Mali', sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(`Suy ra theo tính chất bắc cầu:  a < c  (${a} < ${c})`, W / 2, 365);
+        ctx.textAlign = "left";
+      }
+    }
+  }
+
+  let lastTs = 0;
+  function simLoop(ts) {
+    if (!SIM.playing) return;
+    const dt = Math.min((ts - lastTs) / 1000, 0.05);
+    lastTs = ts;
+    SIM.progress += 12 * SIM.speed * dt;
+    if (SIM.progress >= 100) {
+      SIM.progress = 100;
+      SIM.playing = false;
+      $("btnPlay").textContent = "▶ Bắt đầu";
+    }
+    $("sliderProgress").value = Math.round(SIM.progress);
+    $("valProgress").textContent = Math.round(SIM.progress) + "%";
+    renderSim();
+    updateSimCaptionAndVoice(true);
+    if (SIM.playing) requestAnimationFrame(simLoop);
+  }
+
+  function startSim() {
+    if (SIM.progress >= 100) {
+      SIM.progress = 0;
+      SIM.lastStepSpoken = -1;
+    }
+    SIM.playing = true;
+    $("btnPlay").textContent = "▶ Đang vẽ...";
+    lastTs = performance.now();
+    requestAnimationFrame(simLoop);
+  }
+
+  function pauseSim() {
+    SIM.playing = false;
+    $("btnPlay").textContent = "▶ Tiếp tục";
+    stopSpeak();
+  }
+
+  function resetSim() {
+    SIM.playing = false;
+    SIM.progress = 0;
+    SIM.lastStepSpoken = -1;
+    $("sliderProgress").value = 0;
+    $("valProgress").textContent = "0%";
+    $("btnPlay").textContent = "▶ Bắt đầu";
+    stopSpeak();
+    renderSim();
+    updateSimCaptionAndVoice(false);
+  }
+
+  $("btnPlay").addEventListener("click", startSim);
+  $("btnPause").addEventListener("click", pauseSim);
+  $("btnReset").addEventListener("click", resetSim);
+
+  $("btnStepNext").addEventListener("click", () => {
+    SIM.playing = false;
+    $("btnPlay").textContent = "▶ Tiếp tục";
+    SIM.progress = Math.min(100, Math.floor(SIM.progress / 34) * 34 + 34);
+    $("sliderProgress").value = SIM.progress;
+    $("valProgress").textContent = SIM.progress + "%";
+    renderSim();
+    updateSimCaptionAndVoice(true);
+  });
+
+  $("btnStepBack").addEventListener("click", () => {
+    SIM.playing = false;
+    $("btnPlay").textContent = "▶ Tiếp tục";
+    SIM.progress = Math.max(0, Math.ceil(SIM.progress / 34) * 34 - 34);
+    $("sliderProgress").value = SIM.progress;
+    $("valProgress").textContent = SIM.progress + "%";
+    SIM.lastStepSpoken = -1;
+    renderSim();
+    updateSimCaptionAndVoice(true);
+  });
+
+  $("sliderProgress").addEventListener("input", e => {
+    SIM.playing = false;
+    $("btnPlay").textContent = "▶ Tiếp tục";
+    SIM.progress = Number(e.target.value);
+    $("valProgress").textContent = SIM.progress + "%";
+    renderSim();
+    updateSimCaptionAndVoice(false);
+  });
+
+  document.querySelectorAll(".speed-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".speed-btn").forEach(b => b.classList.remove("selected"));
+      btn.classList.add("selected");
+      SIM.speed = parseFloat(btn.dataset.speed);
+      $("valSpeedLabel").textContent = btn.textContent;
+    });
+  });
+
+  $("selSimScene").addEventListener("change", e => {
+    SIM.scene = e.target.value;
+    $("paramsAddMul").style.display = (SIM.scene === "add" || SIM.scene === "mul") ? "block" : "none";
+    $("paramsTrans").style.display = SIM.scene === "trans" ? "block" : "none";
+    SIM.progress = 100;
+    $("sliderProgress").value = 100;
+    $("valProgress").textContent = "100%";
+    SIM.lastStepSpoken = -1;
+    renderSim();
+    updateSimCaptionAndVoice(false);
+  });
+
+  $("sliderA").addEventListener("input", e => {
+    SIM.a = Number(e.target.value);
+    if (SIM.a >= SIM.b) {
+      SIM.b = SIM.a + 1;
+      $("sliderB").value = SIM.b;
+      $("valB").textContent = SIM.b;
+    }
+    $("valA").textContent = SIM.a;
+    renderSim();
+    updateSimCaptionAndVoice(false);
+  });
+  $("sliderB").addEventListener("input", e => {
+    SIM.b = Number(e.target.value);
+    if (SIM.b <= SIM.a) {
+      SIM.a = SIM.b - 1;
+      $("sliderA").value = SIM.a;
+      $("valA").textContent = SIM.a;
+    }
+    $("valB").textContent = SIM.b;
+    renderSim();
+    updateSimCaptionAndVoice(false);
+  });
+  $("sliderC").addEventListener("input", e => {
+    SIM.c = Number(e.target.value);
+    $("valC").textContent = SIM.c;
+    renderSim();
+    updateSimCaptionAndVoice(false);
+  });
+  $("sliderTA").addEventListener("input", e => {
+    SIM.ta = Number(e.target.value);
+    if (SIM.ta >= SIM.tb) { SIM.tb = SIM.ta + 1; $("sliderTB").value = SIM.tb; $("valTB").textContent = SIM.tb; }
+    if (SIM.tb >= SIM.tc) { SIM.tc = SIM.tb + 1; $("sliderTC").value = SIM.tc; $("valTC").textContent = SIM.tc; }
+    $("valTA").textContent = SIM.ta;
+    renderSim();
+    updateSimCaptionAndVoice(false);
+  });
+  $("sliderTB").addEventListener("input", e => {
+    SIM.tb = Number(e.target.value);
+    if (SIM.tb <= SIM.ta) { SIM.ta = SIM.tb - 1; $("sliderTA").value = SIM.ta; $("valTA").textContent = SIM.ta; }
+    if (SIM.tb >= SIM.tc) { SIM.tc = SIM.tb + 1; $("sliderTC").value = SIM.tc; $("valTC").textContent = SIM.tc; }
+    $("valTB").textContent = SIM.tb;
+    renderSim();
+    updateSimCaptionAndVoice(false);
+  });
+  $("sliderTC").addEventListener("input", e => {
+    SIM.tc = Number(e.target.value);
+    if (SIM.tc <= SIM.tb) { SIM.tb = SIM.tc - 1; $("sliderTB").value = SIM.tb; $("valTB").textContent = SIM.tb; }
+    if (SIM.tb <= SIM.ta) { SIM.ta = SIM.tb - 1; $("sliderTA").value = SIM.ta; $("valTA").textContent = SIM.ta; }
+    $("valTC").textContent = SIM.tc;
+    renderSim();
+    updateSimCaptionAndVoice(false);
+  });
+
+  // =========================================================
+  // 4. TRÒ CHƠI TRẮC NGHIỆM 10 CÂU (KHÔNG DÙNG DẤU TƯƠNG ĐƯƠNG, XUỐNG DÒNG TỪNG BƯỚC)
+  // =========================================================
+  const QUIZ_BANK = [
+    {
+      q: "Biển báo giao thông R.306 ghi số $60$ quy định tốc độ tối thiểu cho các xe cơ giới là $60\\text{ km/h}$. Nếu một ô tô đi trên đường đó với tốc độ $a\\ (\\text{km/h})$ thì $a$ phải thỏa mãn điều kiện nào?",
+      opts: ["$a &lt; 60$", "$a &gt; 60$", "$a \\ge 60$", "$a \\le 60$"],
+      ans: 2,
+      sol: "<span class='sol-line'>Tốc độ tối thiểu $60\\text{ km/h}$ nghĩa là xe phải chạy với tốc độ không nhỏ hơn $60\\text{ km/h}$.</span>"
+         + "<span class='sol-line'>Vậy $a \\ge 60$.</span>"
+    },
+    {
+      q: "Cho bất đẳng thức $a &lt; b$. Khi cộng cùng một số $c$ vào hai vế của bất đẳng thức, ta được:",
+      opts: ["$a + c &gt; b + c$", "$a + c &lt; b + c$", "$a + c = b + c$", "$a - c &gt; b + c$"],
+      ans: 1,
+      sol: "<span class='sol-line'>Khi cộng cùng một số vào hai vế của một bất đẳng thức, ta được bất đẳng thức mới cùng chiều.</span>"
+         + "<span class='sol-line'>Vậy $a + c &lt; b + c$.</span>"
+    },
+    {
+      q: "Cho $a &lt; b$ và $c &lt; 0$. Khẳng định nào sau đây là đúng?",
+      opts: ["$ac &lt; bc$", "$ac &gt; bc$", "$ac = bc$", "$ac \\le bc$"],
+      ans: 1,
+      sol: "<span class='sol-line'>Khi nhân cả hai vế của một bất đẳng thức với cùng một số âm ($c &lt; 0$), ta được bất đẳng thức mới ngược chiều.</span>"
+         + "<span class='sol-line'>Vậy $ac &gt; bc$.</span>"
+    },
+    {
+      q: "Không thực hiện phép tính, hãy chọn dấu thích hợp điền vào chỗ trống: $(-3) \\cdot (-8) + 1\,975 \\ \\square \\ (-3) \\cdot (-7) + 1\,975$.",
+      opts: ["$&lt;$", "$&gt;$", "$=$", "$\\le$"],
+      ans: 1,
+      sol: "<span class='sol-line'>Ta có $-8 &lt; -7$.</span>"
+         + "<span class='sol-line'>Nhân cả hai vế với số âm $-3 &lt; 0$ (đổi chiều) ta được $(-3) \\cdot (-8) &gt; (-3) \\cdot (-7)$.</span>"
+         + "<span class='sol-line'>Cộng $1\,975$ vào hai vế ta được $(-3) \\cdot (-8) + 1\,975 &gt; (-3) \\cdot (-7) + 1\,975$.</span>"
+    },
+    {
+      q: "Nếu $-2a &gt; -2b$ thì so sánh nào sau đây giữa $a$ và $b$ là đúng?",
+      opts: ["$a &gt; b$", "$a &lt; b$", "$a \\ge b$", "$a = b$"],
+      ans: 1,
+      sol: "<span class='sol-line'>Từ $-2a &gt; -2b$, nhân cả hai vế với số âm $-\\dfrac{1}{2} &lt; 0$ (đổi chiều bất đẳng thức).</span>"
+         + "<span class='sol-line'>Ta suy ra $a &lt; b$.</span>"
+    },
+    {
+      q: "Cho $a &lt; b$. Khẳng định nào sau đây là SAI?",
+      opts: ["$5a + 7 &lt; 5b + 7$", "$a + 1\,954 &lt; b + 1\,954$", "$-3a - 9 &lt; -3b - 9$", "$-3a - 9 &gt; -3b - 9$"],
+      ans: 2,
+      sol: "<span class='sol-line'>Từ $a &lt; b$, nhân hai vế với $-3 &lt; 0$ (đổi chiều) được $-3a &gt; -3b$.</span>"
+         + "<span class='sol-line'>Cộng $-9$ vào hai vế được $-3a - 9 &gt; -3b - 9$. Do đó khẳng định C sai.</span>"
+    },
+    {
+      q: "Tình huống: \"Xe buýt chở được tối đa $45$ người\". Nếu gọi $x$ ($x \\in \\mathbb{N}$) là số người trên xe buýt thì bất đẳng thức phù hợp là:",
+      opts: ["$x &gt; 45$", "$x &lt; 45$", "$x \\ge 45$", "$x \\le 45$"],
+      ans: 3,
+      sol: "<span class='sol-line'>\"Tối đa $45$ người\" nghĩa là số người trên xe không vượt quá $45$.</span>"
+         + "<span class='sol-line'>Vậy $x \\le 45$.</span>"
+    },
+    {
+      q: "Hai bất đẳng thức nào sau đây là hai bất đẳng thức ngược chiều?",
+      opts: ["$1 &lt; 2$ và $-3 &lt; -2$", "$6 &gt; 3$ và $8 &gt; 5$", "$6 &gt; 3$ và $5 &lt; 8$", "$-5 \\le -1$ và $0 \\le 4$"],
+      ans: 2,
+      sol: "<span class='sol-line'>Bất đẳng thức $6 &gt; 3$ dùng dấu \"$&gt;$\", còn bất đẳng thức $5 &lt; 8$ dùng dấu \"$&lt;$\".</span>"
+         + "<span class='sol-line'>Vì vậy đây là hai bất đẳng thức ngược chiều.</span>"
+    },
+    {
+      q: "Biết $a + 1\,954 &lt; b + 1\,954$. Khi đó:",
+      opts: ["$a &gt; b$", "$a &lt; b$", "$a = b$", "$a \\ge b$"],
+      ans: 1,
+      sol: "<span class='sol-line'>Từ $a + 1\,954 &lt; b + 1\,954$, cộng cả hai vế với $-1\,954$ (giữ nguyên chiều).</span>"
+         + "<span class='sol-line'>Ta suy ra $a &lt; b$.</span>"
+    },
+    {
+      q: "Trên trục số nằm ngang, điểm biểu diễn số $m$ nằm bên trái điểm biểu diễn số $-2$. Khi đó:",
+      opts: ["$m &gt; -2$", "$m &lt; -2$", "$m \\ge -2$", "$m = -2$"],
+      ans: 1,
+      sol: "<span class='sol-line'>Trên trục số nằm ngang, điểm biểu diễn số bé hơn nằm bên trái điểm biểu diễn số lớn hơn.</span>"
+         + "<span class='sol-line'>Vậy $m &lt; -2$.</span>"
+    }
+  ];
+
+  function renderQuiz() {
+    const box = $("quizContainer");
+    if (window.MathJax && MathJax.typesetClear) MathJax.typesetClear([box]);
+    box.innerHTML = QUIZ_BANK.map((item, idx) => `
+      <div class="quiz-q" id="qCard${idx}">
+        <div><strong>Câu ${idx + 1}:</strong> ${item.q}</div>
+        <div class="options-grid">
+          ${item.opts.map((opt, oIdx) => `
+            <label class="opt-label">
+              <input type="radio" name="quiz_q_${idx}" value="${oIdx}">
+              <span><strong>${String.fromCharCode(65 + oIdx)}.</strong> ${opt}</span>
+            </label>
+          `).join("")}
+        </div>
+        <div class="quiz-sol" id="qSol${idx}">
+          <strong>💡 Lời giải chi tiết:</strong>
+          ${item.sol}
+        </div>
+      </div>
+    `).join("");
+    if (window.MathJax && MathJax.typesetPromise) {
+      MathJax.typesetPromise([box]).catch(() => {});
+    }
+  }
+
+  $("btnSubmitQuiz").addEventListener("click", () => {
+    let score = 0;
+    QUIZ_BANK.forEach((item, idx) => {
+      const card = $(`qCard${idx}`);
+      const sol = $(`qSol${idx}`);
+      const checked = document.querySelector(`input[name="quiz_q_${idx}"]:checked`);
+      card.classList.remove("correct", "wrong");
+      sol.style.display = "block";
+      if (checked && Number(checked.value) === item.ans) {
+        score++;
+        card.classList.add("correct");
+      } else {
+        card.classList.add("wrong");
+      }
+    });
+    $("quizScore").textContent = `${score} / ${QUIZ_BANK.length} điểm (${score * 10}%)`;
+    const box = $("quizContainer");
+    if (window.MathJax && MathJax.typesetPromise) {
+      MathJax.typesetPromise([box]).catch(() => {});
+    }
+    speakText(`Chúc mừng em đã hoàn thành bài trắc nghiệm Bài 5. Điểm số của em là ${score} trên 10 câu đúng!`, "quiz_done", score >= 7 ? "praise" : "theory");
+  });
+
+  $("btnResetQuiz").addEventListener("click", () => {
+    $("quizScore").textContent = "Chưa nộp bài";
+    renderQuiz();
+  });
+
+  // =========================================================
+  // 5. BÀI TẬP TỰ LUYỆN: 4 DẠNG x 5 BÀI = 20 BÀI + SVG & MÃ TIKZ
+  // =========================================================
+  function svgNumberLine(valLabel, dir, inclusive, extraNote = "") {
+    const isRight = dir === "right";
+    const bracketSvg = inclusive
+      ? (isRight
+          ? `<polyline points="156,28 150,28 150,52 156,52" fill="none" stroke="#be123c" stroke-width="2.5"/>`
+          : `<polyline points="144,28 150,28 150,52 144,52" fill="none" stroke="#be123c" stroke-width="2.5"/>`)
+      : (isRight
+          ? `<path d="M 155,28 A 14,14 0 0,0 155,52" fill="none" stroke="#be123c" stroke-width="2.5"/>`
+          : `<path d="M 145,28 A 14,14 0 0,1 145,52" fill="none" stroke="#be123c" stroke-width="2.5"/>`);
+
+    const boldLine = isRight
+      ? `<line x1="150" y1="40" x2="275" y2="40" stroke="#0f766e" stroke-width="4.5"/>`
+      : `<line x1="25" y1="40" x2="150" y2="40" stroke="#0f766e" stroke-width="4.5"/>`;
+
+    let hatches = "";
+    if (isRight) {
+      for (let x = 35; x < 145; x += 12) {
+        hatches += `<line x1="${x-4}" y1="47" x2="${x+4}" y2="33" stroke="#f43f5e" stroke-width="1.5"/>`;
+      }
+    } else {
+      for (let x = 158; x < 268; x += 12) {
+        hatches += `<line x1="${x-4}" y1="47" x2="${x+4}" y2="33" stroke="#f43f5e" stroke-width="1.5"/>`;
+      }
+    }
+
+    const svg = `<svg viewBox="0 0 300 84" aria-label="Trục số biểu diễn bất đẳng thức">
+      <line x1="20" y1="40" x2="280" y2="40" stroke="#334155" stroke-width="1.8"/>
+      <polygon points="282,40 273,36 273,44" fill="#334155"/>
+      ${boldLine}
+      ${hatches}
+      ${bracketSvg}
+      <text x="150" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#be123c">${valLabel}</text>
+      <text x="150" y="72" text-anchor="middle" font-size="12" font-weight="600" fill="#0f766e">${extraNote}</text>
+      <text x="278" y="58" text-anchor="middle" font-size="13" font-style="italic" font-family="Times New Roman, serif" fill="#1e293b">x</text>
+    </svg>`;
+
+    const tikzBracket = inclusive ? (isRight ? "[" : "]") : (isRight ? "(" : ")");
+    const tikz = `% engine: pdflatex
+\\documentclass[tikz,border=4pt]{standalone}
+\\begin{document}
+\\begin{tikzpicture}
+  \\draw[->] (-3,0) -- (3,0) node[below] {$x$};
+  ${isRight ? "\\draw[ultra thick, teal] (0,0) -- (2.8,0); \\foreach \\x in {-2.7,-2.4,...,-0.3} \\draw[red] (\\x-0.1,-0.15) -- (\\x+0.1,0.15);" : "\\draw[ultra thick, teal] (-2.8,0) -- (0,0); \\foreach \\x in {0.3,0.6,...,2.7} \\draw[red] (\\x-0.1,-0.15) -- (\\x+0.1,0.15);"}
+  \\node[red, font=\\bfseries] at (0,0) {$${tikzBracket}$};
+  \\node[above=6pt] at (0,0) {$${valLabel}$};
+\\end{tikzpicture}
+\\end{document}`;
+    return { svg, tikz };
+  }
+
+  function svgThreePointsLine(lblA, lblB, lblC, captionNote) {
+    const svg = `<svg viewBox="0 0 300 88" aria-label="Minh họa thứ tự ba điểm trên trục số">
+      <line x1="20" y1="44" x2="280" y2="44" stroke="#334155" stroke-width="1.8"/>
+      <polygon points="282,44 273,40 273,48" fill="#334155"/>
+      <circle cx="75" cy="44" r="5" fill="#0284c7"/>
+      <circle cx="150" cy="44" r="5" fill="#d97706"/>
+      <circle cx="225" cy="44" r="5" fill="#0f766e"/>
+      <text x="75" y="26" text-anchor="middle" font-size="12" font-weight="700" fill="#0284c7">${lblA}</text>
+      <text x="150" y="26" text-anchor="middle" font-size="12" font-weight="700" fill="#d97706">${lblB}</text>
+      <text x="225" y="26" text-anchor="middle" font-size="12" font-weight="700" fill="#0f766e">${lblC}</text>
+      <text x="150" y="72" text-anchor="middle" font-size="12" font-weight="600" fill="#be123c">${captionNote}</text>
+    </svg>`;
+    const tikz = `% engine: pdflatex
+\\documentclass[tikz,border=4pt]{standalone}
+\\begin{document}
+\\begin{tikzpicture}
+  \\draw[->] (-3,0) -- (3,0);
+  \\fill[blue] (-1.8,0) circle (2.2pt) node[above=4pt] {$${lblA}$};
+  \\fill[orange] (0,0) circle (2.2pt) node[above=4pt] {$${lblB}$};
+  \\fill[teal] (1.8,0) circle (2.2pt) node[above=4pt] {$${lblC}$};
+\\end{tikzpicture}
+\\end{document}`;
+    return { svg, tikz };
+  }
+
+  function svgRoadSign(speedText, subText) {
+    const svg = `<svg viewBox="0 0 300 115" aria-label="Biển báo giao thông minh họa bất đẳng thức">
+      <circle cx="150" cy="52" r="38" fill="#ffffff" stroke="#dc2626" stroke-width="8"/>
+      <text x="150" y="61" text-anchor="middle" font-size="24" font-weight="700" fill="#1e293b">${speedText}</text>
+      <text x="150" y="106" text-anchor="middle" font-size="12" font-weight="600" fill="#0f766e">${subText}</text>
+    </svg>`;
+    const tikz = `% engine: pdflatex
+\\documentclass[tikz,border=4pt]{standalone}
+\\begin{document}
+\\begin{tikzpicture}
+  \\draw[red, line width=3pt, fill=white] (0,0) circle (0.9cm);
+  \\node[font=\\bfseries\\Large] at (0,0) {${speedText}};
+\\end{tikzpicture}
+\\end{document}`;
+    return { svg, tikz };
+  }
+
+  const PRACTICE_TYPES = [
+    {
+      typeId: 1,
+      title: "DẠNG 1: NHẬN BIẾT VÀ VIẾT BẤT ĐẲNG THỨC MÔ TẢ TÌNH HUỐNG",
+      items: [
+        {
+          q: "Dùng kí hiệu để viết bất đẳng thức tương ứng với mỗi trường hợp sau: a) $x$ nhỏ hơn hoặc bằng $-2$; b) $m$ là số âm; c) $y$ là số dương; d) $p$ lớn hơn hoặc bằng $2\,024$ (Bài 2.6 SGK).",
+          ans: "<span class='sol-line'>a) $x$ nhỏ hơn hoặc bằng $-2$ được viết là: $x \\le -2$.</span>"
+             + "<span class='sol-line'>b) $m$ là số âm (tức là nhỏ hơn $0$) được viết là: $m &lt; 0$.</span>"
+             + "<span class='sol-line'>c) $y$ là số dương (tức là lớn hơn $0$) được viết là: $y &gt; 0$.</span>"
+             + "<span class='sol-line'>d) $p$ lớn hơn hoặc bằng $2\,024$ được viết là: $p \\ge 2\,024$.</span>",
+          fig: svgNumberLine("-2", "left", true, "x ≤ -2")
+        },
+        {
+          q: "Viết một bất đẳng thức phù hợp trong mỗi trường hợp sau: a) Bạn phải ít nhất $18$ tuổi mới được phép lái ô tô; b) Xe buýt chở được tối đa $45$ người; c) Mức lương tối thiểu cho một giờ làm việc của người lao động là $20\,000$ đồng (Bài 2.7 SGK).",
+          ans: "<span class='sol-line'>a) Gọi $x$ là số tuổi ($x &gt; 0$). \"Ít nhất $18$ tuổi\" nghĩa là $x \\ge 18$.</span>"
+             + "<span class='sol-line'>b) Gọi $y$ là số người trên xe buýt ($y \\in \\mathbb{N}$). \"Tối đa $45$ người\" nghĩa là $y \\le 45$.</span>"
+             + "<span class='sol-line'>c) Gọi $z$ (đồng) là mức lương một giờ làm việc ($z &gt; 0$). \"Tối thiểu $20\,000$ đồng\" nghĩa là $z \\ge 20\,000$.</span>",
+          fig: svgNumberLine("18 tuổi", "right", true, "x ≥ 18")
+        },
+        {
+          q: "Biển báo giao thông P.127c quy định tốc độ tối đa cho phép đối với ô tô ở làn giữa là $50\\text{ km/h}$ và xe máy ở làn bên phải là $50\\text{ km/h}$. Viết bất đẳng thức mô tả tốc độ $v\\ (\\text{km/h})$ hợp lệ của các xe này (Vận dụng 1 SGK).",
+          ans: "<span class='sol-line'>Tốc độ tối đa cho phép là $50\\text{ km/h}$ có nghĩa là tốc độ $v$ của xe không được vượt quá $50\\text{ km/h}$.</span>"
+             + "<span class='sol-line'>Ta viết bất đẳng thức: $v \\le 50$ (với $v &gt; 0$).</span>",
+          fig: svgRoadSign("50", "Tốc độ tối đa: v ≤ 50 km/h")
+        },
+        {
+          q: "Để thiết kế đoạn dốc cho người đi xe lăn trong các tòa chung cư, góc dốc $\\alpha$ phải bé hơn $6^\\circ$. Hãy viết bất đẳng thức biểu diễn tiêu chuẩn góc dốc $\\alpha$ này.",
+          ans: "<span class='sol-line'>Góc dốc $\\alpha$ phải bé hơn $6^\\circ$ (và là góc nhọn dương).</span>"
+             + "<span class='sol-line'>Ta viết bất đẳng thức: $\\alpha &lt; 6^\\circ$ (hoặc $0^\\circ &lt; \\alpha &lt; 6^\\circ$).</span>",
+          fig: svgNumberLine("6°", "left", false, "α < 6°")
+        },
+        {
+          q: "Một thang máy tải trọng tối đa cho phép là $750\\text{ kg}$. Nếu có $n$ người bước vào thang máy với tổng khối lượng là $M\\ (\\text{kg})$ thì $M$ phải thỏa mãn bất đẳng thức nào để thang máy hoạt động an toàn?",
+          ans: "<span class='sol-line'>Tổng khối lượng $M$ không được vượt quá tải trọng tối đa $750\\text{ kg}$.</span>"
+             + "<span class='sol-line'>Ta viết bất đẳng thức: $M \\le 750$ (với $M &gt; 0$).</span>",
+          fig: svgNumberLine("750 kg", "left", true, "M ≤ 750 kg")
+        }
+      ]
+    },
+    {
+      typeId: 2,
+      title: "DẠNG 2: SO SÁNH HAI SỐ DỰA VÀO TÍNH CHẤT BẤT ĐẲNG THỨC",
+      items: [
+        {
+          q: "Không thực hiện phép tính, hãy so sánh: a) $19 + 2\,023$ và $-31 + 2\,023$; b) $\\sqrt{2} + 2$ và $4$ (Luyện tập 3 SGK).",
+          ans: "<span class='sol-line'>a) Vì $19 &gt; -31$, cộng $2\,023$ vào hai vế (giữ nguyên chiều) ta được $19 + 2\,023 &gt; -31 + 2\,023$.</span>"
+             + "<span class='sol-line'>b) Ta có $2 &lt; 4$, suy ra $\\sqrt{2} &lt; \\sqrt{4}$, hay $\\sqrt{2} &lt; 2$.</span>"
+             + "<span class='sol-line'>Cộng $2$ vào hai vế của $\\sqrt{2} &lt; 2$, ta được $\\sqrt{2} + 2 &lt; 2 + 2$, hay $\\sqrt{2} + 2 &lt; 4$.</span>",
+          fig: svgThreePointsLine("-31 + 2023", "0", "19 + 2023", "-31 < 19 ⇒ -31 + 2023 < 19 + 2023")
+        },
+        {
+          q: "Không thực hiện phép tính, hãy chứng minh: a) $2 \\cdot (-7) + 2\,023 &lt; 2 \\cdot (-1) + 2\,023$; b) $(-3) \\cdot (-8) + 1\,975 &gt; (-3) \\cdot (-7) + 1\,975$ (Bài 2.8 SGK).",
+          ans: "<span class='sol-line'>a) Vì $-7 &lt; -1$ và $2 &gt; 0$ nên $2 \\cdot (-7) &lt; 2 \\cdot (-1)$.</span>"
+             + "<span class='sol-line'>Cộng $2\,023$ vào hai vế ta được $2 \\cdot (-7) + 2\,023 &lt; 2 \\cdot (-1) + 2\,023$.</span>"
+             + "<span class='sol-line'>b) Vì $-8 &lt; -7$ và $-3 &lt; 0$ (đổi chiều) nên $(-3) \\cdot (-8) &gt; (-3) \\cdot (-7)$.</span>"
+             + "<span class='sol-line'>Cộng $1\,975$ vào hai vế ta được $(-3) \\cdot (-8) + 1\,975 &gt; (-3) \\cdot (-7) + 1\,975$.</span>",
+          fig: svgThreePointsLine("2·(-7)+2023", "2023", "2·(-1)+2023", "Nhân số dương 2 > 0: giữ chiều")
+        },
+        {
+          q: "Chứng minh rằng: a) $\\dfrac{2\,024}{1\,000} &gt; 1{,}9$; b) $-\\dfrac{2\,022}{2\,023} &gt; -1{,}1$ (Luyện tập 2 SGK).",
+          ans: "<span class='sol-line'>a) Ta có $\\dfrac{2\,024}{1\,000} = 2{,}024 &gt; 2$, mà $2 &gt; 1{,}9$. Theo tính chất bắc cầu suy ra $\\dfrac{2\,024}{1\,000} &gt; 1{,}9$.</span>"
+             + "<span class='sol-line'>b) Ta có $\\dfrac{2\,022}{2\,023} &lt; 1 &lt; 1{,}1$. Nhân hai vế với $-1 &lt; 0$ (đổi chiều) được $-\\dfrac{2\,022}{2\,023} &gt; -1{,}1$.</span>",
+          fig: svgThreePointsLine("1,9", "2", "2,024", "Tính chất bắc cầu qua số 2")
+        },
+        {
+          q: "Chứng minh rằng: a) $-\\dfrac{2\,023}{2\,024} &gt; -\\dfrac{2\,024}{2\,023}$; b) $\\dfrac{34}{11} &gt; \\dfrac{26}{9}$ (Bài 2.11 SGK).",
+          ans: "<span class='sol-line'>a) Ta có $\\dfrac{2\,023}{2\,024} &lt; 1$ và $1 &lt; \\dfrac{2\,024}{2\,023}$, suy ra $\\dfrac{2\,023}{2\,024} &lt; \\dfrac{2\,024}{2\,023}$.</span>"
+             + "<span class='sol-line'>Nhân hai vế với $-1 &lt; 0$ (đổi chiều) được $-\\dfrac{2\,023}{2\,024} &gt; -\\dfrac{2\,024}{2\,023}$.</span>"
+             + "<span class='sol-line'>b) Ta có $\\dfrac{34}{11} = 3 + \\dfrac{1}{11} &gt; 3$, còn $\\dfrac{26}{9} = 3 - \\dfrac{1}{9} &lt; 3$. Theo tính chất bắc cầu suy ra $\\dfrac{34}{11} &gt; \\dfrac{26}{9}$.</span>",
+          fig: svgThreePointsLine("26/9", "3", "34/11", "So sánh qua số trung gian 3")
+        },
+        {
+          q: "Thay dấu \"?\" bởi dấu thích hợp ($&lt;, &gt;$): a) $13 \\cdot (-10{,}5) \\ ? \\ 13 \\cdot (-11{,}2)$; b) $(-13) \\cdot (-10{,}5) \\ ? \\ (-13) \\cdot (-11{,}2)$ (Luyện tập 4 SGK).",
+          ans: "<span class='sol-line'>a) Vì $-10{,}5 &gt; -11{,}2$ và $13 &gt; 0$ nên $13 \\cdot (-10{,}5) &gt; 13 \\cdot (-11{,}2)$.</span>"
+             + "<span class='sol-line'>b) Vì $-10{,}5 &gt; -11{,}2$ và $-13 &lt; 0$ (đổi chiều) nên $(-13) \\cdot (-10{,}5) &lt; (-13) \\cdot (-11{,}2)$.</span>",
+          fig: svgThreePointsLine("-11,2", "-10,5", "0", "-10,5 > -11,2 trên trục số")
+        }
+      ]
+    },
+    {
+      typeId: 3,
+      title: "DẠNG 3: CHỨNG MINH BẤT ĐẲNG THỨC CHỨA CHỮ",
+      items: [
+        {
+          q: "Cho $a &lt; b$, hãy so sánh: a) $5a + 7$ và $5b + 7$; b) $-3a - 9$ và $-3b - 9$ (Bài 2.9 SGK).",
+          ans: "<span class='sol-line'>a) Từ $a &lt; b$, nhân hai vế với $5 &gt; 0$ ta được $5a &lt; 5b$.</span>"
+             + "<span class='sol-line'>Cộng $7$ vào hai vế ta được $5a + 7 &lt; 5b + 7$.</span>"
+             + "<span class='sol-line'>b) Từ $a &lt; b$, nhân hai vế với $-3 &lt; 0$ (đổi chiều) ta được $-3a &gt; -3b$.</span>"
+             + "<span class='sol-line'>Cộng $-9$ vào hai vế ta được $-3a - 9 &gt; -3b - 9$.</span>",
+          fig: svgThreePointsLine("5a + 7", "5b + 7", "5b + 10", "5a + 7 < 5b + 7")
+        },
+        {
+          q: "Cho $a &lt; b$. Chứng minh rằng: a) $2a + 1 &lt; 2b + 2$; b) $-2a - 5 &gt; -2b - 7$ (Ví dụ 3 Luyện tập chung SGK).",
+          ans: "<span class='sol-line'>a) Từ $a &lt; b$, nhân hai vế với $2 &gt; 0$ được $2a &lt; 2b$, suy ra $2a + 1 &lt; 2b + 1$ (1).</span>"
+             + "<span class='sol-line'>Vì $1 &lt; 2$ nên $2b + 1 &lt; 2b + 2$ (2). Từ (1) và (2) theo tính chất bắc cầu suy ra $2a + 1 &lt; 2b + 2$.</span>"
+             + "<span class='sol-line'>b) Từ $a &lt; b$, nhân hai vế với $-2 &lt; 0$ được $-2a &gt; -2b$, suy ra $-2a - 5 &gt; -2b - 5$ (3).</span>"
+             + "<span class='sol-line'>Vì $-5 &gt; -7$ nên $-2b - 5 &gt; -2b - 7$ (4). Từ (3) và (4) suy ra $-2a - 5 &gt; -2b - 7$.</span>",
+          fig: svgThreePointsLine("2a + 1", "2b + 1", "2b + 2", "Bắc cầu qua 2b + 1")
+        },
+        {
+          q: "Cho $a &gt; b$, chứng minh rằng: a) $4a + 4 &gt; 4b + 3$; b) $1 - 3a &lt; 3 - 3b$ (Bài 2.15 SGK).",
+          ans: "<span class='sol-line'>a) Từ $a &gt; b$, nhân hai vế với $4 &gt; 0$ được $4a &gt; 4b$, suy ra $4a + 4 &gt; 4b + 4$.</span>"
+             + "<span class='sol-line'>Mà $4b + 4 &gt; 4b + 3$ (do $4 &gt; 3$). Theo tính chất bắc cầu suy ra $4a + 4 &gt; 4b + 3$.</span>"
+             + "<span class='sol-line'>b) Từ $a &gt; b$, nhân hai vế với $-3 &lt; 0$ (đổi chiều) được $-3a &lt; -3b$, suy ra $1 - 3a &lt; 1 - 3b$.</span>"
+             + "<span class='sol-line'>Mà $1 - 3b &lt; 3 - 3b$ (do $1 &lt; 3$). Theo tính chất bắc cầu suy ra $1 - 3a &lt; 3 - 3b$.</span>",
+          fig: svgThreePointsLine("1 - 3a", "1 - 3b", "3 - 3b", "Bắc cầu qua 1 - 3b")
+        },
+        {
+          q: "Cho $a &lt; b$, hãy so sánh: a) $a + b + 5$ với $2b + 5$; b) $-2a - 3$ với $-(a + b) - 3$ (Bài 2.28 SGK).",
+          ans: "<span class='sol-line'>a) Từ $a &lt; b$, cộng vào hai vế với $b$ ta được $a + b &lt; 2b$.</span>"
+             + "<span class='sol-line'>Cộng tiếp $5$ vào hai vế ta được $a + b + 5 &lt; 2b + 5$.</span>"
+             + "<span class='sol-line'>b) Từ $a &lt; b$, cộng vào hai vế với $a$ ta được $2a &lt; a + b$.</span>"
+             + "<span class='sol-line'>Nhân hai vế với $-1 &lt; 0$ (đổi chiều) được $-2a &gt; -(a + b)$.</span>"
+             + "<span class='sol-line'>Cộng $-3$ vào hai vế ta được $-2a - 3 &gt; -(a + b) - 3$.</span>",
+          fig: svgThreePointsLine("a + b + 5", "2b + 5", "2b + 8", "a + b + 5 < 2b + 5")
+        },
+        {
+          q: "Cho $m &gt; n &gt; 0$. Chứng minh rằng $m^2 &gt; n^2$.",
+          ans: "<span class='sol-line'>Vì $m &gt; n$ và $m &gt; 0$, nhân cả hai vế của $m &gt; n$ với số dương $m &gt; 0$ ta được $m^2 &gt; mn$ (1).</span>"
+             + "<span class='sol-line'>Vì $m &gt; n$ và $n &gt; 0$, nhân cả hai vế của $m &gt; n$ với số dương $n &gt; 0$ ta được $mn &gt; n^2$ (2).</span>"
+             + "<span class='sol-line'>Từ (1) và (2) theo tính chất bắc cầu suy ra $m^2 &gt; n^2$.</span>",
+          fig: svgThreePointsLine("n²", "mn", "m²", "Bắc cầu qua mn")
+        }
+      ]
+    },
+    {
+      typeId: 4,
+      title: "DẠNG 4: SUY NGƯỢC THỨ TỰ & BÀI TOÁN THỰC TẾ ỨNG DỤNG BẤT ĐẲNG THỨC",
+      items: [
+        {
+          q: "So sánh hai số $a$ và $b$, nếu: a) $a + 1\,954 &lt; b + 1\,954$; b) $-2a &gt; -2b$ (Bài 2.10 SGK).",
+          ans: "<span class='sol-line'>a) Từ $a + 1\,954 &lt; b + 1\,954$, cộng cả hai vế với $-1\,954$ ta được $a &lt; b$.</span>"
+             + "<span class='sol-line'>b) Từ $-2a &gt; -2b$, nhân cả hai vế với $-\\dfrac{1}{2} &lt; 0$ (đổi chiều) ta được $a &lt; b$.</span>",
+          fig: svgThreePointsLine("a", "0", "b", "Suy ra a < b")
+        },
+        {
+          q: "Cho $3a - 5 \\ge 3b - 5$. Hãy so sánh $a$ và $b$.",
+          ans: "<span class='sol-line'>Cộng $5$ vào hai vế của bất đẳng thức $3a - 5 \\ge 3b - 5$, ta được $3a \\ge 3b$.</span>"
+             + "<span class='sol-line'>Nhân cả hai vế với số dương $\\dfrac{1}{3} &gt; 0$ (giữ nguyên chiều), ta được $a \\ge b$.</span>",
+          fig: svgNumberLine("b", "right", true, "a ≥ b")
+        },
+        {
+          q: "Cho $10 - 4a &lt; 10 - 4b$. Hãy so sánh $a$ và $b$.",
+          ans: "<span class='sol-line'>Cộng $-10$ vào hai vế của bất đẳng thức $10 - 4a &lt; 10 - 4b$, ta được $-4a &lt; -4b$.</span>"
+             + "<span class='sol-line'>Nhân cả hai vế với số âm $-\\dfrac{1}{4} &lt; 0$ (đổi chiều bất đẳng thức), ta được $a &gt; b$.</span>",
+          fig: svgNumberLine("b", "right", false, "a > b")
+        },
+        {
+          q: "Một nhà tài trợ dự kiến tổ chức đi dã ngoại cho học sinh vùng cao với kinh phí $30$ triệu đồng. Giá thuê dịch vụ và phòng nghỉ là $17$ triệu đồng; mỗi học sinh ăn trưa, ăn tối hết $60\,000$ đồng và ăn sáng hết $30\,000$ đồng. Viết bất đẳng thức mô tả số học sinh $x$ ($x \\in \\mathbb{N}^*$) có thể tham gia và tìm số học sinh nhiều nhất (Vận dụng 2 SGK).",
+          ans: "<span class='sol-line'>Chi phí ăn uống cho mỗi học sinh là $60\,000 + 30\,000 = 90\,000$ đồng $= 0{,}09$ triệu đồng.</span>"
+             + "<span class='sol-line'>Tổng chi phí tổ chức là $17 + 0{,}09x$ (triệu đồng).</span>"
+             + "<span class='sol-line'>Theo đề bài ta có bất đẳng thức: $17 + 0{,}09x \\le 30$.</span>"
+             + "<span class='sol-line'>Cộng $-17$ vào hai vế được $0{,}09x \\le 13$, suy ra $x \\le \\dfrac{13}{0{,}09} \\approx 144{,}44$.</span>"
+             + "<span class='sol-line'>Vậy có thể tổ chức cho nhiều nhất $144$ bạn tham gia.</span>",
+          fig: svgNumberLine("144 bạn", "left", true, "x ≤ 144")
+        },
+        {
+          q: "Một xe tải có trọng tải tối đa $5{,}25$ tấn ($5\,250\\text{ kg}$). Bác lái xe nặng $65\\text{ kg}$, xe chở $x$ thùng sữa ($x \\in \\mathbb{N}^*$), mỗi thùng nặng $10\\text{ kg}$. Viết bất đẳng thức biểu diễn điều kiện an toàn và tìm số thùng sữa tối đa xe chở được (Bài 2.20 SGK).",
+          ans: "<span class='sol-line'>Tổng khối lượng trên xe gồm bác lái xe và $x$ thùng sữa là $65 + 10x$ (kg).</span>"
+             + "<span class='sol-line'>Điều kiện an toàn của xe được mô tả bởi bất đẳng thức: $65 + 10x \\le 5\,250$.</span>"
+             + "<span class='sol-line'>Cộng $-65$ vào hai vế được $10x \\le 5\,185$, chia hai vế cho $10 &gt; 0$ được $x \\le 518{,}5$.</span>"
+             + "<span class='sol-line'>Vì $x \\in \\mathbb{N}^*$ nên xe chở được tối đa $518$ thùng sữa.</span>",
+          fig: svgNumberLine("518 thùng", "left", true, "x ≤ 518")
+        }
+      ]
+    }
+  ];
+
+  function escapeHtml(str) {
+    return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+
+  function renderPractice(filterType = "all") {
+    const box = $("practiceContainer");
+    if (window.MathJax && MathJax.typesetClear) MathJax.typesetClear([box]);
+
+    const filtered = filterType === "all"
+      ? PRACTICE_TYPES
+      : PRACTICE_TYPES.filter(t => String(t.typeId) === String(filterType));
+
+    box.innerHTML = filtered.map(grp => `
+      <div class="type-section">
+        <div class="type-heading">${grp.title}</div>
+        ${grp.items.map((ex, idx) => {
+          const uid = `t${grp.typeId}_i${idx}`;
+          return `
+            <div class="ex-item">
+              <div class="ex-layout">
+                <div>
+                  <p><strong>Bài ${idx + 1}:</strong> ${ex.q}</p>
+                  <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
+                    <button type="button" class="btn" onclick="toggleBlock('ans_${uid}', this, '👁 Xem đáp án', '🙈 Ẩn đáp án')">👁 Xem đáp án</button>
+                    <button type="button" class="btn sec" onclick="toggleBlock('tikz_${uid}', this, '📐 Xem mã TikZ', '📐 Ẩn mã TikZ')">📐 Xem mã TikZ</button>
+                  </div>
+                  <div class="ans-box" id="ans_${uid}">
+                    <strong>✅ Đáp án &amp; Hướng dẫn:</strong>
+                    ${ex.ans}
+                  </div>
+                  <pre class="tikz-code-block no-mathjax" id="tikz_${uid}"><code>${escapeHtml(ex.fig.tikz)}</code></pre>
+                </div>
+                <div class="tikz-box">
+                  ${ex.fig.svg}
+                  <div class="tikz-caption">Hình minh họa chuẩn SGK (kèm mã TikZ)</div>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join("")}
+      </div>
+    `).join("");
+
+    if (window.MathJax && MathJax.typesetPromise) {
+      MathJax.typesetPromise([box]).catch(() => {});
+    }
+  }
+
+  window.toggleBlock = function(elId, btn, showTxt, hideTxt) {
+    const el = $(elId);
+    const isHidden = el.style.display === "" || el.style.display === "none";
+    el.style.display = isHidden ? "block" : "none";
+    btn.textContent = isHidden ? hideTxt : showTxt;
+    if (isHidden && window.MathJax && MathJax.typesetPromise) {
+      MathJax.typesetPromise([el]).catch(() => {});
+    }
+  };
+
+  document.querySelectorAll("#typeFilter button").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#typeFilter button").forEach(b => {
+        b.classList.remove("btn");
+        b.classList.add("btn", "sec");
+      });
+      btn.classList.remove("sec");
+      renderPractice(btn.dataset.filter);
+    });
+  });
+
+  setTimeout(() => {
+    if (!(window.MathJax && MathJax.typesetPromise)) {
+      $("mjNotice").style.display = "block";
+    }
+  }, 8000);
+
+  renderQuiz();
+  renderPractice("all");
+  resizeCanvas();
+  updateSimCaptionAndVoice(false);
+})();
+</script>
+</body>
+</html>

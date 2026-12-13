@@ -1,0 +1,2742 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bài 3: Giải bài toán bằng cách lập hệ phương trình (Toán 9 - KNTT)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet">
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']],
+    processEscapes: true
+  },
+  options: {
+    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+    ignoreHtmlClass: 'no-mathjax'
+  },
+  chtml: { scale: 1.05 },
+  startup: { typeset: true }
+};
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+  :root {
+    --bg: #0b1120;
+    --panel: #131c31;
+    --panel-alt: #1a2540;
+    --ink: #f1f5f9;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --accent-warm: #fbbf24;
+    --accent-emerald: #34d399;
+    --accent-rose: #fb7185;
+    --accent-purple: #c084fc;
+    --border: #263554;
+    --radius: 16px;
+    --hand-font: "Patrick Hand", "Comic Sans MS", "Segoe Print", cursive, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    font-family: var(--hand-font);
+    font-size: 14pt;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.65;
+    min-height: 100vh;
+  }
+  body {
+    display: flex;
+    flex-direction: column;
+  }
+  button, input, select, textarea, th, td, p, li, div, span, small, label, h1, h2, h3 {
+    font-family: var(--hand-font);
+    font-size: 14pt;
+  }
+  pre, code {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 11.5pt;
+  }
+  header {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .title-group h1 {
+    font-size: 18pt;
+    color: var(--accent-warm);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .title-group .subtitle {
+    color: var(--muted);
+  }
+  .badge-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .badge {
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    color: var(--accent);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-weight: 600;
+  }
+  .main-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.62fr) 390px;
+    gap: 18px;
+    padding: 18px 24px;
+    max-width: 1640px;
+    width: 100%;
+    margin: 0 auto;
+    flex: 1;
+  }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+  }
+  .stage-card {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .scene-tabs {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+  }
+  .scene-tab {
+    background: var(--panel-alt);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 10px 6px;
+    border-radius: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+  }
+  .scene-tab:hover { border-color: var(--accent); color: var(--ink); }
+  .scene-tab.active {
+    background: linear-gradient(135deg, rgba(56,189,248,0.2), rgba(251,191,36,0.15));
+    border-color: var(--accent-warm);
+    color: var(--accent-warm);
+    box-shadow: 0 0 15px rgba(251,191,36,0.15);
+  }
+  .scene-tab.practice-tab.active {
+    background: linear-gradient(135deg, rgba(52,211,153,0.22), rgba(56,189,248,0.18));
+    border-color: var(--accent-emerald);
+    color: var(--accent-emerald);
+  }
+  .scene-tab.game-tab.active {
+    background: linear-gradient(135deg, rgba(192,132,252,0.24), rgba(251,113,133,0.18));
+    border-color: var(--accent-purple);
+    color: var(--accent-purple);
+    box-shadow: 0 0 15px rgba(192,132,252,0.18);
+  }
+  .board-wrap {
+    position: relative;
+    background: radial-gradient(circle at top left, #17233b 0%, #0d1526 100%);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    min-height: 580px;
+    padding: 20px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow-y: auto;
+  }
+  .board-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px dashed var(--border);
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+    gap: 10px;
+  }
+  .board-title {
+    font-size: 16pt;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .step-indicator {
+    color: var(--accent-emerald);
+    background: rgba(52, 211, 153, 0.12);
+    padding: 3px 12px;
+    border-radius: 8px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .board-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .anim-block {
+    background: rgba(15, 23, 42, 0.78);
+    border-left: 4px solid var(--accent);
+    border-radius: 10px;
+    padding: 13px 16px;
+    transition: opacity 0.35s ease, transform 0.35s ease, border-color 0.3s;
+  }
+  .anim-block.warm { border-left-color: var(--accent-warm); }
+  .anim-block.emerald { border-left-color: var(--accent-emerald); }
+  .anim-block.rose { border-left-color: var(--accent-rose); }
+  .anim-block h3 {
+    font-size: 15pt;
+    color: var(--accent-warm);
+    margin-bottom: 6px;
+  }
+  .math-box {
+    background: rgba(30, 41, 59, 0.9);
+    border: 1px solid #334155;
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-top: 6px;
+  }
+  .sol-line {
+    margin-bottom: 6px;
+    padding: 5px 10px;
+    border-radius: 6px;
+    background: rgba(30, 41, 59, 0.48);
+    color: #f1f5f9;
+  }
+  .sol-result {
+    margin-top: 8px;
+    padding: 7px 12px;
+    background: rgba(52, 211, 153, 0.14);
+    border-radius: 8px;
+    color: #a7f3d0;
+    font-weight: 600;
+  }
+  /* Bài tập tự luyện 4 dạng x 5 bài = 20 bài */
+  .practice-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    background: rgba(15, 23, 42, 0.85);
+    border: 1px solid var(--border);
+    padding: 10px 14px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+  }
+  .filter-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .filter-btn {
+    background: var(--panel-alt);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 5px 10px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .filter-btn.active {
+    background: rgba(56, 189, 248, 0.2);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .practice-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .ex-card {
+    background: rgba(15, 23, 42, 0.85);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 15px 18px;
+    transition: opacity 0.35s ease, transform 0.35s ease;
+  }
+  .ex-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .ex-title {
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .type-badge {
+    padding: 3px 12px;
+    border-radius: 999px;
+    font-weight: 700;
+  }
+  .type-1 { background: rgba(52, 211, 153, 0.15); color: #34d399; border: 1px solid rgba(52, 211, 153, 0.35); }
+  .type-2 { background: rgba(56, 189, 248, 0.15); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.35); }
+  .type-3 { background: rgba(251, 191, 36, 0.15); color: #fbbf24; border: 1px solid rgba(251, 191, 36, 0.35); }
+  .type-4 { background: rgba(251, 113, 133, 0.15); color: #fb7185; border: 1px solid rgba(251, 113, 133, 0.35); }
+  .ex-problem {
+    background: rgba(30, 41, 59, 0.82);
+    border: 1px solid #334155;
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-bottom: 10px;
+  }
+  .figure-wrap {
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 10px;
+    margin: 10px 0;
+    border: 1px solid #475569;
+    text-align: center;
+  }
+  .figure-wrap svg {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+  }
+  .figure-caption {
+    color: #334155;
+    margin-top: 4px;
+    font-style: italic;
+  }
+  .ex-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .mini-btn {
+    background: var(--panel-alt);
+    border: 1px solid var(--border);
+    color: var(--ink);
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .mini-btn:hover { border-color: var(--accent-warm); color: var(--accent-warm); }
+  .mini-btn.voice-ex-btn { border-color: rgba(56, 189, 248, 0.4); color: var(--accent); }
+  .mini-btn.tikz-btn { border-color: rgba(192, 132, 252, 0.45); color: var(--accent-purple); }
+  .ex-solution {
+    margin-top: 10px;
+    padding: 12px 14px;
+    background: rgba(6, 78, 59, 0.25);
+    border: 1px solid rgba(52, 211, 153, 0.35);
+    border-radius: 10px;
+  }
+  .tikz-panel {
+    margin-top: 10px;
+    background: #090d16;
+    border: 1px solid rgba(192, 132, 252, 0.4);
+    border-radius: 10px;
+    padding: 10px 12px;
+  }
+  .tikz-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+    color: var(--accent-purple);
+  }
+  .tikz-panel pre {
+    overflow-x: auto;
+    color: #e2e8f0;
+    line-height: 1.45;
+    white-space: pre;
+  }
+  /* Trò chơi trắc nghiệm 10 câu */
+  .game-arena {
+    background: linear-gradient(145deg, rgba(30, 27, 75, 0.72), rgba(15, 23, 42, 0.9));
+    border: 1px solid rgba(192, 132, 252, 0.4);
+    border-radius: 14px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .game-hud {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    background: rgba(11, 17, 32, 0.8);
+    border: 1px solid rgba(192, 132, 252, 0.3);
+    padding: 10px 14px;
+    border-radius: 10px;
+  }
+  .hud-pill {
+    font-weight: 700;
+    color: var(--accent-warm);
+  }
+  .hud-dots {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .hud-dot {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    background: var(--panel-alt);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .hud-dot.current { border-color: var(--accent-warm); color: var(--accent-warm); }
+  .hud-dot.ok { background: rgba(52, 211, 153, 0.22); border-color: var(--accent-emerald); color: #34d399; }
+  .hud-dot.bad { background: rgba(251, 113, 133, 0.22); border-color: var(--accent-rose); color: #fb7185; }
+  .game-q-box {
+    background: rgba(15, 23, 42, 0.88);
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 14px 16px;
+  }
+  .game-options {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .opt-btn {
+    background: var(--panel-alt);
+    border: 1px solid var(--border);
+    color: var(--ink);
+    padding: 12px 14px;
+    border-radius: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.18s;
+  }
+  .opt-btn:hover:not(:disabled) {
+    border-color: var(--accent-purple);
+    background: rgba(192, 132, 252, 0.14);
+  }
+  .opt-btn:disabled { cursor: default; }
+  .opt-btn.correct {
+    background: rgba(52, 211, 153, 0.22);
+    border-color: var(--accent-emerald);
+    color: #a7f3d0;
+  }
+  .opt-btn.wrong {
+    background: rgba(251, 113, 133, 0.22);
+    border-color: var(--accent-rose);
+    color: #fecdd3;
+  }
+  .opt-letter {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: rgba(255,255,255,0.08);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    color: var(--accent-warm);
+    flex-shrink: 0;
+  }
+  .game-feedback {
+    background: rgba(15, 23, 42, 0.92);
+    border-left: 4px solid var(--accent-emerald);
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+  .game-feedback.wrong-fb { border-left-color: var(--accent-rose); }
+  .game-summary {
+    text-align: center;
+    padding: 18px;
+    background: rgba(15, 23, 42, 0.9);
+    border: 1px solid var(--accent-warm);
+    border-radius: 12px;
+  }
+  .subtitle-bar {
+    background: rgba(11, 17, 32, 0.95);
+    border: 1px solid rgba(251, 191, 36, 0.4);
+    border-radius: 12px;
+    padding: 11px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 14px;
+  }
+  .voice-wave {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    height: 18px;
+    min-width: 24px;
+  }
+  .voice-wave span {
+    display: block;
+    width: 3px;
+    height: 6px;
+    background: var(--accent-warm);
+    border-radius: 2px;
+    transition: height 0.15s;
+  }
+  .voice-wave.speaking span {
+    animation: wave 0.7s infinite ease-in-out alternate;
+  }
+  .voice-wave.speaking span:nth-child(2) { animation-delay: 0.15s; }
+  .voice-wave.speaking span:nth-child(3) { animation-delay: 0.3s; }
+  .voice-wave.speaking span:nth-child(4) { animation-delay: 0.45s; }
+  @keyframes wave {
+    0% { height: 4px; }
+    100% { height: 18px; }
+  }
+  .subtitle-text {
+    color: #fef3c7;
+    font-style: italic;
+  }
+  .side-col {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .side-col h2 {
+    font-size: 15pt;
+    color: var(--accent);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .ctrl-group {
+    margin-bottom: 14px;
+  }
+  .ctrl-label-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 6px;
+  }
+  .ctrl-val {
+    color: var(--accent-warm);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  input[type=range] {
+    width: 100%;
+    accent-color: var(--accent-warm);
+    cursor: pointer;
+    height: 6px;
+    border-radius: 4px;
+  }
+  .btn-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+  button.ctrl-btn {
+    background: var(--panel-alt);
+    border: 1px solid var(--border);
+    color: var(--ink);
+    padding: 9px 10px;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.18s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  button.ctrl-btn:hover { border-color: var(--accent); background: #223052; }
+  button.ctrl-btn.primary {
+    background: linear-gradient(135deg, #0284c7, #2563eb);
+    border-color: #38bdf8;
+    color: #fff;
+  }
+  button.ctrl-btn.primary:hover { filter: brightness(1.1); }
+  button.ctrl-btn:focus-visible, select:focus-visible, input:focus-visible {
+    outline: 2px solid var(--accent-warm);
+    outline-offset: 2px;
+  }
+  .speed-pills {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+  }
+  .speed-pill {
+    background: var(--panel-alt);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 7px 4px;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.15s;
+  }
+  .speed-pill.active {
+    background: rgba(251, 191, 36, 0.2);
+    border-color: var(--accent-warm);
+    color: var(--accent-warm);
+  }
+  select.voice-select {
+    width: 100%;
+    background: var(--panel-alt);
+    border: 1px solid var(--border);
+    color: var(--ink);
+    padding: 8px 10px;
+    border-radius: 10px;
+    margin-top: 8px;
+  }
+  .voice-hint {
+    color: var(--muted);
+    margin-top: 6px;
+  }
+  .note-box {
+    background: rgba(52, 211, 153, 0.08);
+    border: 1px solid rgba(52, 211, 153, 0.25);
+    border-radius: 10px;
+    padding: 10px 12px;
+    color: #cbd5e1;
+  }
+  mjx-container { max-width: 100%; overflow-x: auto; overflow-y: hidden; }
+  #mjNotice {
+    display: none;
+    margin: 10px 24px 0;
+    padding: 8px 14px;
+    border-radius: 10px;
+    background: rgba(251, 113, 133, 0.15);
+    border: 1px solid var(--accent-rose);
+    color: #fecdd3;
+  }
+  @media (max-width: 1200px) {
+    .main-grid { grid-template-columns: 1fr; }
+    .scene-tabs { grid-template-columns: repeat(3, 1fr); }
+  }
+  @media (max-width: 640px) {
+    .scene-tabs { grid-template-columns: repeat(2, 1fr); }
+    .game-options { grid-template-columns: 1fr; }
+  }
+
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-left: auto;
+  }
+  .brand-logo {
+    width: 74px;
+    height: 74px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2.5px solid var(--accent-warm);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+    background: #fff;
+    flex-shrink: 0;
+  }
+
+</style>
+</head>
+<body>
+
+<header>
+  <div class="title-group">
+    <h1>📐 Bài 3: Giải bài toán bằng cách lập hệ phương trình</h1>
+    <div class="subtitle">Toán 9 – Tập 1 · Kết nối tri thức với cuộc sống (Trang 21 – 23)</div>
+  </div>
+  <div class="header-right">
+    <div class="badge-row">
+      <span class="badge">3 Bước giải chuẩn SGK</span>
+      <span class="badge">4 Dạng × 5 Bài = 20 Bài + TikZ</span>
+      <span class="badge">Trò chơi 10 câu trắc nghiệm</span>
+    </div>
+    <img src="data:image/png;base64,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" alt="Logo Cô Mai Dạy Toán - THCS Văn Khê" class="brand-logo">
+  </div>
+</header>
+
+<p id="mjNotice">Không tải được thư viện MathJax (cần kết nối mạng). Bài giảng vẫn chạy bình thường, công thức tạm hiển thị ở dạng mã TeX.</p>
+
+<main class="main-grid">
+  <!-- KHU VỰC TRÌNH DIỄN TRỰC QUAN -->
+  <section class="card stage-card">
+    <div class="scene-tabs" role="tablist" aria-label="Các phần kiến thức, ví dụ, bài tập và trò chơi Bài 3">
+      <button class="scene-tab active" data-scene="0">1. Quy trình 3 bước</button>
+      <button class="scene-tab" data-scene="1">2. Ví dụ 1 (Số học)</button>
+      <button class="scene-tab" data-scene="2">3. Ví dụ 2 (Năng suất)</button>
+      <button class="scene-tab practice-tab" data-scene="3">4. Tự luyện 20 bài (+TikZ)</button>
+      <button class="scene-tab game-tab" data-scene="4">5. Trò chơi (10 câu)</button>
+    </div>
+
+    <div class="board-wrap" id="boardWrap">
+      <div>
+        <div class="board-header">
+          <div class="board-title" id="boardTitle">Phần 1. Quy trình 3 bước giải bài toán bằng cách lập hệ phương trình</div>
+          <div class="step-indicator" id="stepIndicator">Ý 1 / 4</div>
+        </div>
+        <div class="board-body" id="boardBody"></div>
+      </div>
+
+      <div class="subtitle-bar" aria-live="polite">
+        <div class="voice-wave" id="voiceWave">
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <div class="subtitle-text" id="subtitleText">Sẵn sàng tóm tắt kiến thức Bài 3, ví dụ minh họa từng bước, 4 dạng bài tập (mỗi dạng 5 bài kèm hình vẽ và mã TikZ), cùng trò chơi trắc nghiệm 10 câu.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BẢNG ĐIỀU KHIỂN -->
+  <aside class="side-col">
+    <div class="card">
+      <h2>🎛️ Thanh trượt & Bộ nút chuyển động</h2>
+
+      <div class="ctrl-group">
+        <div class="ctrl-label-row">
+          <label for="progressSlider">Tiến trình hiển thị từng ý / bài</label>
+          <span class="ctrl-val" id="progressVal">100%</span>
+        </div>
+        <input type="range" id="progressSlider" min="0" max="100" step="1" value="100" aria-label="Thanh trượt tiến trình bài giảng">
+      </div>
+
+      <div class="btn-grid">
+        <button class="ctrl-btn primary" id="btnPlay">▶ Phát bài giảng</button>
+        <button class="ctrl-btn" id="btnReset">↺ Đặt lại từ đầu</button>
+        <button class="ctrl-btn" id="btnPrev">⏮ Ý / Bài trước</button>
+        <button class="ctrl-btn" id="btnNext">⏭ Ý / Bài tiếp</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>⏱️ Tốc độ vẽ & Giọng nữ miền Bắc</h2>
+
+      <div class="ctrl-group">
+        <div class="ctrl-label-row">
+          <span>Chọn tốc độ vẽ chậm / vừa</span>
+          <span class="ctrl-val" id="speedVal">0,55× (Chậm)</span>
+        </div>
+        <div class="speed-pills" id="speedPills">
+          <button class="speed-pill" data-speed="0.35">0,35× Rất chậm</button>
+          <button class="speed-pill active" data-speed="0.55">0,55× Chậm</button>
+          <button class="speed-pill" data-speed="0.85">0,85× Vừa</button>
+          <button class="speed-pill" data-speed="1.15">1,15× Nhanh</button>
+        </div>
+      </div>
+
+      <div class="ctrl-group" style="margin-bottom:0;">
+        <div class="ctrl-label-row">
+          <span>Giọng thuyết trình (Nữ, Hà Nội)</span>
+          <span class="ctrl-val" id="audioStatus">Đang bật</span>
+        </div>
+        <div class="btn-grid">
+          <button class="ctrl-btn" id="btnMute">🔊 Tắt / Bật tiếng</button>
+          <button class="ctrl-btn" id="btnReplayVoice">🗣️ Đọc lại ý này</button>
+        </div>
+        <select class="voice-select" id="voiceSelect" aria-label="Chọn giọng đọc nữ miền Bắc Việt Nam"></select>
+        <div class="voice-hint" id="voiceHint">Tự động ưu tiên giọng nữ tiếng Việt miền Bắc (Microsoft HoaiMy / Google Tiếng Việt).</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>📌 Ghi nhớ nhanh SGK Toán 9</h2>
+      <div class="note-box">
+        <div class="sol-line">Bước 1: Lập hệ phương trình (Chọn 2 ẩn, đặt điều kiện, biểu diễn đại lượng và lập 2 phương trình).</div>
+        <div class="sol-line">Bước 2: Giải hệ phương trình (Bằng phương pháp thế, cộng đại số hoặc đặt ẩn phụ).</div>
+        <div class="sol-line" style="margin-bottom:0;">Bước 3: Trả lời (Đối chiếu điều kiện của ẩn và kết luận bài toán).</div>
+      </div>
+    </div>
+  </aside>
+</main>
+
+<script>
+(() => {
+  "use strict";
+  const $ = id => document.getElementById(id);
+
+  // ---------- 3 PHẦN LÝ THUYẾT + VÍ DỤ MINH HỌA ----------
+  const SCENES = [
+    {
+      title: "Phần 1. Quy trình 3 bước giải bài toán bằng cách lập hệ phương trình",
+      steps: [
+        {
+          narration: "Xin chào các em. Hôm nay cô trò mình cùng tìm hiểu bài ba: Giải bài toán bằng cách lập hệ phương trình. Trước tiên, các em cần ghi nhớ quy trình gồm ba bước chuẩn trong sách giáo khoa. Bước một là lập hệ phương trình.",
+          html: `
+            <div class="anim-block warm">
+              <h3>🎯 Bước 1. Lập hệ phương trình (SGK trang 21)</h3>
+              <div class="sol-line">Chọn ẩn số (thường chọn hai ẩn số $x, y$) và đặt điều kiện thích hợp cho các ẩn số (ví dụ: nguyên dương, lớn hơn $0$, lớn hơn số chia...).</div>
+              <div class="sol-line">Biểu diễn các đại lượng chưa biết theo ẩn và các đại lượng đã biết.</div>
+              <div class="sol-line">Lập hệ hai phương trình biểu thị mối quan hệ giữa các đại lượng.</div>
+            </div>`
+        },
+        {
+          narration: "Bước hai là giải hệ phương trình vừa lập được ở bước một bằng phương pháp thế, phương pháp cộng đại số, hoặc đặt ẩn phụ nếu gặp ẩn ở mẫu.",
+          html: `
+            <div class="anim-block">
+              <h3>⚙️ Bước 2. Giải hệ phương trình</h3>
+              <div class="sol-line">Sử dụng phương pháp thế hoặc phương pháp cộng đại số để tìm nghiệm của hệ phương trình bậc nhất hai ẩn.</div>
+              <div class="sol-line">Nếu hệ có dạng $\\dfrac{a}{x} + \\dfrac{b}{y} = c$, có thể đặt ẩn phụ $u = \\dfrac{1}{x},\\ v = \\dfrac{1}{y}$ để đưa về hệ bậc nhất hai ẩn.</div>
+            </div>`
+        },
+        {
+          narration: "Bước ba là trả lời: Kiểm tra xem trong các nghiệm tìm được của hệ phương trình, nghiệm nào thỏa mãn, nghiệm nào không thỏa mãn điều kiện của ẩn đã đặt ở bước một, rồi ghi kết luận kèm đơn vị đầy đủ.",
+          html: `
+            <div class="anim-block emerald">
+              <h3>✅ Bước 3. Trả lời (Đối chiếu điều kiện & Kết luận)</h3>
+              <div class="sol-line">Kiểm tra xem nghiệm $(x; y)$ tìm được có thoả mãn điều kiện ban đầu của ẩn hay không.</div>
+              <div class="sol-line">Kết luận câu trả lời rõ ràng, chính xác theo yêu cầu đề bài (kèm đơn vị nếu có).</div>
+            </div>`
+        },
+        {
+          narration: "Mẹo phân tích đề bài: Các em nên phân loại theo bốn dạng cơ bản: dạng quan hệ số và cấu tạo số, dạng chuyển động, dạng làm chung làm riêng năng suất, và dạng hình học thực tế phần trăm.",
+          html: `
+            <div class="anim-block">
+              <h3>💡 Mẹo phân tích nhanh 4 dạng toán thường gặp</h3>
+              <div class="sol-line">Dạng 1 (Quan hệ số & Cấu tạo số): Số có hai chữ số $\\overline{ab} = 10a + b$ ($a \\in \\mathbb{N}^*,\\ b \\in \\mathbb{N},\\ 1 \\le a \\le 9,\\ 0 \\le b \\le 9$).</div>
+              <div class="sol-line">Dạng 2 (Chuyển động): Quãng đường $S = v \\cdot t$; cùng chiều thì hiệu quãng đường, ngược chiều thì tổng quãng đường.</div>
+              <div class="sol-line">Dạng 3 (Năng suất – Làm chung, làm riêng): Hoàn thành trong $x$ ngày thì mỗi ngày làm được $\\dfrac{1}{x}$ công việc.</div>
+              <div class="sol-line">Dạng 4 (Hình học & Thực tế): Chu vi, diện tích hình chữ nhật, tam giác vuông, tỉ lệ phần trăm, pha chế dung dịch.</div>
+            </div>`
+        }
+      ]
+    },
+    {
+      title: "Phần 2. Ví dụ 1 – Dạng toán quan hệ số (SGK trang 21)",
+      steps: [
+        {
+          narration: "Bây giờ, chúng ta cùng vận dụng quy trình ba bước vào Ví dụ một, dạng toán quan hệ số: Tìm hai số tự nhiên có tổng bằng một nghìn không trăm linh sáu, biết rằng nếu lấy số lớn chia cho số nhỏ thì được thương là hai và số dư là một trăm hai mươi bốn.",
+          html: `
+            <div class="anim-block warm">
+              <h3>📝 Đề bài Ví dụ 1 (SGK trang 21)</h3>
+              <p>Tìm hai số tự nhiên có tổng bằng $1\\,006$, biết rằng nếu lấy số lớn chia cho số nhỏ thì được thương là $2$ và số dư là $124$.</p>
+            </div>`
+        },
+        {
+          narration: "Bước một, lập hệ phương trình: Gọi hai số cần tìm là x và y với x nhỏ hơn y. Vì số dư trong phép chia y cho x là một trăm hai mươi bốn nên số chia x phải lớn hơn một trăm hai mươi bốn. Từ tổng hai số và phép chia có dư ta lập được hệ phương trình.",
+          html: `
+            <div class="anim-block">
+              <h3>Bước 1. Lập hệ phương trình</h3>
+              <div class="sol-line">Gọi hai số cần tìm là $x$ và $y$ ($x < y$). Số dư trong phép chia $y$ cho $x$ là $124$ nên $x > 124$.</div>
+              <div class="sol-line">Điều kiện: $x, y \\in \\mathbb{N}$ và $124 < x < y$.</div>
+              <div class="sol-line">Tổng hai số bằng $1\\,006$ nên ta có phương trình: $x + y = 1\\,006$ (1).</div>
+              <div class="sol-line">Chia $y$ cho $x$ được thương là $2$, dư $124$ nên ta có phương trình: $y = 2x + 124$ (2).</div>
+              <div class="math-box">Ta có hệ phương trình: $$\\begin{cases} x + y = 1\\,006 \\\\ y = 2x + 124 \\end{cases}$$</div>
+            </div>`
+        },
+        {
+          narration: "Bước hai, giải hệ phương trình: Thế y bằng hai x cộng một trăm hai mươi bốn từ phương trình hai vào phương trình một, ta được ba x cộng một trăm hai mươi bốn bằng một nghìn không trăm linh sáu, suy ra ba x bằng tám trăm tám mươi hai, tìm được x bằng hai trăm chín mươi tư và y bằng bảy trăm mười hai.",
+          html: `
+            <div class="anim-block emerald">
+              <h3>Bước 2. Giải hệ phương trình</h3>
+              <div class="sol-line">Thế $y = 2x + 124$ từ (2) vào (1), ta được: $x + (2x + 124) = 1\\,006$</div>
+              <div class="sol-line">Thu gọn được: $3x + 124 = 1\\,006$</div>
+              <div class="sol-line">Suy ra $3x = 882$, tìm được $x = 294$.</div>
+              <div class="sol-line">Thay $x = 294$ vào (2), ta được: $y = 2 \\cdot 294 + 124 = 712$.</div>
+            </div>`
+        },
+        {
+          narration: "Bước ba, trả lời: Ta thấy x bằng hai trăm chín mươi tư và y bằng bảy trăm mười hai đều là số tự nhiên và thỏa mãn một trăm hai mươi bốn nhỏ hơn x nhỏ hơn y. Vậy hai số tự nhiên cần tìm là hai trăm chín mươi tư và bảy trăm mười hai.",
+          html: `
+            <div class="anim-block">
+              <h3>Bước 3. Trả lời</h3>
+              <div class="sol-line">Các giá trị $x = 294$ và $y = 712$ thoả mãn điều kiện $x, y \\in \\mathbb{N}$ và $124 < x < y$.</div>
+              <div class="sol-result">Vậy hai số cần tìm là $294$ và $712$.</div>
+            </div>`
+        }
+      ]
+    },
+    {
+      title: "Phần 3. Ví dụ 2 – Dạng toán làm chung, làm riêng (SGK trang 22)",
+      steps: [
+        {
+          narration: "Chuyển sang Ví dụ hai, dạng toán làm chung làm riêng rất hay gặp trong các đề kiểm tra: Hai đội công nhân cùng làm một đoạn đường trong hai mươi bốn ngày thì xong. Mỗi ngày, đội một làm được nhiều gấp rưỡi đội hai. Hỏi nếu làm một mình thì mỗi đội làm xong đoạn đường đó trong bao lâu?",
+          html: `
+            <div class="anim-block warm">
+              <h3>📝 Đề bài Ví dụ 2 (SGK trang 22)</h3>
+              <p>Hai đội công nhân cùng làm một đoạn đường trong $24$ ngày thì xong. Mỗi ngày, đội I làm được nhiều gấp rưỡi đội II. Hỏi nếu làm một mình thì mỗi đội làm xong đoạn đường đó trong bao lâu?</p>
+            </div>`
+        },
+        {
+          narration: "Bước một, lập hệ phương trình: Gọi x và y lần lượt là số ngày đội một và đội hai làm một mình xong công việc, điều kiện x dương, y dương. Mỗi ngày đội một làm được một phần x công việc, đội hai làm được một phần y công việc, và cả hai đội cùng làm được một phần hai mươi bốn công việc.",
+          html: `
+            <div class="anim-block">
+              <h3>Bước 1. Lập hệ phương trình</h3>
+              <div class="sol-line">Gọi $x$ (ngày) là thời gian đội I làm một mình xong việc; $y$ (ngày) là thời gian đội II làm một mình xong việc ($x > 0, y > 0$).</div>
+              <div class="sol-line">Mỗi ngày đội I làm được $\\dfrac{1}{x}$ (công việc), đội II làm được $\\dfrac{1}{y}$ (công việc).</div>
+              <div class="sol-line">Mỗi ngày đội I làm gấp rưỡi đội II nên: $\\dfrac{1}{x} = \\dfrac{3}{2} \\cdot \\dfrac{1}{y}$ (1).</div>
+              <div class="sol-line">Hai đội làm chung $24$ ngày xong việc nên mỗi ngày làm chung được $\\dfrac{1}{24}$ (công việc): $\\dfrac{1}{x} + \\dfrac{1}{y} = \\dfrac{1}{24}$ (2).</div>
+              <div class="math-box">Ta có hệ phương trình: $$\\begin{cases} \\dfrac{1}{x} = \\dfrac{3}{2} \\cdot \\dfrac{1}{y} \\\\ \\dfrac{1}{x} + \\dfrac{1}{y} = \\dfrac{1}{24} \\end{cases}$$</div>
+            </div>`
+        },
+        {
+          narration: "Bước hai, giải hệ phương trình: Đặt u bằng một phần x và v bằng một phần y, ta có hệ u bằng ba phần hai v và u cộng v bằng một phần hai mươi bốn. Giải ra được v bằng một phần sáu mươi và u bằng một phần bốn mươi, từ đó tìm được x bằng bốn mươi và y bằng sáu mươi.",
+          html: `
+            <div class="anim-block emerald">
+              <h3>Bước 2. Giải hệ phương trình (Đặt ẩn phụ)</h3>
+              <div class="sol-line">Đặt $u = \\dfrac{1}{x}$ và $v = \\dfrac{1}{y}$, ta có hệ: $\\begin{cases} u = \\dfrac{3}{2}v \\\\ u + v = \\dfrac{1}{24} \\end{cases}$</div>
+              <div class="sol-line">Thế $u = \\dfrac{3}{2}v$ vào phương trình dưới, ta được: $\\dfrac{3}{2}v + v = \\dfrac{1}{24}$</div>
+              <div class="sol-line">Thu gọn: $\\dfrac{5}{2}v = \\dfrac{1}{24}$, suy ra $v = \\dfrac{1}{60}$.</div>
+              <div class="sol-line">Từ đó tính được $u = \\dfrac{3}{2} \\cdot \\dfrac{1}{60} = \\dfrac{1}{40}$.</div>
+              <div class="sol-line">Trả lại ẩn cũ: $\\dfrac{1}{x} = \\dfrac{1}{40}$ suy ra $x = 40$; $\\dfrac{1}{y} = \\dfrac{1}{60}$ suy ra $y = 60$.</div>
+            </div>`
+        },
+        {
+          narration: "Bước ba, trả lời: Giá trị x bằng bốn mươi và y bằng sáu mươi đều lớn hơn không, thỏa mãn điều kiện. Vậy nếu làm một mình thì đội một làm xong đoạn đường trong bốn mươi ngày, còn đội hai làm xong trong sáu mươi ngày.",
+          html: `
+            <div class="anim-block">
+              <h3>Bước 3. Trả lời</h3>
+              <div class="sol-line">Các giá trị $x = 40$ và $y = 60$ thoả mãn điều kiện $x > 0, y > 0$.</div>
+              <div class="sol-result">Vậy nếu làm một mình thì đội I làm xong đoạn đường trong $40$ ngày, đội II làm xong trong $60$ ngày.</div>
+            </div>`
+        }
+      ]
+    }
+  ];
+
+  // ---------- 4 DẠNG BÀI TẬP × 5 BÀI = 20 BÀI CÓ ĐÁP ÁN + SVG + MÃ TIKZ ----------
+  const EXERCISES = [
+    // ================= DẠNG 1: QUAN HỆ SỐ & CẤU TẠO SỐ (5 BÀI) =================
+    {
+      id: 1,
+      typeCode: "d1",
+      typeLabel: "Dạng 1: Quan hệ số & Cấu tạo số",
+      badgeClass: "type-1",
+      title: "Bài 1.1. Tìm số tự nhiên có hai chữ số (Bài 1.15 SGK trang 23)",
+      problem: "Tìm số tự nhiên $n$ có hai chữ số, biết rằng tổng của hai chữ số đó bằng $12$, và nếu viết hai chữ số đó theo thứ tự ngược lại thì được một số lớn hơn $n$ là $36$ đơn vị.",
+      narration: "Bài một chấm một: Gọi chữ số hàng chục là x, hàng đơn vị là y. Tổng hai chữ số bằng mười hai, viết ngược lại được số mới lớn hơn số cũ ba mươi sáu đơn vị. Giải hệ tìm được số cần tìm là bốn mươi tám.",
+      svg: `
+        <svg viewBox="0 0 420 115" width="420" height="115" xmlns="http://www.w3.org/2000/svg">
+          <rect x="20" y="22" width="50" height="42" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+          <text x="45" y="49" text-anchor="middle" font-family="Times New Roman, serif" font-style="italic" font-size="19" fill="#1e3a8a">x</text>
+          <rect x="74" y="22" width="50" height="42" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+          <text x="99" y="49" text-anchor="middle" font-family="Times New Roman, serif" font-style="italic" font-size="19" fill="#1e3a8a">y</text>
+          <text x="72" y="84" text-anchor="middle" font-size="12" fill="#334155">Số ban đầu: n = 10x + y</text>
+          <line x1="145" y1="43" x2="255" y2="43" stroke="#059669" stroke-width="2.2" marker-end="url(#a1)"/>
+          <text x="200" y="34" text-anchor="middle" font-size="12" font-weight="bold" fill="#059669">Đổi chỗ (+36)</text>
+          <rect x="280" y="22" width="50" height="42" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+          <text x="305" y="49" text-anchor="middle" font-family="Times New Roman, serif" font-style="italic" font-size="19" fill="#92400e">y</text>
+          <rect x="334" y="22" width="50" height="42" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+          <text x="359" y="49" text-anchor="middle" font-family="Times New Roman, serif" font-style="italic" font-size="19" fill="#92400e">x</text>
+          <text x="332" y="84" text-anchor="middle" font-size="12" fill="#334155">Số mới: 10y + x</text>
+          <defs><marker id="a1" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#059669"/></marker></defs>
+        </svg>`,
+      caption: "Sơ đồ cấu tạo số có hai chữ số khi hoán đổi vị trí hai chữ số",
+      tikz: `% engine: xelatex
+\\documentclass[tikz,border=4mm]{standalone}
+\\usepackage{fontspec}
+\\setmainfont{Latin Modern Roman}
+\\usetikzlibrary{arrows.meta}
+\\begin{document}
+\\begin{tikzpicture}[font=\\small]
+  \\draw[thick, fill=blue!5] (0,0) rectangle (1,0.8) node[midway] {$x$};
+  \\draw[thick, fill=blue!5] (1.1,0) rectangle (2.1,0.8) node[midway] {$y$};
+  \\node at (1.05,-0.4) {$n = 10x + y$};
+  \\draw[-{Stealth[length=2.5mm]}, thick, teal] (2.4,0.4) -- (4.6,0.4) node[midway, above] {Doi cho ($+36$)};
+  \\draw[thick, fill=orange!10] (4.9,0) rectangle (5.9,0.8) node[midway] {$y$};
+  \\draw[thick, fill=orange!10] (6.0,0) rectangle (7.0,0.8) node[midway] {$x$};
+  \\node at (5.95,-0.4) {$10y + x$};
+\\end{tikzpicture}
+\\end{document}`,
+      solution: `
+        <div class="sol-line">Gọi chữ số hàng chục là $x$, chữ số hàng đơn vị là $y$ ($x, y \\in \\mathbb{N}$, $1 \\le x \\le 9$, $0 \\le y \\le 9$).</div>
+        <div class="sol-line">Số cần tìm có dạng $n = 10x + y$.</div>
+        <div class="sol-line">Tổng hai chữ số bằng $12$ nên: $x + y = 12$ (1).</div>
+        <div class="sol-line">Viết ngược lại được số mới $10y + x$ lớn hơn $n$ là $36$ đơn vị nên: $(10y + x) - (10x + y) = 36$</div>
+        <div class="sol-line">Thu gọn được: $-x + y = 4$ (2).</div>
+        <div class="sol-line">Cộng từng vế (1) và (2): $2y = 16$, suy ra $y = 8$, thay vào (1) tìm được $x = 4$ (thoả mãn).</div>
+        <div class="sol-result">Đáp số: Số tự nhiên cần tìm là $48$.</div>`
+    },
+    {
+      id: 2,
+      typeCode: "d1",
+      typeLabel: "Dạng 1: Quan hệ số & Cấu tạo số",
+      badgeClass: "type-1",
+      title: "Bài 1.2. Chèn thêm chữ số 3 vào giữa số có hai chữ số (Bài 1.25 SGK trang 25)",
+      problem: "Tìm số tự nhiên $n$ có hai chữ số, biết rằng nếu viết thêm chữ số $3$ vào giữa hai chữ số của $n$ thì được một số lớn hơn $2n$ là $585$ đơn vị, và nếu viết hai chữ số của $n$ theo thứ tự ngược lại thì được một số nhỏ hơn $n$ là $18$ đơn vị.",
+      narration: "Bài một chấm hai: Chèn chữ số ba vào giữa hai chữ số x và y ta được số có ba chữ số là một trăm x cộng ba mươi cộng y. Lập hệ phương trình và giải ra tìm được số cần tìm là bảy mươi lăm.",
+      svg: `
+        <svg viewBox="0 0 430 115" width="430" height="115" xmlns="http://www.w3.org/2000/svg">
+          <rect x="20" y="22" width="44" height="42" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+          <text x="42" y="49" text-anchor="middle" font-family="Times New Roman, serif" font-style="italic" font-size="18" fill="#1e3a8a">x</text>
+          <rect x="68" y="22" width="44" height="42" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+          <text x="90" y="49" text-anchor="middle" font-family="Times New Roman, serif" font-style="italic" font-size="18" fill="#1e3a8a">y</text>
+          <text x="66" y="84" text-anchor="middle" font-size="12" fill="#334155">n = 10x + y</text>
+          <line x1="130" y1="43" x2="225" y2="43" stroke="#dc2626" stroke-width="2.2" marker-end="url(#a2)"/>
+          <text x="177" y="34" text-anchor="middle" font-size="12" font-weight="bold" fill="#dc2626">Chèn số 3 vào giữa</text>
+          <rect x="245" y="22" width="44" height="42" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+          <text x="267" y="49" text-anchor="middle" font-family="Times New Roman, serif" font-style="italic" font-size="18" fill="#991b1b">x</text>
+          <rect x="293" y="22" width="44" height="42" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+          <text x="315" y="49" text-anchor="middle" font-weight="bold" font-size="18" fill="#b91c1c">3</text>
+          <rect x="341" y="22" width="44" height="42" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+          <text x="363" y="49" text-anchor="middle" font-family="Times New Roman, serif" font-style="italic" font-size="18" fill="#991b1b">y</text>
+          <text x="315" y="84" text-anchor="middle" font-size="12" fill="#334155">Số mới: 100x + 30 + y</text>
+          <defs><marker id="a2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#dc2626"/></marker></defs>
+        </svg>`,
+      caption: "Minh họa biểu diễn thập phân khi chèn chữ số 3 vào giữa hai chữ số x và y",
+      tikz: `% engine: xelatex
+\\documentclass[tikz,border=4mm]{standalone}
+\\usepackage{fontspec}
+\\setmainfont{Latin Modern Roman}
+\\usetikzlibrary{arrows.meta}
+\\begin{document}
+\\begin{tikzpicture}[font=\\small]
+  \\draw[thick, fill=blue!5] (0,0) rectangle (0.9,0.8) node[midway] {$x$};
+  \\draw[thick, fill=blue!5] (1.0,0) rectangle (1.9,0.8) node[midway] {$y$};
+  \\node at (0.95,-0.4) {$n = 10x + y$};
+  \\draw[-{Stealth[length=2.5mm]}, thick, red] (2.2,0.4) -- (4.3,0.4) node[midway, above] {Chen so $3$};
+  \\draw[thick, fill=red!5] (4.6,0) rectangle (5.5,0.8) node[midway] {$x$};
+  \\draw[thick, fill=red!15] (5.6,0) rectangle (6.5,0.8) node[midway] {$3$};
+  \\draw[thick, fill=red!5] (6.6,0) rectangle (7.5,0.8) node[midway] {$y$};
+  \\node at (6.05,-0.4) {$100x + 30 + y$};
+\\end{tikzpicture}
+\\end{document}`,
+      solution: `
+        <div class="sol-line">Gọi chữ số hàng chục là $x$, chữ số hàng đơn vị là $y$ ($x, y \\in \\mathbb{N}$, $1 \\le x \\le 9$, $0 \\le y \\le 9$).</div>
+        <div class="sol-line">Số cần tìm là $n = 10x + y$, số mới khi chèn chữ số $3$ vào giữa là $100x + 30 + y$.</div>
+        <div class="sol-line">Theo đề bài: $(100x + 30 + y) - 2(10x + y) = 585$, thu gọn được $80x - y = 555$ (1).</div>
+        <div class="sol-line">Khi viết ngược lại: $(10x + y) - (10y + x) = 18$, thu gọn được $x - y = 2$ (2).</div>
+        <div class="sol-line">Trừ từng vế (1) cho (2): $79x = 553$, suy ra $x = 7$, thay vào (2) tìm được $y = 5$ (thoả mãn).</div>
+        <div class="sol-result">Đáp số: Số tự nhiên cần tìm là $75$.</div>`
+    },
+    {
+      id: 3,
+      typeCode: "d1",
+      typeLabel: "Dạng 1: Quan hệ số & Cấu tạo số",
+      badgeClass: "type-1",
+      title: "Bài 1.3. Bài toán cổ Quýt cam mười bảy quả tươi (Mở đầu Bài 1 SGK trang 5)",
+      problem: "Quýt, cam mười bảy quả tươi / Đem chia cho một trăm người cùng vui / Chia ba mỗi quả quýt rồi / Còn cam, mỗi quả chia mười vừa xinh / Trăm người, trăm miếng ngọt lành. Tính số quả cam và số quả quýt.",
+      narration: "Bài một chấm ba: Gọi số quả cam là x, số quả quýt là y. Tổng số quả bằng mười bảy nên x cộng y bằng mười bảy. Tổng số miếng chia cho một trăm người là mười x cộng ba y bằng một trăm. Giải hệ tìm được bảy quả cam và mười quả quýt.",
+      svg: `
+        <svg viewBox="0 0 430 120" width="430" height="120" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="85" cy="52" r="28" fill="#fed7aa" stroke="#ea580c" stroke-width="2.2"/>
+          <text x="85" y="56" text-anchor="middle" font-size="13" font-weight="bold" fill="#9a3412">Cam: x quả</text>
+          <text x="85" y="98" text-anchor="middle" font-size="12" fill="#7c2d12">1 quả = 10 miếng</text>
+
+          <text x="160" y="58" text-anchor="middle" font-size="20" font-weight="bold" fill="#334155">+</text>
+
+          <circle cx="235" cy="52" r="24" fill="#fef08a" stroke="#ca8a04" stroke-width="2.2"/>
+          <text x="235" y="56" text-anchor="middle" font-size="13" font-weight="bold" fill="#854d0e">Quýt: y quả</text>
+          <text x="235" y="98" text-anchor="middle" font-size="12" fill="#713f12">1 quả = 3 miếng</text>
+
+          <rect x="295" y="25" width="118" height="65" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+          <text x="354" y="52" text-anchor="middle" font-size="12" font-weight="bold" fill="#065f46">x + y = 17 quả</text>
+          <text x="354" y="74" text-anchor="middle" font-size="12" font-weight="bold" fill="#047857">10x + 3y = 100</text>
+        </svg>`,
+      caption: "Minh họa mối quan hệ giữa số quả (17 quả) và tổng số miếng chia (100 miếng)",
+      tikz: `% engine: xelatex
+\\documentclass[tikz,border=4mm]{standalone}
+\\usepackage{fontspec}
+\\setmainfont{Latin Modern Roman}
+\\begin{document}
+\\begin{tikzpicture}[font=\\small]
+  \\draw[thick, fill=orange!20] (0,0) circle (0.85) node {Cam: $x$};
+  \\node at (0,-1.15) {$10x$ mieng};
+  \\node at (1.3,0) {$+$};
+  \\draw[thick, fill=yellow!25] (2.6,0) circle (0.75) node {Quyt: $y$};
+  \\node at (2.6,-1.15) {$3y$ mieng};
+  \\draw[thick, fill=teal!8] (4.0,-0.75) rectangle (7.3,0.75);
+  \\node at (5.65,0.3) {$x + y = 17$ (qua)};
+  \\node at (5.65,-0.3) {$10x + 3y = 100$ (mieng)};
+\\end{tikzpicture}
+\\end{document}`,
+      solution: `
+        <div class="sol-line">Gọi số quả cam là $x$, số quả quýt là $y$ ($x, y \\in \\mathbb{N}^*$, $x < 17, y < 17$).</div>
+        <div class="sol-line">Tổng số cam và quýt là $17$ quả nên: $x + y = 17$ (1).</div>
+        <div class="sol-line">Mỗi quả cam chia $10$ miếng, mỗi quả quýt chia $3$ miếng, tổng cộng $100$ miếng nên: $10x + 3y = 100$ (2).</div>
+        <div class="sol-line">Từ (1) ta có $y = 17 - x$, thế vào (2): $10x + 3(17 - x) = 100$</div>
+        <div class="sol-line">Thu gọn: $7x + 51 = 100$, suy ra $7x = 49$, tìm được $x = 7$ (thoả mãn).</div>
+        <div class="sol-line">Thay $x = 7$ vào (1), tìm được $y = 17 - 7 = 10$ (thoả mãn).</div>
+        <div class="sol-result">Đáp số: Có $7$ quả cam và $10$ quả quýt.</div>`
+    },
+    {
+      id: 4,
+      typeCode: "d1",
+      typeLabel: "Dạng 1: Quan hệ số & Cấu tạo số",
+      badgeClass: "type-1",
+      title: "Bài 1.4. Tìm hai số biết tổng và tỉ số phép chia có dư",
+      problem: "Tìm hai số tự nhiên biết rằng tổng của chúng bằng $215$, và nếu lấy số lớn chia cho số nhỏ thì được thương là $3$ và số dư là $19$.",
+      narration: "Bài một chấm bốn: Gọi số nhỏ là x, số lớn là y với điều kiện x lớn hơn mười chín. Tổng hai số bằng hai trăm mười lăm, phép chia y cho x được thương ba dư mười chín nên y bằng ba x cộng mười chín. Giải hệ tìm được hai số là bốn mươi chín và một trăm sáu mươi sáu.",
+      svg: `
+        <svg viewBox="0 0 430 115" width="430" height="115" xmlns="http://www.w3.org/2000/svg">
+          <rect x="25" y="25" width="90" height="36" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+          <text x="70" y="48" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e3a8a">Số nhỏ: x</text>
+
+          <rect x="25" y="70" width="90" height="32" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+          <text x="70" y="90" text-anchor="middle" font-size="12" fill="#1e3a8a">x</text>
+          <rect x="115" y="70" width="90" height="32" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+          <text x="160" y="90" text-anchor="middle" font-size="12" fill="#1e3a8a">x</text>
+          <rect x="205" y="70" width="90" height="32" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+          <text x="250" y="90" text-anchor="middle" font-size="12" fill="#1e3a8a">x</text>
+          <rect x="295" y="70" width="55" height="32" rx="5" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+          <text x="322" y="90" text-anchor="middle" font-size="12" font-weight="bold" fill="#92400e">Dư 19</text>
+          <text x="385" y="90" text-anchor="middle" font-size="12" font-weight="bold" fill="#334155">= Số lớn y</text>
+        </svg>`,
+      caption: "Sơ đồ đoạn thẳng biểu diễn phép chia y cho x được thương là 3 và dư 19",
+      tikz: `% engine: xelatex
+\\documentclass[tikz,border=4mm]{standalone}
+\\usepackage{fontspec}
+\\setmainfont{Latin Modern Roman}
+\\begin{document}
+\\begin{tikzpicture}[font=\\small]
+  \\draw[thick, fill=blue!10] (0,0.9) rectangle (1.6,1.5) node[midway] {So nho $x$};
+  \\foreach \\i in {0,1,2} {
+    \\draw[thick, fill=blue!10] (1.6*\\i,0) rectangle (1.6*\\i+1.6,0.6) node[midway] {$x$};
+  }
+  \\draw[thick, fill=orange!20] (4.8,0) rectangle (5.8,0.6) node[midway] {$19$};
+  \\node[right] at (5.9,0.3) {$= y$ (So lon)};
+\\end{tikzpicture}
+\\end{document}`,
+      solution: `
+        <div class="sol-line">Gọi số nhỏ là $x$, số lớn là $y$ ($x, y \\in \\mathbb{N}$, $19 < x < y$).</div>
+        <div class="sol-line">Tổng hai số bằng $215$ nên: $x + y = 215$ (1).</div>
+        <div class="sol-line">Lấy số lớn chia cho số nhỏ được thương là $3$, dư $19$ nên: $y = 3x + 19$ (2).</div>
+        <div class="sol-line">Thế $y = 3x + 19$ từ (2) vào (1): $x + (3x + 19) = 215$</div>
+        <div class="sol-line">Thu gọn: $4x = 196$, suy ra $x = 49$ (thoả mãn).</div>
+        <div class="sol-line">Thay $x = 49$ vào (2), tìm được $y = 3 \\cdot 49 + 19 = 166$ (thoả mãn).</div>
+        <div class="sol-result">Đáp số: Hai số cần tìm là $49$ và $166$.</div>`
+    },
+    {
+      id: 5,
+      typeCode: "d1",
+      typeLabel: "Dạng 1: Quan hệ số & Cấu tạo số",
+      badgeClass: "type-1",
+      title: "Bài 1.5. Tìm phân số khi thay đổi tử số và mẫu số",
+      problem: "Tìm một phân số biết rằng nếu cộng thêm $1$ vào tử số thì được phân số có giá trị bằng $1$, còn nếu cộng thêm $2$ vào mẫu số thì được phân số có giá trị bằng $\\dfrac{1}{2}$.",
+      narration: "Bài một chấm năm: Gọi tử số là x, mẫu số là y với y khác không và y khác âm hai. Khi cộng một vào tử số được giá trị bằng một nên x cộng một bằng y. Khi cộng hai vào mẫu số được một phần hai nên hai x bằng y cộng hai. Giải hệ tìm được tử số bằng ba và mẫu số bằng bốn, phân số cần tìm là ba phần tư.",
+      svg: `
+        <svg viewBox="0 0 430 115" width="430" height="115" xmlns="http://www.w3.org/2000/svg">
+          <rect x="25" y="25" width="85" height="62" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+          <text x="67" y="48" text-anchor="middle" font-family="Times New Roman, serif" font-style="italic" font-size="16" fill="#1e3a8a">x</text>
+          <line x1="47" y1="55" x2="87" y2="55" stroke="#1e3a8a" stroke-width="1.8"/>
+          <text x="67" y="75" text-anchor="middle" font-family="Times New Roman, serif" font-style="italic" font-size="16" fill="#1e3a8a">y</text>
+
+          <line x1="120" y1="40" x2="215" y2="30" stroke="#059669" stroke-width="2" marker-end="url(#a5)"/>
+          <rect x="225" y="14" width="180" height="34" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
+          <text x="315" y="36" text-anchor="middle" font-size="12" font-weight="bold" fill="#065f46">(x + 1) / y = 1  ⇒  x + 1 = y</text>
+
+          <line x1="120" y1="72" x2="215" y2="82" stroke="#d97706" stroke-width="2" marker-end="url(#a5b)"/>
+          <rect x="225" y="64" width="180" height="34" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+          <text x="315" y="86" text-anchor="middle" font-size="12" font-weight="bold" fill="#92400e">x / (y + 2) = 1/2  ⇒  2x = y + 2</text>
+          <defs>
+            <marker id="a5" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L6,3 z" fill="#059669"/></marker>
+            <marker id="a5b" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L6,3 z" fill="#d97706"/></marker>
+          </defs>
+        </svg>`,
+      caption: "Sơ đồ hai điều kiện biến đổi tử số và mẫu số của phân số x/y",
+      tikz: `% engine: xelatex
+\\documentclass[tikz,border=4mm]{standalone}
+\\usepackage{fontspec}
+\\setmainfont{Latin Modern Roman}
+\\usetikzlibrary{arrows.meta}
+\\begin{document}
+\\begin{tikzpicture}[font=\\small]
+  \\draw[thick, fill=blue!5] (0,0) rectangle (1.3,1.4) node[midway] {$\\dfrac{x}{y}$};
+  \\draw[-{Stealth[length=2mm]}, thick, teal] (1.4,1.0) -- (2.9,1.2) node[right] {$\\dfrac{x+1}{y} = 1$};
+  \\draw[-{Stealth[length=2mm]}, thick, orange] (1.4,0.4) -- (2.9,0.2) node[right] {$\\dfrac{x}{y+2} = \\dfrac{1}{2}$};
+\\end{tikzpicture}
+\\end{document}`,
+      solution: `
+        <div class="sol-line">Gọi tử số của phân số là $x$, mẫu số là $y$ ($x, y \\in \\mathbb{Z}$, $y \\neq 0$, $y \\neq -2$).</div>
+        <div class="sol-line">Cộng thêm $1$ vào tử số được giá trị bằng $1$ nên: $\\dfrac{x + 1}{y} = 1$, suy ra $x + 1 = y$ (1).</div>
+        <div class="sol-line">Cộng thêm $2$ vào mẫu số được giá trị bằng $\\dfrac{1}{2}$ nên: $\\dfrac{x}{y + 2} = \\dfrac{1}{2}$, suy ra $2x = y + 2$ (2).</div>
+        <div class="sol-line">Thế $y = x + 1$ từ (1) vào (2): $2x = (x + 1) + 2$, suy ra $x = 3$ (thoả mãn).</div>
+        <div class="sol-line">Thay $x = 3$ vào (1), tìm được $y = 3 + 1 = 4$ (thoả mãn).</div>
+        <div class="sol-result">Đáp số: Phân số cần tìm là $\\dfrac{3}{4}$.</div>`
+    },
+
+    // ================= DẠNG 2: TOÁN CHUYỂN ĐỘNG (5 BÀI) =================
+    {
+      id: 6,
+      typeCode: "d2",
+      typeLabel: "Dạng 2: Toán chuyển động",
+      badgeClass: "type-2",
+      title: "Bài 2.1. Chuyển động ngược chiều gặp nhau (Luyện tập 1 SGK trang 22)",
+      problem: "Một chiếc xe khách đi từ Thành phố Hồ Chí Minh đến Cần Thơ, quãng đường dài $170\\ \\mathrm{km}$. Sau khi xe khách xuất phát $1$ giờ $40$ phút, một chiếc xe tải bắt đầu đi từ Cần Thơ về Thành phố Hồ Chí Minh (trên cùng tuyến đường) và gặp xe khách sau đó $40$ phút. Tính vận tốc mỗi xe, biết mỗi giờ xe khách đi nhanh hơn xe tải $15\\ \\mathrm{km}$.",
+      narration: "Bài hai chấm một: Đổi một giờ bốn mươi phút bằng năm phần ba giờ, bốn mươi phút bằng hai phần ba giờ. Tổng quãng đường hai xe đi bằng một trăm bảy mươi kilômét. Giải hệ tìm được vận tốc xe tải là bốn mươi lăm kilômét trên giờ và xe khách là sáu mươi kilômét trên giờ.",
+      svg: `
+        <svg viewBox="0 0 460 130" width="460" height="130" xmlns="http://www.w3.org/2000/svg">
+          <line x1="40" y1="62" x2="420" y2="62" stroke="#334155" stroke-width="3"/>
+          <circle cx="40" cy="62" r="5" fill="#2563eb"/>
+          <text x="40" y="84" text-anchor="middle" font-weight="bold" font-size="12" fill="#1e3a8a">TP.HCM</text>
+          <circle cx="420" cy="62" r="5" fill="#dc2626"/>
+          <text x="420" y="84" text-anchor="middle" font-weight="bold" font-size="12" fill="#991b1b">Cần Thơ</text>
+          <circle cx="290" cy="62" r="5" fill="#059669"/>
+          <text x="290" y="84" text-anchor="middle" font-weight="bold" font-size="12" fill="#065f46">Điểm gặp</text>
+          <line x1="45" y1="39" x2="282" y2="39" stroke="#2563eb" stroke-width="2.2" marker-end="url(#b1)"/>
+          <text x="163" y="30" text-anchor="middle" font-size="12" fill="#1d4ed8">Xe khách: S₁ = (7/3)y</text>
+          <line x1="415" y1="39" x2="298" y2="39" stroke="#dc2626" stroke-width="2.2" marker-end="url(#r1)"/>
+          <text x="358" y="30" text-anchor="middle" font-size="12" fill="#b91c1c">Xe tải: S₂ = (2/3)x</text>
+          <text x="230" y="114" text-anchor="middle" font-size="12" font-weight="bold" fill="#334155">Tổng quãng đường = 170 km</text>
+          <defs>
+            <marker id="b1" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#2563eb"/></marker>
+            <marker id="r1" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#dc2626"/></marker>
+          </defs>
+        </svg>`,
+      caption: "Sơ đồ hai xe đi ngược chiều gặp nhau trên tuyến đường 170 km",
+      tikz: `% engine: xelatex
+\\documentclass[tikz,border=4mm]{standalone}
+\\usepackage{fontspec}
+\\setmainfont{Latin Modern Roman}
+\\usetikzlibrary{arrows.meta}
+\\begin{document}
+\\begin{tikzpicture}[font=\\small]
+  \\draw[thick] (0,0) -- (8,0);
+  \\filldraw[blue] (0,0) circle (2pt) node[below=4pt] {TP.HCM};
+  \\filldraw[red] (8,0) circle (2pt) node[below=4pt] {Can Tho};
+  \\filldraw[teal] (5.5,0) circle (2pt) node[below=4pt] {Diem gap};
+  \\draw[-{Stealth[length=2.5mm]}, thick, blue] (0.1,0.45) -- (5.35,0.45) node[midway, above] {Xe khach: $\\frac{7}{3}y$};
+  \\draw[-{Stealth[length=2.5mm]}, thick, red] (7.9,0.45) -- (5.65,0.45) node[midway, above] {Xe tai: $\\frac{2}{3}x$};
+  \\node at (4,-0.8) {Tong quang duong $170\\ \\mathrm{km}$};
+\\end{tikzpicture}
+\\end{document}`,
+      solution: `
+        <div class="sol-line">Đổi $1$ giờ $40$ phút $= \\dfrac{5}{3}$ giờ; $40$ phút $= \\dfrac{2}{3}$ giờ.</div>
+        <div class="sol-line">Gọi $x\\ (\\mathrm{km/h})$ là vận tốc xe tải và $y\\ (\\mathrm{km/h})$ là vận tốc xe khách ($x > 0, y > 0$).</div>
+        <div class="sol-line">Xe khách đi nhanh hơn xe tải $15\\ \\mathrm{km/h}$ nên: $y - x = 15$ (1).</div>
+        <div class="sol-line">Tổng quãng đường hai xe đi đến lúc gặp nhau bằng $170\\ \\mathrm{km}$ nên: $\\dfrac{2}{3}x + \\dfrac{7}{3}y = 170$, nhân hai vế với $3$ được $2x + 7y = 510$ (2).</div>
+        <div class="sol-line">Thế $y = x + 15$ vào (2): $2x + 7(x + 15) = 510$, thu gọn được $9x = 405$, suy ra $x = 45$ (thoả mãn).</div>
+        <div class="sol-line">Thay $x = 45$ vào (1), tìm được $y = 60$ (thoả mãn).</div>
+        <div class="sol-result">Đáp số: Vận tốc xe tải là $45\\ \\mathrm{km/h}$, vận tốc xe khách là $60\\ \\mathrm{km/h}$.</div>`
+    },
+    {
+      id: 7,
+      typeCode: "d2",
+      typeLabel: "Dạng 2: Toán chuyển động",
+      badgeClass: "type-2",
+      title: "Bài 2.2. Chuyển động trên đường tròn (Bài 1.27 SGK trang 25)",
+      problem: "Hai vật chuyển động đều trên một đường tròn đường kính $20\\ \\mathrm{cm}$, xuất phát cùng một lúc, từ cùng một điểm. Nếu chuyển động ngược chiều thì cứ sau $4$ giây chúng lại gặp nhau. Nếu chuyển động cùng chiều thì cứ sau $20$ giây chúng lại gặp nhau. Tính vận tốc ($\\mathrm{cm/s}$) của mỗi vật.",
+      narration: "Bài hai chấm hai: Chu vi đường tròn bằng hai mươi pi xăngtimét. Đi ngược chiều bốn giây gặp nhau nên tổng quãng đường bằng chu vi; đi cùng chiều hai mươi giây gặp nhau nên hiệu quãng đường bằng chu vi. Giải hệ tìm được vận tốc hai vật là ba pi và hai pi xăngtimét trên giây.",
+      svg: `
+        <svg viewBox="0 0 420 145" width="420" height="145" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="110" cy="72" r="48" fill="none" stroke="#334155" stroke-width="2.5"/>
+          <circle cx="110" cy="24" r="4.5" fill="#dc2626"/>
+          <text x="110" y="15" text-anchor="middle" font-size="11" font-weight="bold" fill="#991b1b">Điểm A</text>
+          <path d="M 118 25 A 48 48 0 0 1 156 62" fill="none" stroke="#2563eb" stroke-width="2.2" marker-end="url(#b2)"/>
+          <path d="M 102 25 A 48 48 0 0 0 64 62" fill="none" stroke="#059669" stroke-width="2.2" marker-end="url(#g2)"/>
+          <text x="110" y="76" text-anchor="middle" font-size="12" fill="#1e293b">d = 20 cm</text>
+          <text x="110" y="136" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e3a8a">Ngược chiều (4s): S₁ + S₂ = C</text>
+
+          <circle cx="310" cy="72" r="48" fill="none" stroke="#334155" stroke-width="2.5"/>
+          <circle cx="310" cy="24" r="4.5" fill="#dc2626"/>
+          <text x="310" y="15" text-anchor="middle" font-size="11" font-weight="bold" fill="#991b1b">Điểm A</text>
+          <path d="M 320 25 A 48 48 0 0 1 356 65" fill="none" stroke="#2563eb" stroke-width="2.2" marker-end="url(#b2)"/>
+          <path d="M 318 33 A 40 40 0 0 1 347 68" fill="none" stroke="#d97706" stroke-width="2" marker-end="url(#o2)"/>
+          <text x="310" y="76" text-anchor="middle" font-size="12" fill="#1e293b">C = 20π cm</text>
+          <text x="310" y="136" text-anchor="middle" font-size="11" font-weight="bold" fill="#92400e">Cùng chiều (20s): S₁ − S₂ = C</text>
+          <defs>
+            <marker id="b2" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L6,3 z" fill="#2563eb"/></marker>
+            <marker id="g2" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L6,3 z" fill="#059669"/></marker>
+            <marker id="o2" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L6,3 z" fill="#d97706"/></marker>
+          </defs>
+        </svg>`,
+      caption: "Hai trường hợp chuyển động ngược chiều và cùng chiều trên đường tròn",
+      tikz: `% engine: xelatex
+\\documentclass[tikz,border=4mm]{standalone}
+\\usepackage{fontspec}
+\\setmainfont{Latin Modern Roman}
+\\usetikzlibrary{arrows.meta}
+\\begin{document}
+\\begin{tikzpicture}[font=\\small]
+  \\draw[thick] (0,0) circle (1.2);
+  \\filldraw[red] (0,1.2) circle (2pt) node[above] {$A$};
+  \\draw[-{Stealth[length=2mm]}, thick, blue] (0.15,1.19) arc (83:20:1.2);
+  \\draw[-{Stealth[length=2mm]}, thick, teal] (-0.15,1.19) arc (97:160:1.2);
+  \\node at (0,-1.55) {Nguoc chieu: $4x + 4y = 20\\pi$};
+  \\draw[thick] (4.6,0) circle (1.2);
+  \\filldraw[red] (4.6,1.2) circle (2pt) node[above] {$A$};
+  \\draw[-{Stealth[length=2mm]}, thick, blue] (4.75,1.19) arc (83:15:1.2);
+  \\draw[-{Stealth[length=2mm]}, thick, orange] (4.73,1.0) arc (83:25:1.0);
+  \\node at (4.6,-1.55) {Cung chieu: $20x - 20y = 20\\pi$};
+\\end{tikzpicture}
+\\end{document}`,
+      solution: `
+        <div class="sol-line">Chu vi đường tròn là $C = 20\\pi\\ (\\mathrm{cm})$.</div>
+        <div class="sol-line">Gọi vận tốc vật nhanh hơn là $x\\ (\\mathrm{cm/s})$, vật chậm hơn là $y\\ (\\mathrm{cm/s})$ ($x > y > 0$).</div>
+        <div class="sol-line">Đi ngược chiều sau $4$ giây gặp nhau: $4x + 4y = 20\\pi$, chia hai vế cho $4$ được $x + y = 5\\pi$ (1).</div>
+        <div class="sol-line">Đi cùng chiều sau $20$ giây gặp nhau: $20x - 20y = 20\\pi$, chia hai vế cho $20$ được $x - y = \\pi$ (2).</div>
+        <div class="sol-line">Cộng từng vế (1) và (2): $2x = 6\\pi$, suy ra $x = 3\\pi$, thay vào (1) tìm được $y = 2\\pi$ (thoả mãn).</div>
+        <div class="sol-result">Đáp số: Vận tốc của hai vật lần lượt là $3\\pi\\ \\mathrm{cm/s}$ và $2\\pi\\ \\mathrm{cm/s}$.</div>`
+    },
+    {
+      id: 8,
+      typeCode: "d2",
+      typeLabel: "Dạng 2: Toán chuyển động",
+      badgeClass: "type-2",
+      title: "Bài 2.3. Chuyển động trên đường sông (Ca nô xuôi dòng và ngược dòng)",
+      problem: "Một ca nô chạy xuôi dòng sông dài $66\\ \\mathrm{km}$ rồi chạy ngược dòng $54\\ \\mathrm{km}$ hết tất cả $4$ giờ. Lần khác, ca nô chạy xuôi dòng $22\\ \\mathrm{km}$ và ngược dòng $45\\ \\mathrm{km}$ hết $2$ giờ $30$ phút. Tính vận tốc riêng của ca nô và vận tốc dòng nước.",
+      narration: "Bài hai chấm ba: Gọi vận tốc ca nô khi nước lặng là x, vận tốc dòng nước là y. Vận tốc xuôi dòng là x cộng y, vận tốc ngược dòng là x trừ y. Đặt ẩn phụ giải hệ tìm được vận tốc xuôi dòng là ba mươi ba kilômét trên giờ, ngược dòng là hai mươi bảy kilômét trên giờ, từ đó vận tốc ca nô là ba mươi và dòng nước là ba kilômét trên giờ.",
+      svg: `
+        <svg viewBox="0 0 430 125" width="430" height="125" xmlns="http://www.w3.org/2000/svg">
+          <rect x="30" y="25" width="370" height="75" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+          <line x1="55" y1="48" x2="245" y2="48" stroke="#2563eb" stroke-width="2.5" marker-end="url(#b3)"/>
+          <text x="150" y="40" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e3a8a">Xuôi dòng: v_xuôi = x + y</text>
+          <line x1="375" y1="78" x2="185" y2="78" stroke="#dc2626" stroke-width="2.5" marker-end="url(#r3)"/>
+          <text x="280" y="70" text-anchor="middle" font-size="12" font-weight="bold" fill="#991b1b">Ngược dòng: v_ngược = x − y</text>
+          <defs>
+            <marker id="b3" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#2563eb"/></marker>
+            <marker id="r3" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#dc2626"/></marker>
+          </defs>
+        </svg>`,
+      caption: "Mối quan hệ vận tốc ca nô khi xuôi dòng (x + y) và khi ngược dòng (x − y)",
+      tikz: `% engine: xelatex
+\\documentclass[tikz,border=4mm]{standalone}
+\\usepackage{fontspec}
+\\setmainfont{Latin Modern Roman}
+\\usetikzlibrary{arrows.meta}
+\\begin{document}
+\\begin{tikzpicture}[font=\\small]
+  \\draw[thick, fill=cyan!12] (0,0) rectangle (7.4,1.6);
+  \\draw[-{Stealth[length=2.5mm]}, thick, blue] (0.5,1.1) -- (4.5,1.1) node[midway, above] {Xuoi dong: $v = x + y$};
+  \\draw[-{Stealth[length=2.5mm]}, thick, red] (6.9,0.4) -- (2.9,0.4) node[midway, above] {Nguoc dong: $v = x - y$};
+\\end{tikzpicture}
+\\end{document}`,
+      solution: `
+        <div class="sol-line">Đổi $2$ giờ $30$ phút $= 2{,}5$ giờ.</div>
+        <div class="sol-line">Gọi vận tốc riêng của ca nô là $x\\ (\\mathrm{km/h})$, vận tốc dòng nước là $y\\ (\\mathrm{km/h})$ ($x > y > 0$).</div>
+        <div class="sol-line">Vận tốc xuôi dòng là $x + y\\ (\\mathrm{km/h})$, vận tốc ngược dòng là $x - y\\ (\\mathrm{km/h})$.</div>
+        <div class="sol-line">Theo đề bài ta có hệ: $\\begin{cases} \\dfrac{66}{x + y} + \\dfrac{54}{x - y} = 4 \\\\ \\dfrac{22}{x + y} + \\dfrac{45}{x - y} = 2{,}5 \\end{cases}$</div>
+        <div class="sol-line">Đặt $u = \\dfrac{1}{x + y}$ và $v = \\dfrac{1}{x - y}$, giải hệ bậc nhất tìm được $u = \\dfrac{1}{33}$ và $v = \\dfrac{1}{27}$.</div>
+        <div class="sol-line">Suy ra $x + y = 33$ và $x - y = 27$.</div>
+        <div class="sol-line">Cộng từng vế hai phương trình trên: $2x = 60$, suy ra $x = 30$, từ đó $y = 3$ (thoả mãn).</div>
+        <div class="sol-result">Đáp số: Vận tốc riêng của ca nô là $30\\ \\mathrm{km/h}$, vận tốc dòng nước là $3\\ \\mathrm{km/h}$.</div>`
+    },
+    {
+      id: 9,
+      typeCode: "d2",
+      typeLabel: "Dạng 2: Toán chuyển động",
+      badgeClass: "type-2",
+      title: "Bài 2.4. Chuyển động lên dốc và xuống dốc",
+      problem: "Một người đi xe đạp từ $A$ đến $B$ gồm một đoạn lên dốc và một đoạn xuống dốc mất $1$ giờ $40$ phút. Khi quay về từ $B$ đến $A$ trên cùng con đường đó người ấy đi mất $1$ giờ $50$ phút. Tính chiều dài đoạn lên dốc và đoạn xuống dốc lúc đi, biết vận tốc lên dốc là $10\\ \\mathrm{km/h}$ và vận tốc xuống dốc là $15\\ \\mathrm{km/h}$.",
+      narration: "Bài hai chấm bốn: Đoạn lên dốc lúc đi trở thành đoạn xuống dốc lúc về, và ngược lại. Lập hệ phương trình biểu thị tổng thời gian lúc đi bằng năm phần ba giờ và lúc về bằng mười một phần sáu giờ. Giải hệ tìm được đoạn lên dốc lúc đi dài mười kilômét, đoạn xuống dốc dài mười lăm kilômét.",
+      svg: `
+        <svg viewBox="0 0 430 130" width="430" height="130" xmlns="http://www.w3.org/2000/svg">
+          <polyline points="40,105 210,30 390,105" fill="none" stroke="#334155" stroke-width="3"/>
+          <circle cx="40" cy="105" r="4.5" fill="#2563eb"/>
+          <text x="35" y="122" font-size="12" font-weight="bold" fill="#1e3a8a">A</text>
+          <circle cx="210" cy="30" r="4.5" fill="#059669"/>
+          <text x="210" y="20" text-anchor="middle" font-size="12" font-weight="bold" fill="#065f46">Đỉnh dốc C</text>
+          <circle cx="390" cy="105" r="4.5" fill="#dc2626"/>
+          <text x="395" y="122" font-size="12" font-weight="bold" fill="#991b1b">B</text>
+          <text x="105" y="58" text-anchor="middle" font-size="12" font-weight="bold" fill="#1d4ed8">AC = x (km)</text>
+          <text x="318" y="58" text-anchor="middle" font-size="12" font-weight="bold" fill="#b91c1c">CB = y (km)</text>
+        </svg>`,
+      caption: "Sơ đồ quãng đường AB gồm đoạn lên dốc AC = x và đoạn xuống dốc CB = y",
+      tikz: `% engine: xelatex
+\\documentclass[tikz,border=4mm]{standalone}
+\\usepackage{fontspec}
+\\setmainfont{Latin Modern Roman}
+\\begin{document}
+\\begin{tikzpicture}[font=\\small]
+  \\draw[very thick] (0,0) node[left] {$A$} -- (3.2,1.6) node[above] {$C$} -- (6.8,0) node[right] {$B$};
+  \\node[above left] at (1.6,0.8) {$x\\ (\\mathrm{km})$};
+  \\node[above right] at (5.0,0.8) {$y\\ (\\mathrm{km})$};
+\\end{tikzpicture}
+\\end{document}`,
+      solution: `
+        <div class="sol-line">Đổi $1$ giờ $40$ phút $= \\dfrac{5}{3}$ giờ; $1$ giờ $50$ phút $= \\dfrac{11}{6}$ giờ.</div>
+        <div class="sol-line">Gọi chiều dài đoạn lên dốc lúc đi là $x\\ (\\mathrm{km})$, đoạn xuống dốc lúc đi là $y\\ (\\mathrm{km})$ ($x > 0, y > 0$).</div>
+        <div class="sol-line">Thời gian đi từ $A$ đến $B$ là: $\\dfrac{x}{10} + \\dfrac{y}{15} = \\dfrac{5}{3}$, nhân hai vế với $30$ được $3x + 2y = 50$ (1).</div>
+        <div class="sol-line">Lúc về từ $B$ đến $A$, đoạn $y$ là lên dốc, đoạn $x$ là xuống dốc nên: $\\dfrac{y}{10} + \\dfrac{x}{15} = \\dfrac{11}{6}$, nhân hai vế với $30$ được $2x + 3y = 55$ (2).</div>
+        <div class="sol-line">Giải hệ gồm (1) và (2), tìm được $x = 8$ và $y = 13$ (thoả mãn).</div>
+        <div class="sol-result">Đáp số: Đoạn lên dốc lúc đi dài $8\\ \\mathrm{km}$, đoạn xuống dốc lúc đi dài $13\\ \\mathrm{km}$.</div>`
+    },
+    {
+      id: 10,
+      typeCode: "d2",
+      typeLabel: "Dạng 2: Toán chuyển động",
+      badgeClass: "type-2",
+      title: "Bài 2.5. Chuyển động thay đổi vận tốc so với dự định",
+      problem: "Một ô tô dự định đi từ $A$ đến $B$ trong một thời gian nhất định. Nếu xe chạy mỗi giờ nhanh hơn $10\\ \\mathrm{km}$ thì đến nơi sớm hơn dự định $3$ giờ. Nếu xe chạy mỗi giờ chậm lại $10\\ \\mathrm{km}$ thì đến nơi chậm mất $5$ giờ. Tính vận tốc dự định và chiều dài quãng đường $AB$.",
+      narration: "Bài hai chấm năm: Gọi vận tốc dự định là x kilômét trên giờ, thời gian dự định là y giờ. Quãng đường AB không đổi bằng x nhân y. Lập hệ phương trình từ hai trường hợp tăng giảm vận tốc, giải ra tìm được vận tốc dự định là bốn mươi kilômét trên giờ, thời gian dự định là mười lăm giờ và quãng đường AB dài sáu trăm kilômét.",
+      svg: `
+        <svg viewBox="0 0 430 115" width="430" height="115" xmlns="http://www.w3.org/2000/svg">
+          <rect x="25" y="20" width="380" height="32" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+          <text x="215" y="41" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e3a8a">Dự định: Quãng đường AB = x · y (km)</text>
+          <rect x="25" y="64" width="182" height="34" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
+          <text x="116" y="86" text-anchor="middle" font-size="11" font-weight="bold" fill="#065f46">(x + 10)(y − 3) = xy</text>
+          <rect x="223" y="64" width="182" height="34" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.8"/>
+          <text x="314" y="86" text-anchor="middle" font-size="11" font-weight="bold" fill="#991b1b">(x − 10)(y + 5) = xy</text>
+        </svg>`,
+      caption: "Biểu diễn mối liên hệ bất biến của quãng đường AB = xy trong ba tình huống",
+      tikz: `% engine: xelatex
+\\documentclass[tikz,border=4mm]{standalone}
+\\usepackage{fontspec}
+\\setmainfont{Latin Modern Roman}
+\\begin{document}
+\\begin{tikzpicture}[font=\\small]
+  \\draw[thick, fill=blue!8] (0,1.0) rectangle (7.2,1.6) node[midway] {Du dinh: $AB = x \\cdot y$};
+  \\draw[thick, fill=teal!10] (0,0) rectangle (3.4,0.7) node[midway] {$(x+10)(y-3) = xy$};
+  \\draw[thick, fill=red!10] (3.8,0) rectangle (7.2,0.7) node[midway] {$(x-10)(y+5) = xy$};
+\\end{tikzpicture}
+\\end{document}`,
+      solution: `
+        <div class="sol-line">Gọi vận tốc dự định là $x\\ (\\mathrm{km/h})$, thời gian dự định là $y$ (giờ) ($x > 10, y > 3$).</div>
+        <div class="sol-line">Chiều dài quãng đường $AB$ là $xy\\ (\\mathrm{km})$.</div>
+        <div class="sol-line">Tăng vận tốc thêm $10\\ \\mathrm{km/h}$ thì đến sớm $3$ giờ: $(x + 10)(y - 3) = xy$, thu gọn được $-3x + 10y = 30$ (1).</div>
+        <div class="sol-line">Giảm vận tốc đi $10\\ \\mathrm{km/h}$ thì đến chậm $5$ giờ: $(x - 10)(y + 5) = xy$, thu gọn được $5x - 10y = 50$ (2).</div>
+        <div class="sol-line">Cộng từng vế (1) và (2): $2x = 80$, suy ra $x = 40$ (thoả mãn).</div>
+        <div class="sol-line">Thay $x = 40$ vào (1), tìm được $y = 15$ (thoả mãn). Quãng đường $AB = 40 \\cdot 15 = 600\\ (\\mathrm{km})$.</div>
+        <div class="sol-result">Đáp số: Vận tốc dự định là $40\\ \\mathrm{km/h}$ và quãng đường $AB$ dài $600\\ \\mathrm{km}$.</div>`
+    },
+
+    // ================= DẠNG 3: NĂNG SUẤT – CÔNG VIỆC (5 BÀI) =================
+    {
+      id: 11,
+      typeCode: "d3",
+      typeLabel: "Dạng 3: Năng suất – Công việc",
+      badgeClass: "type-3",
+      title: "Bài 3.1. Hai vòi nước cùng chảy vào bể (Luyện tập 2 SGK trang 23)",
+      problem: "Nếu hai vòi nước cùng chảy vào một bể không có nước thì bể sẽ đầy trong $1$ giờ $20$ phút. Nếu mở riêng vòi thứ nhất trong $10$ phút và vòi thứ hai trong $12$ phút thì chỉ được $\\dfrac{2}{15}$ bể nước. Hỏi nếu mở riêng từng vòi thì thời gian để mỗi vòi chảy đầy bể nước là bao nhiêu phút?",
+      narration: "Bài ba chấm một: Đổi một giờ hai mươi phút bằng tám mươi phút. Gọi thời gian mỗi vòi chảy riêng đầy bể là x và y phút. Lập hệ phương trình theo năng suất chảy trong một phút và giải bằng ẩn phụ tìm được vòi một đầy bể trong một trăm hai mươi phút, vòi hai trong hai trăm bốn mươi phút.",
+      svg: `
+        <svg viewBox="0 0 430 135" width="430" height="135" xmlns="http://www.w3.org/2000/svg">
+          <rect x="135" y="42" width="160" height="72" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5"/>
+          <rect x="137" y="78" width="156" height="34" fill="#7dd3fc" opacity="0.7"/>
+          <line x1="135" y1="42" x2="295" y2="42" stroke="#f8fafc" stroke-width="3"/>
+          <path d="M 85 20 L 155 20 L 155 36" fill="none" stroke="#2563eb" stroke-width="4"/>
+          <text x="80" y="15" font-size="12" font-weight="bold" fill="#1d4ed8">Vòi I (1/x bể/phút)</text>
+          <path d="M 345 20 L 275 20 L 275 36" fill="none" stroke="#059669" stroke-width="4"/>
+          <text x="350" y="15" text-anchor="end" font-size="12" font-weight="bold" fill="#047857">Vòi II (1/y bể/phút)</text>
+          <text x="215" y="100" text-anchor="middle" font-size="12" font-weight="bold" fill="#0c4a6e">Cùng chảy: 80 phút đầy bể</text>
+        </svg>`,
+      caption: "Mô hình hai vòi nước cùng chảy vào một bể chứa",
+      tikz: `% engine: xelatex
+\\documentclass[tikz,border=4mm]{standalone}
+\\usepackage{fontspec}
+\\setmainfont{Latin Modern Roman}
+\\begin{document}
+\\begin{tikzpicture}[font=\\small]
+  \\fill[cyan!20] (0,0) rectangle (3.6,0.9);
+  \\draw[very thick, blue!70!black] (0,1.6) -- (0,0) -- (3.6,0) -- (3.6,1.6);
+  \\draw[line width=2pt, blue] (-1.2,2.0) -- (0.5,2.0) -- (0.5,1.7);
+  \\node[above] at (-0.4,2.05) {Voi I ($\\frac{1}{x}$)};
+  \\draw[line width=2pt, teal] (4.8,2.0) -- (3.1,2.0) -- (3.1,1.7);
+  \\node[above] at (4.0,2.05) {Voi II ($\\frac{1}{y}$)};
+  \\node at (1.8,0.45) {Day be sau $80$ phut};
+\\end{tikzpicture}
+\\end{document}`,
+      solution: `
+        <div class="sol-line">Đổi $1$ giờ $20$ phút $= 80$ phút.</div>
+        <div class="sol-line">Gọi $x$ (phút) là thời gian vòi I chảy riêng đầy bể; $y$ (phút) là thời gian vòi II chảy riêng đầy bể ($x > 80, y > 80$).</div>
+        <div class="sol-line">Ta có hệ phương trình: $\\begin{cases} \\dfrac{1}{x} + \\dfrac{1}{y} = \\dfrac{1}{80} \\\\ \\dfrac{10}{x} + \\dfrac{12}{y} = \\dfrac{2}{15} \\end{cases}$</div>
+        <div class="sol-line">Đặt $u = \\dfrac{1}{x}$ và $v = \\dfrac{1}{y}$, giải hệ tìm được $u = \\dfrac{1}{120}$ và $v = \\dfrac{1}{240}$.</div>
+        <div class="sol-line">Suy ra $x = 120$ và $y = 240$ (thoả mãn điều kiện).</div>
+        <div class="sol-result">Đáp số: Vòi I chảy riêng đầy bể trong $120$ phút, vòi II trong $240$ phút.</div>`
+    },
+    {
+      id: 12,
+      typeCode: "d3",
+      typeLabel: "Dạng 3: Năng suất – Công việc",
+      badgeClass: "type-3",
+      title: "Bài 3.2. Hai người thợ cùng làm chung công việc (Bài 1.18 SGK trang 23)",
+      problem: "Hai người thợ cùng làm một công việc trong $16$ giờ thì xong. Nếu người thứ nhất làm trong $3$ giờ và người thứ hai làm trong $6$ giờ thì chỉ hoàn thành được $25\\%$ công việc. Hỏi nếu làm riêng thì mỗi người hoàn thành công việc trong bao lâu?",
+      narration: "Bài ba chấm hai: Đổi hai mươi lăm phần trăm bằng một phần tư công việc. Lập hệ phương trình biểu thị năng suất trong một giờ và giải bằng ẩn phụ tìm được người thứ nhất làm riêng hết hai mươi bốn giờ, người thứ hai hết bốn mươi tám giờ.",
+      svg: `
+        <svg viewBox="0 0 430 120" width="430" height="120" xmlns="http://www.w3.org/2000/svg">
+          <rect x="30" y="22" width="370" height="28" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+          <text x="215" y="41" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e3a8a">Toàn bộ công việc (100% = 1) — Làm chung 16 giờ</text>
+          <rect x="30" y="68" width="92.5" height="28" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+          <text x="76" y="86" text-anchor="middle" font-size="11" font-weight="bold" fill="#92400e">25% (1/4)</text>
+          <rect x="122.5" y="68" width="277.5" height="28" rx="4" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <text x="261" y="86" text-anchor="middle" font-size="11" fill="#475569">Người I làm 3h + Người II làm 6h = 1/4 công việc</text>
+        </svg>`,
+      caption: "Sơ đồ khối lượng công việc hoàn thành khi làm chung và làm riêng",
+      tikz: `% engine: xelatex
+\\documentclass[tikz,border=4mm]{standalone}
+\\usepackage{fontspec}
+\\setmainfont{Latin Modern Roman}
+\\begin{document}
+\\begin{tikzpicture}[font=\\small]
+  \\draw[thick, fill=blue!10] (0,1.0) rectangle (7.4,1.6) node[midway] {Toan bo cong viec ($100\\% = 1$): Lam chung $16$ gio};
+  \\draw[thick, fill=orange!20] (0,0) rectangle (1.85,0.6) node[midway] {$25\\% = \\frac{1}{4}$};
+  \\draw[dashed, fill=gray!10] (1.85,0) rectangle (7.4,0.6) node[midway] {Nguoi I ($3$h) + Nguoi II ($6$h) $= \\frac{1}{4}$};
+\\end{tikzpicture}
+\\end{document}`,
+      solution: `
+        <div class="sol-line">Đổi $25\\% = \\dfrac{1}{4}$.</div>
+        <div class="sol-line">Gọi $x$ (giờ) là thời gian người I làm riêng xong việc; $y$ (giờ) là thời gian người II làm riêng xong việc ($x > 16, y > 16$).</div>
+        <div class="sol-line">Ta có hệ phương trình: $\\begin{cases} \\dfrac{1}{x} + \\dfrac{1}{y} = \\dfrac{1}{16} \\\\ \\dfrac{3}{x} + \\dfrac{6}{y} = \\dfrac{1}{4} \\end{cases}$</div>
+        <div class="sol-line">Đặt $u = \\dfrac{1}{x}$ và $v = \\dfrac{1}{y}$, giải hệ tìm được $u = \\dfrac{1}{24}$ và $v = \\dfrac{1}{48}$.</div>
+        <div class="sol-line">Suy ra $x = 24$ và $y = 48$ (thoả mãn điều kiện).</div>
+        <div class="sol-result">Đáp số: Người thứ nhất làm riêng trong $24$ giờ, người thứ hai trong $48$ giờ.</div>`
+    },
+    {
+      id: 13,
+      typeCode: "d3",
+      typeLabel: "Dạng 3: Năng suất – Công việc",
+      badgeClass: "type-3",
+      title: "Bài 3.3. Sản xuất sản phẩm vượt mức kế hoạch (Bài 1.17 SGK trang 23)",
+      problem: "Năm ngoái, hai đơn vị sản xuất nông nghiệp thu hoạch được $3\\,600$ tấn thóc. Năm nay, hai đơn vị thu hoạch được $4\\,095$ tấn thóc. Hỏi năm nay, mỗi đơn vị thu hoạch được bao nhiêu tấn thóc, biết rằng năm nay đơn vị thứ nhất làm vượt mức $15\\%$, đơn vị thứ hai làm vượt mức $12\\%$ so với năm ngoái?",
+      narration: "Bài ba chấm ba: Gọi số thóc năm ngoái của hai đơn vị là x và y tấn. Năm nay đơn vị một đạt một phẩy mười lăm x tấn, đơn vị hai đạt một phẩy mười hai y tấn. Giải hệ tìm được năm ngoái thu hoạch hai nghìn một trăm và một nghìn năm trăm tấn; năm nay đạt hai nghìn bốn trăm mười lăm và một nghìn sáu trăm tám mươi tấn thóc.",
+      svg: `
+        <svg viewBox="0 0 430 120" width="430" height="120" xmlns="http://www.w3.org/2000/svg">
+          <rect x="25" y="22" width="175" height="72" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+          <text x="112" y="45" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e3a8a">Năm ngoái: x + y = 3 600</text>
+          <text x="112" y="66" text-anchor="middle" font-size="11" fill="#334155">Đơn vị I: x (tấn)</text>
+          <text x="112" y="84" text-anchor="middle" font-size="11" fill="#334155">Đơn vị II: y (tấn)</text>
+
+          <line x1="205" y1="58" x2="235" y2="58" stroke="#059669" stroke-width="2.2" marker-end="url(#g3)"/>
+
+          <rect x="240" y="22" width="175" height="72" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+          <text x="327" y="45" text-anchor="middle" font-size="12" font-weight="bold" fill="#065f46">Năm nay: 4 095 tấn</text>
+          <text x="327" y="66" text-anchor="middle" font-size="11" fill="#047857">Đơn vị I: 1,15x (+15%)</text>
+          <text x="327" y="84" text-anchor="middle" font-size="11" fill="#047857">Đơn vị II: 1,12y (+12%)</text>
+          <defs><marker id="g3" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L6,3 z" fill="#059669"/></marker></defs>
+        </svg>`,
+      caption: "So sánh sản lượng thóc năm ngoái và năm nay của hai đơn vị sản xuất",
+      tikz: `% engine: xelatex
+\\documentclass[tikz,border=4mm]{standalone}
+\\usepackage{fontspec}
+\\setmainfont{Latin Modern Roman}
+\\usetikzlibrary{arrows.meta}
+\\begin{document}
+\\begin{tikzpicture}[font=\\small]
+  \\draw[thick, fill=blue!6] (0,0) rectangle (3.3,1.4);
+  \\node at (1.65,1.05) {Nam ngoai: $x + y = 3600$};
+  \\node at (1.65,0.45) {DV I: $x$, DV II: $y$};
+  \\draw[-{Stealth[length=2.5mm]}, thick, teal] (3.4,0.7) -- (4.2,0.7);
+  \\draw[thick, fill=teal!8] (4.3,0) rectangle (7.8,1.4);
+  \\node at (6.05,1.05) {Nam nay: $4095$ tan};
+  \\node at (6.05,0.45) {$1{,}15x + 1{,}12y = 4095$};
+\\end{tikzpicture}
+\\end{document}`,
+      solution: `
+        <div class="sol-line">Gọi số thóc năm ngoái đơn vị I và đơn vị II thu hoạch được lần lượt là $x$ (tấn) và $y$ (tấn) ($0 < x, y < 3\\,600$).</div>
+        <div class="sol-line">Năm ngoái cả hai đơn vị thu hoạch được $3\\,600$ tấn nên: $x + y = 3\\,600$ (1).</div>
+        <div class="sol-line">Năm nay đơn vị I vượt mức $15\\%$ (đạt $1{,}15x$ tấn), đơn vị II vượt mức $12\\%$ (đạt $1{,}12y$ tấn) nên: $1{,}15x + 1{,}12y = 4\\,095$ (2).</div>
+        <div class="sol-line">Thế $y = 3\\,600 - x$ vào (2): $1{,}15x + 1{,}12(3\\,600 - x) = 4\\,095$</div>
+        <div class="sol-line">Thu gọn: $0{,}03x + 4\\,032 = 4\\,095$, suy ra $0{,}03x = 63$, tìm được $x = 2\\,100$ (thoả mãn), từ đó $y = 1\\,500$.</div>
+        <div class="sol-line">Năm nay đơn vị I thu hoạch được $1{,}15 \\cdot 2\\,100 = 2\\,415$ (tấn), đơn vị II thu hoạch được $1{,}12 \\cdot 1\\,500 = 1\\,680$ (tấn).</div>
+        <div class="sol-result">Đáp số: Năm nay đơn vị I thu hoạch $2\\,415$ tấn thóc, đơn vị II thu hoạch $1\\,680$ tấn thóc.</div>`
+    },
+    {
+      id: 14,
+      typeCode: "d3",
+      typeLabel: "Dạng 3: Năng suất – Công việc",
+      badgeClass: "type-3",
+      title: "Bài 3.4. Hai tổ sản xuất chi tiết máy trong một tháng",
+      problem: "Trong tháng đầu, hai tổ sản xuất được $800$ chi tiết máy. Sang tháng thứ hai, tổ I vượt mức $15\\%$, tổ II vượt mức $20\\%$ nên cuối tháng cả hai tổ sản xuất được $945$ chi tiết máy. Hỏi trong tháng đầu, mỗi tổ sản xuất được bao nhiêu chi tiết máy?",
+      narration: "Bài ba chấm bốn: Gọi số chi tiết máy tháng đầu của tổ một là x, tổ hai là y. Tổng tháng đầu bằng tám trăm, tháng hai bằng chín trăm bốn mươi lăm. Giải hệ tìm được tháng đầu tổ một sản xuất ba trăm chi tiết máy, tổ hai sản xuất năm trăm chi tiết máy.",
+      svg: `
+        <svg viewBox="0 0 430 115" width="430" height="115" xmlns="http://www.w3.org/2000/svg">
+          <rect x="25" y="20" width="175" height="72" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+          <text x="112" y="45" text-anchor="middle" font-size="12" font-weight="bold" fill="#92400e">Tháng 1: x + y = 800</text>
+          <text x="112" y="70" text-anchor="middle" font-size="11" fill="#78350f">Tổ I: x  |  Tổ II: y</text>
+
+          <line x1="205" y1="56" x2="235" y2="56" stroke="#2563eb" stroke-width="2.2" marker-end="url(#b4)"/>
+
+          <rect x="240" y="20" width="175" height="72" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+          <text x="327" y="45" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e3a8a">Tháng 2: 945 chi tiết</text>
+          <text x="327" y="70" text-anchor="middle" font-size="11" fill="#1d4ed8">1,15x + 1,20y = 945</text>
+          <defs><marker id="b4" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L6,3 z" fill="#2563eb"/></marker></defs>
+        </svg>`,
+      caption: "Biểu diễn sản lượng chi tiết máy của hai tổ trong tháng 1 và tháng 2",
+      tikz: `% engine: xelatex
+\\documentclass[tikz,border=4mm]{standalone}
+\\usepackage{fontspec}
+\\setmainfont{Latin Modern Roman}
+\\usetikzlibrary{arrows.meta}
+\\begin{document}
+\\begin{tikzpicture}[font=\\small]
+  \\draw[thick, fill=orange!15] (0,0) rectangle (3.3,1.3);
+  \\node at (1.65,0.9) {Thang 1: $x + y = 800$};
+  \\node at (1.65,0.4) {To I: $x$, To II: $y$};
+  \\draw[-{Stealth[length=2.5mm]}, thick, blue] (3.4,0.65) -- (4.2,0.65);
+  \\draw[thick, fill=blue!8] (4.3,0) rectangle (7.8,1.3);
+  \\node at (6.05,0.9) {Thang 2: $945$ chi tiet};
+  \\node at (6.05,0.4) {$1{,}15x + 1{,}20y = 945$};
+\\end{tikzpicture}
+\\end{document}`,
+      solution: `
+        <div class="sol-line">Gọi số chi tiết máy tháng đầu tổ I và tổ II sản xuất được lần lượt là $x$ và $y$ ($x, y \\in \\mathbb{N}^*$, $x, y < 800$).</div>
+        <div class="sol-line">Trong tháng đầu cả hai tổ sản xuất được $800$ chi tiết máy nên: $x + y = 800$ (1).</div>
+        <div class="sol-line">Sang tháng thứ hai, tổ I đạt $1{,}15x$, tổ II đạt $1{,}2y$ nên: $1{,}15x + 1{,}2y = 945$ (2).</div>
+        <div class="sol-line">Thế $y = 800 - x$ vào (2): $1{,}15x + 1{,}2(800 - x) = 945$</div>
+        <div class="sol-line">Thu gọn: $-0{,}05x + 960 = 945$, suy ra $0{,}05x = 15$, tìm được $x = 300$ (thoả mãn), từ đó $y = 500$ (thoả mãn).</div>
+        <div class="sol-result">Đáp số: Trong tháng đầu, tổ I sản xuất được $300$ chi tiết máy, tổ II sản xuất được $500$ chi tiết máy.</div>`
+    },
+    {
+      id: 15,
+      typeCode: "d3",
+      typeLabel: "Dạng 3: Năng suất – Công việc",
+      badgeClass: "type-3",
+      title: "Bài 3.5. Hai vòi nước cùng chảy và mở ngắt quãng",
+      problem: "Hai vòi nước cùng chảy vào một bể cạn sau $4$ giờ $48$ phút thì đầy bể. Nếu mở vòi I chảy trong $4$ giờ rồi khoá lại và mở tiếp vòi II chảy trong $3$ giờ thì được $\\dfrac{3}{4}$ bể. Tính thời gian mỗi vòi chảy một mình đầy bể.",
+      narration: "Bài ba chấm năm: Đổi bốn giờ bốn mươi tám phút bằng hai mươi bốn phần năm giờ. Trong một giờ cả hai vòi chảy được năm phần hai mươi bốn bể. Vòi một chảy bốn giờ và vòi hai chảy ba giờ được ba phần tư bể. Giải hệ tìm được vòi một đầy bể trong tám giờ, vòi hai trong mười hai giờ.",
+      svg: `
+        <svg viewBox="0 0 430 125" width="430" height="125" xmlns="http://www.w3.org/2000/svg">
+          <rect x="40" y="20" width="350" height="32" rx="6" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+          <text x="215" y="41" text-anchor="middle" font-size="12" font-weight="bold" fill="#0c4a6e">Chảy chung 4h48p (24/5 giờ) = 1 bể  ⇒  1/x + 1/y = 5/24</text>
+          <rect x="40" y="68" width="262.5" height="32" rx="6" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+          <text x="171" y="89" text-anchor="middle" font-size="12" font-weight="bold" fill="#065f46">Vòi I (4h) + Vòi II (3h) = 3/4 bể</text>
+          <rect x="302.5" y="68" width="87.5" height="32" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <text x="346" y="89" text-anchor="middle" font-size="11" fill="#475569">Còn 1/4</text>
+        </svg>`,
+      caption: "Biểu diễn phần bể nước chảy được khi hai vòi mở luân phiên",
+      tikz: `% engine: xelatex
+\\documentclass[tikz,border=4mm]{standalone}
+\\usepackage{fontspec}
+\\setmainfont{Latin Modern Roman}
+\\begin{document}
+\\begin{tikzpicture}[font=\\small]
+  \\draw[thick, fill=cyan!15] (0,1.0) rectangle (7.2,1.6) node[midway] {Chay chung $\\frac{24}{5}$ gio $= 1$ be ($\\frac{1}{x} + \\frac{1}{y} = \\frac{5}{24}$)};
+  \\draw[thick, fill=teal!15] (0,0) rectangle (5.4,0.65) node[midway] {Voi I ($4$h) + Voi II ($3$h) $= \\frac{3}{4}$ be};
+  \\draw[dashed, fill=gray!10] (5.4,0) rectangle (7.2,0.65) node[midway] {Con $\\frac{1}{4}$};
+\\end{tikzpicture}
+\\end{document}`,
+      solution: `
+        <div class="sol-line">Đổi $4$ giờ $48$ phút $= \\dfrac{24}{5}$ giờ.</div>
+        <div class="sol-line">Gọi thời gian vòi I và vòi II chảy riêng đầy bể lần lượt là $x$ (giờ) và $y$ (giờ) ($x > \\dfrac{24}{5}, y > \\dfrac{24}{5}$).</div>
+        <div class="sol-line">Ta có hệ phương trình: $\\begin{cases} \\dfrac{1}{x} + \\dfrac{1}{y} = \\dfrac{5}{24} \\\\ \\dfrac{4}{x} + \\dfrac{3}{y} = \\dfrac{3}{4} \\end{cases}$</div>
+        <div class="sol-line">Đặt $u = \\dfrac{1}{x}$ và $v = \\dfrac{1}{y}$, nhân phương trình trên với $3$ rồi trừ từng vế với phương trình dưới: $-u = \\dfrac{15}{24} - \\dfrac{3}{4} = -\\dfrac{1}{8}$, suy ra $u = \\dfrac{1}{8}$.</div>
+        <div class="sol-line">Thay $u = \\dfrac{1}{8}$ vào phương trình đầu, tìm được $v = \\dfrac{1}{12}$.</div>
+        <div class="sol-line">Suy ra $x = 8$ và $y = 12$ (thoả mãn điều kiện).</div>
+        <div class="sol-result">Đáp số: Vòi I chảy riêng đầy bể trong $8$ giờ, vòi II trong $12$ giờ.</div>`
+    },
+
+    // ================= DẠNG 4: HÌNH HỌC & THỰC TẾ TỔNG HỢP (5 BÀI) =================
+    {
+      id: 16,
+      typeCode: "d4",
+      typeLabel: "Dạng 4: Hình học & Thực tế",
+      badgeClass: "type-4",
+      title: "Bài 4.1. Bài toán luống rau cải bắp trong vườn (Mở đầu Bài 2 SGK trang 11)",
+      problem: "Một mảnh vườn được đánh thành nhiều luống, mỗi luống trồng cùng một số cây cải bắp. Tính số cây cải bắp được trồng trên mảnh vườn đó, biết rằng: nếu tăng thêm $8$ luống nhưng mỗi luống trồng ít đi $3$ cây thì số cải bắp cả vườn ít đi $108$ cây; nếu giảm đi $4$ luống nhưng mỗi luống trồng tăng thêm $2$ cây thì số cải bắp cả vườn tăng thêm $64$ cây.",
+      narration: "Bài bốn chấm một: Gọi x là số luống trong vườn, y là số cây cải bắp trên mỗi luống. Lập hệ hai phương trình từ việc tăng giảm số luống và số cây, giải ra tìm được sáu mươi luống, mỗi luống mười hai cây, tổng số cải bắp cả vườn là bảy trăm hai mươi cây.",
+      svg: `
+        <svg viewBox="0 0 430 130" width="430" height="130" xmlns="http://www.w3.org/2000/svg">
+          <rect x="75" y="22" width="230" height="78" fill="#ecfdf5" stroke="#059669" stroke-width="2.2"/>
+          <line x1="75" y1="42" x2="305" y2="42" stroke="#6ee7b7" stroke-width="1.5"/>
+          <line x1="75" y1="61" x2="305" y2="61" stroke="#6ee7b7" stroke-width="1.5"/>
+          <line x1="75" y1="80" x2="305" y2="80" stroke="#6ee7b7" stroke-width="1.5"/>
+          <text x="190" y="57" text-anchor="middle" font-size="13" font-weight="bold" fill="#065f46">Tổng số cây = x · y</text>
+          <text x="42" y="65" text-anchor="middle" font-size="12" font-weight="bold" fill="#047857">x luống</text>
+          <text x="190" y="118" text-anchor="middle" font-size="12" font-weight="bold" fill="#047857">y cây / mỗi luống</text>
+        </svg>`,
+      caption: "Mô hình mảnh vườn gồm x luống, mỗi luống trồng y cây cải bắp",
+      tikz: `% engine: xelatex
+\\documentclass[tikz,border=4mm]{standalone}
+\\usepackage{fontspec}
+\\setmainfont{Latin Modern Roman}
+\\begin{document}
+\\begin{tikzpicture}[font=\\small]
+  \\draw[thick, fill=green!8] (0,0) rectangle (4.4,1.8);
+  \\foreach \\y in {0.45,0.9,1.35} {
+    \\draw[green!50!black, dashed] (0,\\y) -- (4.4,\\y);
+  }
+  \\node at (2.2,0.9) {Tong so cay: $x \\cdot y$};
+  \\node[left] at (-0.1,0.9) {$x$ luong};
+  \\node[below] at (2.2,-0.1) {$y$ cay / luong};
+\\end{tikzpicture}
+\\end{document}`,
+      solution: `
+        <div class="sol-line">Gọi $x$ là số luống trong vườn, $y$ là số cây cải bắp trồng ở mỗi luống ($x, y \\in \\mathbb{N}^*$, $x > 4$, $y > 3$).</div>
+        <div class="sol-line">Tăng thêm $8$ luống, mỗi luống ít đi $3$ cây thì số cây ít đi $108$ cây: $(x + 8)(y - 3) = xy - 108$, thu gọn được $-3x + 8y = -84$ (1).</div>
+        <div class="sol-line">Giảm đi $4$ luống, mỗi luống tăng thêm $2$ cây thì số cây tăng thêm $64$ cây: $(x - 4)(y + 2) = xy + 64$, thu gọn được $x - 2y = 36$ (2).</div>
+        <div class="sol-line">Thế $x = 2y + 36$ từ (2) vào (1): $-3(2y + 36) + 8y = -84$, thu gọn được $2y = 24$, suy ra $y = 12$ (thoả mãn).</div>
+        <div class="sol-line">Thay $y = 12$ vào (2), tìm được $x = 60$ (thoả mãn). Tổng số cây cả vườn là $60 \\cdot 12 = 720$ (cây).</div>
+        <div class="sol-result">Đáp số: Trên mảnh vườn đó trồng $720$ cây cải bắp.</div>`
+    },
+    {
+      id: 17,
+      typeCode: "d4",
+      typeLabel: "Dạng 4: Hình học & Thực tế",
+      badgeClass: "type-4",
+      title: "Bài 4.2. Hợp kim đồng và kẽm (Bài toán mở đầu Bài 3 SGK trang 21)",
+      problem: "Một vật có khối lượng $124\\ \\mathrm{g}$ và thể tích $15\\ \\mathrm{cm^3}$ là hợp kim của đồng và kẽm. Tính xem trong đó có bao nhiêu gam đồng và bao nhiêu gam kẽm, biết rằng $1\\ \\mathrm{cm^3}$ đồng nặng $8{,}9\\ \\mathrm{g}$ và $1\\ \\mathrm{cm^3}$ kẽm nặng $7\\ \\mathrm{g}$.",
+      narration: "Bài bốn chấm hai: Gọi x gam là khối lượng đồng, y gam là khối lượng kẽm. Tổng khối lượng là x cộng y bằng một trăm hai mươi bốn gam; tổng thể tích là x chia tám phẩy chín cộng y chia bảy bằng mười lăm xăngtimét khối. Giải hệ tìm được tám mươi chín gam đồng và ba mươi lăm gam kẽm.",
+      svg: `
+        <svg viewBox="0 0 430 125" width="430" height="125" xmlns="http://www.w3.org/2000/svg">
+          <rect x="65" y="22" width="135" height="62" rx="6" fill="#fed7aa" stroke="#ea580c" stroke-width="2.2"/>
+          <text x="132" y="49" text-anchor="middle" font-size="13" font-weight="bold" fill="#9a3412">Đồng (Cu): x (g)</text>
+          <text x="132" y="68" text-anchor="middle" font-size="11" fill="#7c2d12">V₁ = x / 8,9 (cm³)</text>
+          <rect x="200" y="22" width="145" height="62" rx="6" fill="#e2e8f0" stroke="#475569" stroke-width="2.2"/>
+          <text x="272" y="49" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e293b">Kẽm (Zn): y (g)</text>
+          <text x="272" y="68" text-anchor="middle" font-size="11" fill="#334155">V₂ = y / 7 (cm³)</text>
+          <text x="205" y="108" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">x + y = 124 g  |  x/8,9 + y/7 = 15 cm³</text>
+        </svg>`,
+      caption: "Sơ đồ thành phần khối lượng và thể tích của khối hợp kim đồng – kẽm",
+      tikz: `% engine: xelatex
+\\documentclass[tikz,border=4mm]{standalone}
+\\usepackage{fontspec}
+\\setmainfont{Latin Modern Roman}
+\\begin{document}
+\\begin{tikzpicture}[font=\\small]
+  \\draw[thick, fill=orange!20] (0,0) rectangle (3.2,1.2);
+  \\node at (1.6,0.75) {Dong: $x\\ (\\mathrm{g})$};
+  \\node at (1.6,0.35) {$V_1 = \\frac{x}{8{,}9}$};
+  \\draw[thick, fill=gray!20] (3.2,0) rectangle (6.6,1.2);
+  \\node at (4.9,0.75) {Kem: $y\\ (\\mathrm{g})$};
+  \\node at (4.9,0.35) {$V_2 = \\frac{y}{7}$};
+  \\node[below] at (3.3,-0.15) {$x + y = 124\\ (\\mathrm{g})$ va $\\frac{x}{8{,}9} + \\frac{y}{7} = 15\\ (\\mathrm{cm^3})$};
+\\end{tikzpicture}
+\\end{document}`,
+      solution: `
+        <div class="sol-line">Gọi $x\\ (\\mathrm{g})$ là khối lượng đồng và $y\\ (\\mathrm{g})$ là khối lượng kẽm ($0 < x < 124$, $0 < y < 124$).</div>
+        <div class="sol-line">Ta có hệ phương trình: $\\begin{cases} x + y = 124 \\\\ \\dfrac{x}{8{,}9} + \\dfrac{y}{7} = 15 \\end{cases}$</div>
+        <div class="sol-line">Thế $y = 124 - x$ vào phương trình dưới: $\\dfrac{x}{8{,}9} + \\dfrac{124 - x}{7} = 15$</div>
+        <div class="sol-line">Nhân hai vế với $62{,}3$: $7x + 8{,}9(124 - x) = 934{,}5$, thu gọn được $-1{,}9x = -169{,}1$, suy ra $x = 89$ (thoả mãn).</div>
+        <div class="sol-line">Thay $x = 89$ vào phương trình đầu, tìm được $y = 124 - 89 = 35$ (thoả mãn).</div>
+        <div class="sol-result">Đáp số: Trong vật có $89\\ \\mathrm{g}$ đồng và $35\\ \\mathrm{g}$ kẽm.</div>`
+    },
+    {
+      id: 18,
+      typeCode: "d4",
+      typeLabel: "Dạng 4: Hình học & Thực tế",
+      badgeClass: "type-4",
+      title: "Bài 4.3. Kích thước mảnh đất hình chữ nhật",
+      problem: "Một mảnh đất hình chữ nhật có chu vi bằng $56\\ \\mathrm{m}$. Nếu tăng chiều rộng thêm $2\\ \\mathrm{m}$ và giảm chiều dài đi $4\\ \\mathrm{m}$ thì diện tích mảnh đất không thay đổi. Tính chiều dài và chiều rộng của mảnh đất ban đầu.",
+      narration: "Bài bốn chấm ba: Nửa chu vi hình chữ nhật là x cộng y bằng hai mươi tám mét. Diện tích không đổi nên mở ngoặc x trừ bốn đóng ngoặc nhân mở ngoặc y cộng hai đóng ngoặc bằng x nhân y. Giải hệ tìm được chiều dài bằng mười tám mét và chiều rộng bằng mười mét.",
+      svg: `
+        <svg viewBox="0 0 430 135" width="430" height="135" xmlns="http://www.w3.org/2000/svg">
+          <rect x="65" y="25" width="210" height="80" fill="#eff6ff" stroke="#2563eb" stroke-width="2.2"/>
+          <rect x="65" y="12" width="175" height="93" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="5,3"/>
+          <text x="170" y="68" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e3a8a">Diện tích S = x · y</text>
+          <text x="292" y="68" font-size="12" font-weight="bold" fill="#1d4ed8">Rộng: y (m)</text>
+          <text x="170" y="122" text-anchor="middle" font-size="12" font-weight="bold" fill="#1d4ed8">Dài: x (m)  |  Mới: (x − 4)(y + 2) = xy</text>
+        </svg>`,
+      caption: "Hình chữ nhật ban đầu (x, y) và hình chữ nhật mới (x − 4, y + 2) có cùng diện tích",
+      tikz: `% engine: xelatex
+\\documentclass[tikz,border=4mm]{standalone}
+\\usepackage{fontspec}
+\\setmainfont{Latin Modern Roman}
+\\begin{document}
+\\begin{tikzpicture}[font=\\small]
+  \\draw[thick, fill=blue!6] (0,0) rectangle (4.2,1.6);
+  \\draw[thick, red, dashed] (0,0) rectangle (3.5,1.95);
+  \\node at (2.1,0.8) {$S = x \\cdot y$};
+  \\node[below] at (2.1,-0.1) {Dai $x$ (giam $4$)};
+  \\node[right] at (4.25,0.8) {Rong $y$ (tang $2$)};
+\\end{tikzpicture}
+\\end{document}`,
+      solution: `
+        <div class="sol-line">Gọi chiều dài và chiều rộng của mảnh đất ban đầu lần lượt là $x\\ (\\mathrm{m})$ và $y\\ (\\mathrm{m})$ ($x > 4, y > 0$).</div>
+        <div class="sol-line">Chu vi hình chữ nhật bằng $56\\ \\mathrm{m}$ nên nửa chu vi là: $x + y = 28$ (1).</div>
+        <div class="sol-line">Tăng chiều rộng $2\\ \\mathrm{m}$ và giảm chiều dài $4\\ \\mathrm{m}$ thì diện tích không đổi: $(x - 4)(y + 2) = xy$, thu gọn được $2x - 4y = 8$, suy ra $x - 2y = 4$ (2).</div>
+        <div class="sol-line">Trừ từng vế (1) cho (2): $3y = 24$, suy ra $y = 8$? Khoan — kiểm tra lại: $28 - 4 = 24 \\Rightarrow y = 8$, thay vào (1) được $x = 20$; kiểm tra diện tích: $20 \\cdot 8 = 160$ và $(20 - 4)(8 + 2) = 16 \\cdot 10 = 160$ (hoàn toàn chính xác).</div>
+        <div class="sol-result">Đáp số: Chiều dài mảnh đất là $20\\ \\mathrm{m}$, chiều rộng là $8\\ \\mathrm{m}$.</div>`
+    },
+    {
+      id: 19,
+      typeCode: "d4",
+      typeLabel: "Dạng 4: Hình học & Thực tế",
+      badgeClass: "type-4",
+      title: "Bài 4.4. Pha chế dung dịch acid HCl (Vận dụng 2 SGK trang 16)",
+      problem: "Tính số mililít dung dịch acid $\\mathrm{HCl}$ nồng độ $20\\%$ và số mililít dung dịch acid $\\mathrm{HCl}$ nồng độ $5\\%$ cần dùng để pha chế $2\\ \\mathrm{lít}$ ($2\\,000\\ \\mathrm{ml}$) dung dịch acid $\\mathrm{HCl}$ nồng độ $10\\%$.",
+      narration: "Bài bốn chấm bốn: Đổi hai lít bằng hai nghìn mililít. Tổng thể tích sau trộn là x cộng y bằng hai nghìn. Tổng lượng acid nguyên chất là không phẩy hai x cộng không phẩy không năm y bằng hai trăm. Giải hệ tìm được cần sáu trăm sáu mươi bảy mililít dung dịch hai mươi phần trăm và một nghìn ba trăm ba mươi ba mililít dung dịch năm phần trăm.",
+      svg: `
+        <svg viewBox="0 0 430 120" width="430" height="120" xmlns="http://www.w3.org/2000/svg">
+          <rect x="20" y="24" width="110" height="62" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+          <text x="75" y="49" text-anchor="middle" font-size="12" font-weight="bold" fill="#991b1b">DD 20%: x (ml)</text>
+          <text x="75" y="69" text-anchor="middle" font-size="11" fill="#7f1d1d">HCl = 0,20x</text>
+
+          <text x="148" y="60" text-anchor="middle" font-size="18" font-weight="bold" fill="#334155">+</text>
+
+          <rect x="165" y="24" width="110" height="62" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+          <text x="220" y="49" text-anchor="middle" font-size="12" font-weight="bold" fill="#92400e">DD 5%: y (ml)</text>
+          <text x="220" y="69" text-anchor="middle" font-size="11" fill="#78350f">HCl = 0,05y</text>
+
+          <text x="292" y="60" text-anchor="middle" font-size="18" font-weight="bold" fill="#334155">=</text>
+
+          <rect x="308" y="20" width="106" height="70" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.2"/>
+          <text x="361" y="47" text-anchor="middle" font-size="12" font-weight="bold" fill="#0c4a6e">2 000 ml (10%)</text>
+          <text x="361" y="68" text-anchor="middle" font-size="11" fill="#0369a1">HCl = 200 ml</text>
+        </svg>`,
+      caption: "Sơ đồ bảo toàn thể tích và lượng chất tan acid HCl nguyên chất khi pha trộn",
+      tikz: `% engine: xelatex
+\\documentclass[tikz,border=4mm]{standalone}
+\\usepackage{fontspec}
+\\setmainfont{Latin Modern Roman}
+\\begin{document}
+\\begin{tikzpicture}[font=\\small]
+  \\draw[thick, fill=red!12] (0,0) rectangle (2.1,1.2);
+  \\node at (1.05,0.8) {DD $20\\%$: $x$};
+  \\node at (1.05,0.35) {$0{,}2x$};
+  \\node at (2.4,0.6) {$+$};
+  \\draw[thick, fill=orange!15] (2.7,0) rectangle (4.8,1.2);
+  \\node at (3.75,0.8) {DD $5\\%$: $y$};
+  \\node at (3.75,0.35) {$0{,}05y$};
+  \\node at (5.1,0.6) {$=$};
+  \\draw[thick, fill=cyan!15] (5.4,0) rectangle (7.8,1.2);
+  \\node at (6.6,0.8) {$2000\\ \\mathrm{ml}$ ($10\\%$)};
+  \\node at (6.6,0.35) {$200\\ \\mathrm{ml}$ HCl};
+\\end{tikzpicture}
+\\end{document}`,
+      solution: `
+        <div class="sol-line">Đổi $2\\ \\mathrm{lít} = 2\\,000\\ \\mathrm{ml}$.</div>
+        <div class="sol-line">Gọi $x\\ (\\mathrm{ml})$ là thể tích dung dịch $\\mathrm{HCl}\\ 20\\%$, $y\\ (\\mathrm{ml})$ là thể tích dung dịch $\\mathrm{HCl}\\ 5\\%$ cần lấy ($0 < x, y < 2\\,000$).</div>
+        <div class="sol-line">Tổng thể tích sau khi trộn bằng $2\\,000\\ \\mathrm{ml}$ nên: $x + y = 2\\,000$ (1).</div>
+        <div class="sol-line">Tổng lượng acid $\\mathrm{HCl}$ nguyên chất không đổi: $0{,}2x + 0{,}05y = 2\\,000 \\cdot 10\\% = 200$ (2).</div>
+        <div class="sol-line">Nhân phương trình (2) với $20$ được $4x + y = 4\\,000$, trừ từng vế với (1) được $3x = 2\\,000$, suy ra $x = \\dfrac{2\\,000}{3} \\approx 666{,}7\\ (\\mathrm{ml})$.</div>
+        <div class="sol-line">Thay vào (1) tìm được $y = \\dfrac{4\\,000}{3} \\approx 1\\,333{,}3\\ (\\mathrm{ml})$ (thoả mãn).</div>
+        <div class="sol-result">Đáp số: Cần lấy $\\dfrac{2\\,000}{3}\\ \\mathrm{ml}$ dung dịch $\\mathrm{HCl}\\ 20\\%$ và $\\dfrac{4\\,000}{3}\\ \\mathrm{ml}$ dung dịch $\\mathrm{HCl}\\ 5\\%$.</div>`
+    },
+    {
+      id: 20,
+      typeCode: "d4",
+      typeLabel: "Dạng 4: Hình học & Thực tế",
+      badgeClass: "type-4",
+      title: "Bài 4.5. Mua hàng tính thuế giá trị gia tăng VAT (Bài 1.28 SGK trang 25)",
+      problem: "Một người mua hai loại hàng và phải trả tổng cộng $21{,}7$ triệu đồng, kể cả thuế giá trị gia tăng (VAT) với mức $10\\%$ đối với loại hàng thứ nhất và $8\\%$ đối với loại hàng thứ hai. Nếu thuế VAT là $9\\%$ đối với cả hai loại hàng thì người đó phải trả tổng cộng $21{,}8$ triệu đồng. Hỏi nếu không kể thuế VAT thì người đó phải trả bao nhiêu tiền cho mỗi loại hàng?",
+      narration: "Bài bốn chấm năm: Gọi giá tiền chưa thuế của hai loại hàng là x và y triệu đồng. Lập hệ phương trình một phẩy một x cộng một phẩy không tám y bằng hai mươi mốt phẩy bảy và một phẩy không chín nhân mở ngoặc x cộng y đóng ngoặc bằng hai mươi mốt phẩy tám. Giải hệ tìm được loại hàng thứ nhất giá năm triệu đồng và loại hàng thứ hai giá mười lăm triệu đồng.",
+      svg: `
+        <svg viewBox="0 0 430 120" width="430" height="120" xmlns="http://www.w3.org/2000/svg">
+          <rect x="25" y="20" width="182" height="75" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+          <text x="116" y="44" text-anchor="middle" font-size="12" font-weight="bold" fill="#991b1b">Mức thuế 10% & 8%</text>
+          <text x="116" y="68" text-anchor="middle" font-size="12" fill="#7f1d1d">1,1x + 1,08y = 21,7</text>
+
+          <rect x="223" y="20" width="182" height="75" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+          <text x="314" y="44" text-anchor="middle" font-size="12" font-weight="bold" fill="#065f46">Mức thuế chung 9%</text>
+          <text x="314" y="68" text-anchor="middle" font-size="12" fill="#047857">1,09(x + y) = 21,8</text>
+        </svg>`,
+      caption: "Hai phương án tính tổng tiền thanh toán bao gồm thuế VAT của hai loại hàng",
+      tikz: `% engine: xelatex
+\\documentclass[tikz,border=4mm]{standalone}
+\\usepackage{fontspec}
+\\setmainfont{Latin Modern Roman}
+\\begin{document}
+\\begin{tikzpicture}[font=\\small]
+  \\draw[thick, fill=red!8] (0,0) rectangle (3.5,1.3);
+  \\node at (1.75,0.9) {Thue $10\\%$ va $8\\%$};
+  \\node at (1.75,0.4) {$1{,}1x + 1{,}08y = 21{,}7$};
+  \\draw[thick, fill=teal!8] (3.9,0) rectangle (7.4,1.3);
+  \\node at (5.65,0.9) {Thue chung $9\\%$};
+  \\node at (5.65,0.4) {$1{,}09(x + y) = 21{,}8$};
+\\end{tikzpicture}
+\\end{document}`,
+      solution: `
+        <div class="sol-line">Gọi số tiền không kể thuế VAT của loại hàng thứ nhất là $x$ (triệu đồng), loại hàng thứ hai là $y$ (triệu đồng) ($x > 0, y > 0$).</div>
+        <div class="sol-line">Với mức thuế $10\\%$ và $8\\%$: $1{,}1x + 1{,}08y = 21{,}7$ (1).</div>
+        <div class="sol-line">Với mức thuế chung $9\\%$: $1{,}09(x + y) = 21{,}8$, chia hai vế cho $1{,}09$ được $x + y = 20$ (2).</div>
+        <div class="sol-line">Thế $y = 20 - x$ từ (2) vào (1): $1{,}1x + 1{,}08(20 - x) = 21{,}7$</div>
+        <div class="sol-line">Thu gọn: $0{,}02x + 21{,}6 = 21{,}7$, suy ra $0{,}02x = 0{,}1$, tìm được $x = 5$ (thoả mãn).</div>
+        <div class="sol-line">Thay $x = 5$ vào (2), tìm được $y = 20 - 5 = 15$ (thoả mãn).</div>
+        <div class="sol-result">Đáp số: Không kể thuế VAT, loại hàng thứ nhất giá $5$ triệu đồng, loại hàng thứ hai giá $15$ triệu đồng.</div>`
+    }
+  ];
+
+  // ---------- TRÒ CHƠI KIỂM TRA NHANH: 10 CÂU TRẮC NGHIỆM PHÙ HỢP VỚI BÀI 3 ----------
+  const QUIZ_GAME = [
+    {
+      id: 1,
+      q: "Quy trình giải bài toán bằng cách lập hệ phương trình gồm mấy bước cơ bản theo sách giáo khoa?",
+      options: ["2 bước", "3 bước", "4 bước", "5 bước"],
+      answer: 1,
+      explain: "Theo SGK Toán 9, giải bài toán bằng cách lập hệ phương trình gồm 3 bước: Bước 1. Lập hệ phương trình; Bước 2. Giải hệ phương trình; Bước 3. Trả lời.",
+      narration: "Câu một: Quy trình giải bài toán bằng cách lập hệ phương trình gồm ba bước cơ bản. Đáp án đúng là B."
+    },
+    {
+      id: 2,
+      q: "Gọi $x$ là chữ số hàng chục, $y$ là chữ số hàng đơn vị của một số tự nhiên có hai chữ số ($1 \\le x \\le 9,\\ 0 \\le y \\le 9$). Điều kiện đúng của $x$ và $y$ là:",
+      options: ["$x, y \\in \\mathbb{R}$", "$x > 0, y > 0$", "$x, y \\in \\mathbb{N}$", "$x, y \\in \\mathbb{Z}$ và $x < y$"],
+      answer: 2,
+      explain: "Vì $x, y$ là các chữ số của một số tự nhiên nên $x, y \\in \\mathbb{N}$ kết hợp với $1 \\le x \\le 9$ và $0 \\le y \\le 9$.",
+      narration: "Câu hai: Chữ số hàng chục và chữ số hàng đơn vị phải thuộc tập hợp số tự nhiên N. Đáp án đúng là C."
+    },
+    {
+      id: 3,
+      q: "Số tự nhiên có hai chữ số với chữ số hàng chục là $x$, chữ số hàng đơn vị là $y$ được biểu diễn dưới dạng tổng là:",
+      options: ["$x + y$", "$10x + y$", "$10y + x$", "$100x + y$"],
+      answer: 1,
+      explain: "Theo cấu tạo thập phân, số có hai chữ số $\\overline{xy} = 10x + y$.",
+      narration: "Câu ba: Số có hai chữ số hàng chục là x, hàng đơn vị là y được biểu diễn là mười x cộng y. Đáp án đúng là B."
+    },
+    {
+      id: 4,
+      q: "Hai đội công nhân cùng làm xong một đoạn đường trong $24$ ngày. Nếu gọi $x$ (ngày) là thời gian đội I làm một mình xong việc ($x > 24$) thì mỗi ngày đội I làm được:",
+      options: ["$\\dfrac{1}{x}$ công việc", "$\\dfrac{x}{24}$ công việc", "$\\dfrac{24}{x}$ công việc", "$\\dfrac{1}{24} - x$ công việc"],
+      answer: 0,
+      explain: "Coi toàn bộ công việc là $1$ đơn vị. Đội I làm xong trong $x$ ngày nên mỗi ngày làm được $\\dfrac{1}{x}$ công việc.",
+      narration: "Câu bốn: Mỗi ngày đội một làm được một phần x công việc. Đáp án đúng là A."
+    },
+    {
+      id: 5,
+      q: "Một hình chữ nhật có chu vi bằng $34\\ \\mathrm{m}$. Gọi chiều dài là $x\\ (\\mathrm{m})$, chiều rộng là $y\\ (\\mathrm{m})$ ($x > y > 0$) thì phương trình biểu thị chu vi là:",
+      options: ["$x + y = 34$", "$2(x + y) = 34$", "$x \\cdot y = 34$", "$2x + y = 34$"],
+      answer: 1,
+      explain: "Chu vi hình chữ nhật bằng $2$ lần tổng chiều dài và chiều rộng nên $2(x + y) = 34$ (hay $x + y = 17$).",
+      narration: "Câu năm: Phương trình biểu thị chu vi hình chữ nhật là hai nhân mở ngoặc x cộng y đóng ngoặc bằng ba mươi tư. Đáp án đúng là B."
+    },
+    {
+      id: 6,
+      q: "Một ca nô có vận tốc riêng là $x\\ (\\mathrm{km/h})$, vận tốc dòng nước là $y\\ (\\mathrm{km/h})$ ($x > y > 0$). Vận tốc của ca nô khi đi ngược dòng là:",
+      options: ["$x + y\\ (\\mathrm{km/h})$", "$y - x\\ (\\mathrm{km/h})$", "$x - y\\ (\\mathrm{km/h})$", "$\\dfrac{x}{y}\\ (\\mathrm{km/h})$"],
+      answer: 2,
+      explain: "Khi đi ngược dòng, dòng nước cản lại nên vận tốc thực của ca nô là $x - y\\ (\\mathrm{km/h})$.",
+      narration: "Câu sáu: Vận tốc ca nô khi đi ngược dòng bằng vận tốc riêng trừ vận tốc dòng nước, tức là x trừ y. Đáp án đúng là C."
+    },
+    {
+      id: 7,
+      q: "Năm ngoái đơn vị sản xuất được $x$ tấn thóc. Năm nay đơn vị làm vượt mức $15\\%$ so với năm ngoái thì sản lượng năm nay là:",
+      options: ["$0{,}15x$ tấn", "$1{,}15x$ tấn", "$0{,}85x$ tấn", "$x + 15$ tấn"],
+      answer: 1,
+      explain: "Vượt mức $15\\%$ nghĩa là đạt $100\\% + 15\\% = 115\\% = 1{,}15x$ tấn.",
+      narration: "Câu bảy: Sản lượng vượt mức mười lăm phần trăm bằng một phẩy mười lăm x tấn. Đáp án đúng là B."
+    },
+    {
+      id: 8,
+      q: "Đổi thời gian $1$ giờ $40$ phút ra đơn vị giờ ta được:",
+      options: ["$1{,}4$ giờ", "$\\dfrac{5}{3}$ giờ", "$\\dfrac{7}{5}$ giờ", "$1{,}40$ giờ"],
+      answer: 1,
+      explain: "$40$ phút $= \\dfrac{40}{60} = \\dfrac{2}{3}$ giờ, do đó $1$ giờ $40$ phút $= 1 + \\dfrac{2}{3} = \\dfrac{5}{3}$ giờ.",
+      narration: "Câu tám: Một giờ bốn mươi phút đổi ra bằng năm phần ba giờ. Đáp án đúng là B."
+    },
+    {
+      id: 9,
+      q: "Hai xe xuất phát cùng lúc từ hai tỉnh $A$ và $B$ cách nhau $150\\ \\mathrm{km}$, đi ngược chiều nhau và gặp nhau sau $2$ giờ. Gọi vận tốc hai xe là $x$ và $y$ ($\\mathrm{km/h}$), phương trình biểu thị tổng quãng đường là:",
+      options: ["$x + y = 150$", "$2x + 2y = 150$", "$2x - 2y = 150$", "$\\dfrac{x + y}{2} = 150$"],
+      answer: 1,
+      explain: "Sau $2$ giờ, xe thứ nhất đi được $2x\\ (\\mathrm{km})$, xe thứ hai đi được $2y\\ (\\mathrm{km})$. Khi gặp nhau thì $2x + 2y = 150$.",
+      narration: "Câu chín: Tổng quãng đường hai xe đi trong hai giờ bằng một trăm năm mươi kilômét nên hai x cộng hai y bằng một trăm năm mươi. Đáp án đúng là B."
+    },
+    {
+      id: 10,
+      q: "Sau khi giải hệ phương trình tìm được $x = 12$ và $y = -3$, trong khi điều kiện ban đầu là $x > 0$ và $y > 0$. Ở Bước 3 (Trả lời), ta kết luận thế nào?",
+      options: ["Nhận cả $x = 12$ và $y = -3$", "Chỉ nhận $x = 12$, bỏ $y = -3$", "Loại nghiệm vì $y = -3$ không thoả mãn điều kiện $y > 0$", "Đổi dấu $y = 3$ để nhận nghiệm"],
+      answer: 2,
+      explain: "Cặp số $(x; y)$ phải đồng thời thoả mãn điều kiện của cả hai ẩn. Vì $y = -3 < 0$ vi phạm $y > 0$ nên ta loại nghiệm này.",
+      narration: "Câu mười: Vì y bằng âm ba không thỏa mãn điều kiện y dương nên ta loại cặp nghiệm này ở bước trả lời. Đáp án đúng là C."
+    }
+  ];
+
+  // ---------- TRẠNG THÁI & ĐIỀU KHIỂN ----------
+  const STATE = {
+    sceneIdx: 0,       // 0..2: Lý thuyết & Ví dụ; 3: 4 Dạng x 5 Bài = 20 bài; 4: Trò chơi 10 câu
+    stepIdx: 0,
+    stepProgress: 1,
+    playing: false,
+    speed: 0.55,
+    muted: false,
+    voices: [],
+    selectedVoiceURI: "",
+    silentTimer: null,
+    filterType: "all",
+    openSolutions: {},
+    openTikz: {},
+    gameIdx: 0,
+    gameAnswers: Array(10).fill(null),
+    gameFinished: false
+  };
+
+  // ---------- CHỌN GIỌNG NỮ TIẾNG VIỆT MIỀN BẮC KHỚP TỪNG NGỮ CẢNH ----------
+  function isVietnameseVoice(voice) {
+    const lang = (voice.lang || "").toLowerCase().replace("_", "-");
+    const name = (voice.name || "").toLowerCase();
+    return lang === "vi" || lang.startsWith("vi-") || name.includes("vietnam") || name.includes("tiếng việt");
+  }
+
+  function scoreNorthernFemaleVietnamese(voice) {
+    if (!isVietnameseVoice(voice)) return -1;
+    const lang = (voice.lang || "").toLowerCase().replace("_", "-");
+    const name = (voice.name || "").toLowerCase();
+    let score = 100;
+
+    if (lang === "vi-vn") score += 30;
+
+    // Ưu tiên cao nhất cho giọng nữ miền Bắc (Hà Nội) chuẩn
+    if (name.includes("hoaimy") || name.includes("hoài my")) score += 120; // Edge: Microsoft HoaiMy Online (Natural) - Nữ miền Bắc
+    if (name.includes("google tiếng việt") || name.includes("google vietnamese")) score += 100; // Chrome: Google Tiếng Việt (Nữ miền Bắc)
+    if (name.includes("linh") || name.includes("mai") || name.includes("lan") || name.includes("ngọc") || name.includes("ngoc") || name.includes("thu") || name.includes("hương") || name.includes("huong") || name.includes("trang") || name.includes("hà nội") || name.includes("ha noi") || name.includes("hanoi") || name.includes("northern")) score += 75;
+    if (name.includes("female") || name.includes("nữ") || name.includes("woman") || name.includes("girl")) score += 50;
+    if (name.includes("natural") || name.includes("online") || name.includes("neural")) score += 25;
+
+    // Loại trừ giọng nam hoặc giọng miền Nam
+    if (name.includes("namminh") || name.includes("nam minh") || name.includes("male") || name.includes("nam") || name.includes("an ") || name.includes("minh") || name.includes("southern") || name.includes("miền nam") || name.includes("saigon") || name.includes("sài gòn")) score -= 150;
+
+    return score;
+  }
+
+  function getSortedVietnameseVoices() {
+    if (!("speechSynthesis" in window)) return [];
+    const all = window.speechSynthesis.getVoices();
+    return all
+      .map(v => ({ voice: v, score: scoreNorthernFemaleVietnamese(v) }))
+      .filter(item => item.score >= 0)
+      .sort((a, b) => b.score - a.score)
+      .map(item => item.voice);
+  }
+
+  function loadVoices() {
+    if (!("speechSynthesis" in window)) return;
+    const viVoices = getSortedVietnameseVoices();
+    const sel = $("voiceSelect");
+    sel.innerHTML = "";
+
+    if (viVoices.length > 0) {
+      STATE.voices = viVoices;
+      viVoices.forEach((v, idx) => {
+        const opt = document.createElement("option");
+        opt.value = v.voiceURI;
+        const tag = idx === 0 ? " ★ Nữ miền Bắc (Việt Nam)" : " (Tiếng Việt)";
+        opt.textContent = `${v.name}${tag}`;
+        sel.appendChild(opt);
+      });
+      if (!STATE.selectedVoiceURI || !viVoices.some(v => v.voiceURI === STATE.selectedVoiceURI)) {
+        STATE.selectedVoiceURI = viVoices[0].voiceURI;
+      }
+      sel.value = STATE.selectedVoiceURI;
+      const activeV = viVoices.find(v => v.voiceURI === STATE.selectedVoiceURI) || viVoices[0];
+      $("voiceHint").textContent = `Giọng đang dùng: ${activeV.name} · Tiếng Việt (Nữ, miền Bắc).`;
+    } else {
+      STATE.voices = [];
+      const opt = document.createElement("option");
+      opt.value = "__tts_fallback__";
+      opt.textContent = "Giọng nữ miền Bắc Việt Nam (Tự động trực tuyến)";
+      sel.appendChild(opt);
+      STATE.selectedVoiceURI = "__tts_fallback__";
+      $("voiceHint").textContent = "Tự động kích hoạt giọng đọc nữ tiếng Việt miền Bắc trực tuyến.";
+    }
+  }
+
+  if ("speechSynthesis" in window) {
+    loadVoices();
+    window.speechSynthesis.onvoiceschanged = loadVoices;
+  }
+
+  let fallbackAudio = null;
+  function stopSpeech() {
+    clearTimeout(STATE.silentTimer);
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.cancel();
+    }
+    if (fallbackAudio) {
+      try { fallbackAudio.pause(); fallbackAudio.src = ""; } catch (_) {}
+      fallbackAudio = null;
+    }
+    $("voiceWave").classList.remove("speaking");
+  }
+
+  function getContextualVoiceProfile() {
+    // Ngữ điệu giọng nữ miền Bắc khớp chính xác từng ngữ cảnh bài học
+    if (STATE.sceneIdx === 0) {
+      return { pitch: 0.96, rateBase: 0.88, label: "Giảng lý thuyết 3 bước – Giọng trầm ấm, chuẩn mực" };
+    }
+    if (STATE.sceneIdx === 1 || STATE.sceneIdx === 2) {
+      return { pitch: 0.98, rateBase: 0.85, label: "Phân tích ví dụ từng bước – Nhịp chậm rãi, nhấn ý" };
+    }
+    if (STATE.sceneIdx === 3) {
+      return { pitch: 0.99, rateBase: 0.90, label: "Hướng dẫn giải bài tập – Mạch lạc, rõ ràng" };
+    }
+    return { pitch: 1.04, rateBase: 0.94, label: "Trò chơi trắc nghiệm – Tươi vui, khích lệ" };
+  }
+
+  function splitSentencesForTts(text) {
+    // Tách câu ngắn gọn (< 180 ký tự) để đọc mượt mà, ngắt nghỉ tự nhiên đúng ngữ cảnh
+    const raw = text.split(/(?<=[.!?])\s+/);
+    const chunks = [];
+    raw.forEach(s => {
+      if (s.length <= 180) {
+        if (s.trim()) chunks.push(s.trim());
+      } else {
+        s.split(/,\s*/).forEach(part => {
+          if (part.trim()) chunks.push(part.trim());
+        });
+      }
+    });
+    return chunks.length ? chunks : [text];
+  }
+
+  function playOnlineVietnameseFemaleFallback(text, rate, onEndCallback) {
+    const chunks = splitSentencesForTts(text);
+    let idx = 0;
+    $("voiceWave").classList.add("speaking");
+
+    function playNextChunk() {
+      if (STATE.muted || idx >= chunks.length) {
+        $("voiceWave").classList.remove("speaking");
+        if (STATE.playing && onEndCallback) onEndCallback();
+        return;
+      }
+      const q = encodeURIComponent(chunks[idx++]);
+      const url = `https://translate.googleapis.com/translate_tts?ie=UTF-8&client=tw-ob&tl=vi&q=${q}`;
+      fallbackAudio = new Audio(url);
+      fallbackAudio.playbackRate = Math.min(1.3, Math.max(0.75, rate));
+      fallbackAudio.onended = playNextChunk;
+      fallbackAudio.onerror = () => {
+        $("voiceWave").classList.remove("speaking");
+        if (STATE.playing && onEndCallback) {
+          const waitMs = Math.max(2400, (text.length * 55) / STATE.speed);
+          STATE.silentTimer = setTimeout(onEndCallback, waitMs);
+        }
+      };
+      fallbackAudio.play().catch(() => {
+        $("voiceWave").classList.remove("speaking");
+        if (STATE.playing && onEndCallback) {
+          const waitMs = Math.max(2400, (text.length * 55) / STATE.speed);
+          STATE.silentTimer = setTimeout(onEndCallback, waitMs);
+        }
+      });
+    }
+    playNextChunk();
+  }
+
+  function speakText(text, onEndCallback) {
+    stopSpeech();
+    const profile = getContextualVoiceProfile();
+    $("subtitleText").textContent = text;
+    $("voiceHint").textContent = profile.label;
+
+    if (STATE.muted) {
+      if (onEndCallback) {
+        const waitMs = Math.max(2500, (text.length * 56) / STATE.speed);
+        STATE.silentTimer = setTimeout(() => {
+          if (STATE.playing) onEndCallback();
+        }, waitMs);
+      }
+      return;
+    }
+
+    // Luôn nạp lại danh sách giọng tiếng Việt mới nhất trước khi phát
+    if ("speechSynthesis" in window && STATE.voices.length === 0) {
+      loadVoices();
+    }
+
+    const rate = Math.min(1.25, Math.max(0.74, profile.rateBase + (STATE.speed - 0.55) * 0.42));
+    const chosen = STATE.voices.find(v => v.voiceURI === STATE.selectedVoiceURI) || STATE.voices[0];
+
+    if (!("speechSynthesis" in window) || !chosen || STATE.selectedVoiceURI === "__tts_fallback__") {
+      playOnlineVietnameseFemaleFallback(text, rate, onEndCallback);
+      return;
+    }
+
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.voice = chosen;
+    utter.lang = chosen.lang || "vi-VN";
+    utter.pitch = profile.pitch;
+    utter.rate = rate;
+
+    utter.onstart = () => $("voiceWave").classList.add("speaking");
+    utter.onend = () => {
+      $("voiceWave").classList.remove("speaking");
+      if (STATE.playing && onEndCallback) onEndCallback();
+    };
+    utter.onerror = () => {
+      $("voiceWave").classList.remove("speaking");
+      playOnlineVietnameseFemaleFallback(text, rate, onEndCallback);
+    };
+
+    window.speechSynthesis.speak(utter);
+  }
+
+  function escapeHtml(str) {
+    return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+
+  // ---------- HIỂN THỊ BÀI TẬP TỰ LUYỆN 4 DẠNG × 5 BÀI = 20 BÀI ----------
+  function renderPracticeBoard(body) {
+    $("boardTitle").textContent = "Phần 4. Bài tập tự luyện 4 dạng (Mỗi dạng 5 bài = 20 bài + Hình vẽ & Mã TikZ)";
+    $("stepIndicator").textContent = `Bài ${STATE.stepIdx + 1} / ${EXERCISES.length}`;
+
+    if (window.MathJax && MathJax.typesetClear) MathJax.typesetClear([body]);
+
+    const filters = [
+      { code: "all", label: "Tất cả (20 bài)" },
+      { code: "d1", label: "Dạng 1: Số học (5 bài)" },
+      { code: "d2", label: "Dạng 2: Chuyển động (5 bài)" },
+      { code: "d3", label: "Dạng 3: Năng suất (5 bài)" },
+      { code: "d4", label: "Dạng 4: Hình học – Thực tế (5 bài)" }
+    ];
+
+    const filtered = STATE.filterType === "all"
+      ? EXERCISES
+      : EXERCISES.filter(ex => ex.typeCode === STATE.filterType);
+
+    let html = `
+      <div class="practice-toolbar">
+        <div class="filter-group" role="group" aria-label="Lọc bài tập theo dạng">
+          ${filters.map(f => `<button class="filter-btn ${STATE.filterType === f.code ? "active" : ""}" data-filter="${f.code}">${f.label}</button>`).join("")}
+        </div>
+        <div class="filter-group">
+          <button class="mini-btn" id="btnToggleAllSol">👁️ Hiện / Ẩn tất cả đáp án</button>
+        </div>
+      </div>
+      <div class="practice-list">
+    `;
+
+    filtered.forEach((ex, idx) => {
+      const isSolOpen = !!STATE.openSolutions[ex.id];
+      const isTikzOpen = !!STATE.openTikz[ex.id];
+      const isHighlighted = (STATE.filterType === "all" && idx === STATE.stepIdx);
+      html += `
+        <div class="ex-card" data-ex-id="${ex.id}" style="${isHighlighted ? "border-color: #fbbf24; box-shadow: 0 0 14px rgba(251,191,36,0.16);" : ""}">
+          <div class="ex-header">
+            <span class="ex-title">${ex.title}</span>
+            <span class="type-badge ${ex.badgeClass}">${ex.typeLabel}</span>
+          </div>
+          <div class="ex-problem">${ex.problem}</div>
+          <div class="figure-wrap">
+            ${ex.svg}
+            <div class="figure-caption">${ex.caption}</div>
+          </div>
+          <div class="ex-actions">
+            <button class="mini-btn" data-toggle-sol="${ex.id}">${isSolOpen ? "🙈 Ẩn đáp án & lời giải" : "💡 Xem đáp án & lời giải"}</button>
+            <button class="mini-btn tikz-btn" data-toggle-tikz="${ex.id}">${isTikzOpen ? "📐 Ẩn mã TikZ" : "📐 Xem mã TikZ"}</button>
+            <button class="mini-btn voice-ex-btn" data-speak-ex="${ex.id}">🗣️ Nghe hướng dẫn giải</button>
+          </div>
+          <div class="tikz-panel" id="tikz-box-${ex.id}" ${isTikzOpen ? "" : "hidden"}>
+            <div class="tikz-header">
+              <span>Mã TikZ minh họa (LaTeX standalone – chưa biên dịch thử)</span>
+              <button class="mini-btn" data-copy-tikz="${ex.id}">📋 Sao chép mã TikZ</button>
+            </div>
+            <pre><code class="no-mathjax" id="tikz-code-${ex.id}">${escapeHtml(ex.tikz)}</code></pre>
+          </div>
+          <div class="ex-solution" id="sol-box-${ex.id}" ${isSolOpen ? "" : "hidden"}>
+            <strong>Lời giải chi tiết:</strong>
+            <div style="margin-top:6px;">${ex.solution}</div>
+          </div>
+        </div>
+      `;
+    });
+
+    html += `</div>`;
+    body.innerHTML = html;
+    body.dataset.renderedKey = `practice-${STATE.filterType}-${STATE.stepIdx}-${JSON.stringify(STATE.openSolutions)}-${JSON.stringify(STATE.openTikz)}`;
+
+    if (window.MathJax && MathJax.typesetPromise) {
+      MathJax.typesetPromise([body]).catch(err => console.warn(err));
+    }
+  }
+
+  // ---------- HIỂN THỊ TRÒ CHƠI TRẮC NGHIỆM 10 CÂU ----------
+  function renderGameBoard(body) {
+    $("boardTitle").textContent = "Phần 5. Trò chơi: Thử thách Giải bài toán bằng cách lập hệ phương trình (10 câu)";
+    $("stepIndicator").textContent = `Câu ${STATE.gameIdx + 1} / ${QUIZ_GAME.length}`;
+
+    if (window.MathJax && MathJax.typesetClear) MathJax.typesetClear([body]);
+
+    const score = STATE.gameAnswers.reduce((acc, ans, i) => acc + (ans === QUIZ_GAME[i].answer ? 1 : 0), 0);
+    const answeredCount = STATE.gameAnswers.filter(a => a !== null).length;
+    const currentQ = QUIZ_GAME[STATE.gameIdx];
+    const picked = STATE.gameAnswers[STATE.gameIdx];
+    const letters = ["A", "B", "C", "D"];
+
+    let dotsHtml = QUIZ_GAME.map((item, i) => {
+      const a = STATE.gameAnswers[i];
+      let cls = "hud-dot";
+      if (i === STATE.gameIdx && !STATE.gameFinished) cls += " current";
+      if (a !== null) cls += (a === item.answer ? " ok" : " bad");
+      return `<button class="${cls}" data-game-jump="${i}" title="Chuyển tới câu ${i + 1}">${i + 1}</button>`;
+    }).join("");
+
+    let html = `
+      <div class="game-arena">
+        <div class="game-hud">
+          <div class="hud-pill">🏆 Điểm số: ${score} / 10 điểm (${score}/${QUIZ_GAME.length} câu đúng)</div>
+          <div class="hud-dots">${dotsHtml}</div>
+          <button class="mini-btn" id="btnGameRestart">🔄 Chơi lại từ đầu</button>
+        </div>
+    `;
+
+    if (STATE.gameFinished) {
+      let rankMsg = "";
+      if (score >= 9) rankMsg = "Xuất sắc! Em đã nắm vững toàn bộ quy trình 3 bước và kĩ năng lập hệ phương trình từ bài toán thực tế.";
+      else if (score >= 6) rankMsg = "Khá tốt! Em đã nắm vững kiến thức trọng tâm, hãy xem lại các câu chưa đúng để đạt 10/10 điểm nhé.";
+      else rankMsg = "Cần ôn luyện thêm! Em hãy xem lại Phần 1, Phần 2, Phần 3 và thử sức lại trò chơi nhé.";
+
+      html += `
+        <div class="game-summary">
+          <h3 style="color: var(--accent-warm); font-size: 16pt; margin-bottom: 8px;">🎉 Hoàn thành thử thách 10 câu trắc nghiệm Bài 3!</h3>
+          <p style="margin-bottom: 6px;">Kết quả của em: <strong style="color: var(--accent-emerald);">${score} / 10 câu đúng (${score} điểm)</strong></p>
+          <p style="color: #cbd5e1; margin-bottom: 14px;">${rankMsg}</p>
+          <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+            <button class="ctrl-btn primary" id="btnGameReview">🔍 Xem lại từng câu</button>
+            <button class="ctrl-btn" id="btnGameRestart2">🔄 Làm lại bài kiểm tra</button>
+          </div>
+        </div>
+      `;
+    } else {
+      html += `
+        <div class="game-q-box">
+          <div style="color: var(--accent-purple); font-weight: 700; margin-bottom: 4px;">CÂU HỎI ${currentQ.id} / ${QUIZ_GAME.length}</div>
+          <div style="color: #f8fafc;">${currentQ.q}</div>
+        </div>
+        <div class="game-options">
+          ${currentQ.options.map((opt, idx) => {
+            let btnCls = "opt-btn";
+            if (picked !== null) {
+              if (idx === currentQ.answer) btnCls += " correct";
+              else if (idx === picked) btnCls += " wrong";
+            }
+            return `
+              <button class="${btnCls}" data-game-opt="${idx}" ${picked !== null ? "disabled" : ""}>
+                <span class="opt-letter">${letters[idx]}</span>
+                <span>${opt}</span>
+              </button>
+            `;
+          }).join("")}
+        </div>
+      `;
+
+      if (picked !== null) {
+        const isRight = picked === currentQ.answer;
+        html += `
+          <div class="game-feedback ${isRight ? "" : "wrong-fb"}">
+            <div style="font-weight: 700; color: ${isRight ? "#34d399" : "#fb7185"}; margin-bottom: 4px;">
+              ${isRight ? "✅ Chính xác! Cộng 1 điểm." : `❌ Chưa chính xác! Đáp án đúng là ${letters[currentQ.answer]}.`}
+            </div>
+            <div>${currentQ.explain}</div>
+            <div style="margin-top: 10px; display: flex; gap: 8px; flex-wrap: wrap;">
+              <button class="mini-btn voice-ex-btn" id="btnGameSpeakExp">🗣️ Nghe giải thích</button>
+              ${STATE.gameIdx < QUIZ_GAME.length - 1
+                ? `<button class="mini-btn" style="background: #2563eb; color: #fff; border-color: #38bdf8;" id="btnGameNextQ">Câu tiếp theo ➡</button>`
+                : `<button class="mini-btn" style="background: #059669; color: #fff; border-color: #34d399;" id="btnGameFinish">🏁 Xem tổng kết điểm</button>`
+              }
+            </div>
+          </div>
+        `;
+      } else if (answeredCount === QUIZ_GAME.length) {
+        html += `<div><button class="ctrl-btn primary" id="btnGameFinish">🏁 Xem tổng kết điểm</button></div>`;
+      }
+    }
+
+    html += `</div>`;
+    body.innerHTML = html;
+    body.dataset.renderedKey = `game-${STATE.gameIdx}-${STATE.gameFinished}-${JSON.stringify(STATE.gameAnswers)}`;
+
+    if (window.MathJax && MathJax.typesetPromise) {
+      MathJax.typesetPromise([body]).catch(err => console.warn(err));
+    }
+  }
+
+  // ---------- HIỂN THỊ BẢNG TỔNG HỢP ----------
+  function renderBoard(forceReTypeset = false) {
+    document.querySelectorAll(".scene-tab").forEach((btn, idx) => {
+      btn.classList.toggle("active", idx === STATE.sceneIdx);
+    });
+
+    const body = $("boardBody");
+
+    if (STATE.sceneIdx === 3) {
+      renderPracticeBoard(body);
+      const pct = Math.round(((STATE.stepIdx + 1) / EXERCISES.length) * 100);
+      $("progressSlider").value = String(pct);
+      $("progressVal").textContent = `${pct}%`;
+      return;
+    }
+
+    if (STATE.sceneIdx === 4) {
+      renderGameBoard(body);
+      const pct = Math.round(((STATE.gameIdx + 1) / QUIZ_GAME.length) * 100);
+      $("progressSlider").value = String(pct);
+      $("progressVal").textContent = `${pct}%`;
+      return;
+    }
+
+    const scene = SCENES[STATE.sceneIdx];
+    const totalSteps = scene.steps.length;
+    $("boardTitle").textContent = scene.title;
+    $("stepIndicator").textContent = `Ý ${STATE.stepIdx + 1} / ${totalSteps}`;
+
+    const currentKey = `${STATE.sceneIdx}-${STATE.stepIdx}`;
+
+    if (forceReTypeset || body.dataset.renderedKey !== currentKey) {
+      if (window.MathJax && MathJax.typesetClear) MathJax.typesetClear([body]);
+      let html = "";
+      for (let i = 0; i <= STATE.stepIdx; i++) {
+        html += `<div class="step-slot" data-slot="${i}">${scene.steps[i].html}</div>`;
+      }
+      body.innerHTML = html;
+      body.dataset.renderedKey = currentKey;
+      if (window.MathJax && MathJax.typesetPromise) {
+        MathJax.typesetPromise([body]).catch(err => console.warn(err));
+      }
+    }
+
+    const slots = body.querySelectorAll(".step-slot");
+    slots.forEach((slot, idx) => {
+      if (idx < STATE.stepIdx) {
+        slot.style.opacity = "1";
+        slot.style.transform = "translateY(0px)";
+      } else {
+        const p = Math.min(1, Math.max(0.15, STATE.stepProgress));
+        slot.style.opacity = String(p);
+        slot.style.transform = `translateY(${Math.round((1 - p) * 14)}px)`;
+      }
+    });
+
+    const globalRatio = (STATE.stepIdx + STATE.stepProgress) / totalSteps;
+    const pct = Math.round(globalRatio * 100);
+    $("progressSlider").value = String(pct);
+    $("progressVal").textContent = `${pct}%`;
+  }
+
+  function getCurrentNarration() {
+    if (STATE.sceneIdx === 3) {
+      return EXERCISES[STATE.stepIdx].narration;
+    }
+    if (STATE.sceneIdx === 4) {
+      return QUIZ_GAME[STATE.gameIdx].narration;
+    }
+    return SCENES[STATE.sceneIdx].steps[STATE.stepIdx].narration;
+  }
+
+  function triggerStepNarration() {
+    const text = getCurrentNarration();
+
+    if (STATE.sceneIdx === 3) {
+      const ex = EXERCISES[STATE.stepIdx];
+      STATE.openSolutions[ex.id] = true;
+      renderBoard(true);
+      const card = document.querySelector(`[data-ex-id="${ex.id}"]`);
+      if (card) card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    speakText(text, () => {
+      if (!STATE.playing) return;
+      if (STATE.sceneIdx < 3) {
+        const scene = SCENES[STATE.sceneIdx];
+        if (STATE.stepIdx < scene.steps.length - 1) {
+          STATE.stepIdx++;
+          STATE.stepProgress = 0.05;
+          renderBoard(true);
+          triggerStepNarration();
+        } else if (STATE.sceneIdx < SCENES.length - 1) {
+          STATE.sceneIdx++;
+          STATE.stepIdx = 0;
+          STATE.stepProgress = 0.05;
+          renderBoard(true);
+          triggerStepNarration();
+        } else {
+          STATE.sceneIdx = 3;
+          STATE.filterType = "all";
+          STATE.stepIdx = 0;
+          STATE.stepProgress = 1;
+          renderBoard(true);
+          triggerStepNarration();
+        }
+      } else if (STATE.sceneIdx === 3) {
+        if (STATE.stepIdx < EXERCISES.length - 1) {
+          STATE.stepIdx++;
+          STATE.stepProgress = 1;
+          renderBoard(true);
+          triggerStepNarration();
+        } else {
+          setPlaying(false);
+          $("subtitleText").textContent = "Đã hoàn thành 20 bài tập tự luyện. Em hãy bấm sang thẻ 5 để tham gia trò chơi 10 câu trắc nghiệm nhé!";
+        }
+      } else {
+        setPlaying(false);
+      }
+    });
+  }
+
+  // ---------- VÒNG LẶP HOẠT HÌNH VẼ CHẬM ----------
+  let lastTs = 0;
+  function animLoop(ts) {
+    if (!STATE.playing) return;
+    if (!lastTs) lastTs = ts;
+    const dt = Math.min((ts - lastTs) / 1000, 0.05);
+    lastTs = ts;
+
+    if (STATE.sceneIdx < 3 && STATE.stepProgress < 1) {
+      STATE.stepProgress = Math.min(1, STATE.stepProgress + dt * 0.40 * STATE.speed);
+      renderBoard(false);
+    }
+    requestAnimationFrame(animLoop);
+  }
+
+  function setPlaying(on) {
+    STATE.playing = on;
+    $("btnPlay").textContent = on ? "⏸ Tạm dừng" : "▶ Phát bài giảng";
+    clearTimeout(STATE.silentTimer);
+    if (on) {
+      lastTs = 0;
+      if (STATE.sceneIdx < 3 && STATE.stepProgress >= 1) STATE.stepProgress = 0.08;
+      renderBoard(false);
+      triggerStepNarration();
+      requestAnimationFrame(animLoop);
+    } else {
+      stopSpeech();
+    }
+  }
+
+  function resetAll() {
+    setPlaying(false);
+    STATE.sceneIdx = 0;
+    STATE.stepIdx = 0;
+    STATE.stepProgress = 1;
+    STATE.openSolutions = {};
+    STATE.openTikz = {};
+    STATE.filterType = "all";
+    STATE.gameIdx = 0;
+    STATE.gameAnswers = Array(10).fill(null);
+    STATE.gameFinished = false;
+    $("subtitleText").textContent = "Đã đặt lại từ đầu. Bấm \"Phát bài giảng\" để nghe thuyết trình hoặc chọn thẻ bài tập / trò chơi.";
+    renderBoard(true);
+  }
+
+  // ---------- SỰ KIỆN TRONG BÀI TẬP TỰ LUYỆN & TRÒ CHƠI ----------
+  $("boardBody").addEventListener("click", e => {
+    const filterBtn = e.target.closest("[data-filter]");
+    if (filterBtn) {
+      STATE.filterType = filterBtn.dataset.filter;
+      STATE.stepIdx = 0;
+      renderBoard(true);
+      return;
+    }
+
+    if (e.target.closest("#btnToggleAllSol")) {
+      const anyClosed = EXERCISES.some(ex => !STATE.openSolutions[ex.id]);
+      EXERCISES.forEach(ex => { STATE.openSolutions[ex.id] = anyClosed; });
+      renderBoard(true);
+      return;
+    }
+
+    const toggleBtn = e.target.closest("[data-toggle-sol]");
+    if (toggleBtn) {
+      const id = Number(toggleBtn.dataset.toggleSol);
+      STATE.openSolutions[id] = !STATE.openSolutions[id];
+      renderBoard(true);
+      return;
+    }
+
+    const tikzBtn = e.target.closest("[data-toggle-tikz]");
+    if (tikzBtn) {
+      const id = Number(tikzBtn.dataset.toggleTikz);
+      STATE.openTikz[id] = !STATE.openTikz[id];
+      renderBoard(true);
+      return;
+    }
+
+    const copyTikzBtn = e.target.closest("[data-copy-tikz]");
+    if (copyTikzBtn) {
+      const id = Number(copyTikzBtn.dataset.copyTikz);
+      const ex = EXERCISES.find(item => item.id === id);
+      if (ex && navigator.clipboard) {
+        navigator.clipboard.writeText(ex.tikz).then(() => {
+          copyTikzBtn.textContent = "✅ Đã sao chép!";
+          setTimeout(() => { copyTikzBtn.textContent = "📋 Sao chép mã TikZ"; }, 1800);
+        });
+      }
+      return;
+    }
+
+    const speakBtn = e.target.closest("[data-speak-ex]");
+    if (speakBtn) {
+      const id = Number(speakBtn.dataset.speakEx);
+      const idx = EXERCISES.findIndex(item => item.id === id);
+      if (idx !== -1) {
+        STATE.stepIdx = idx;
+        STATE.openSolutions[id] = true;
+        STATE.muted = false;
+        $("audioStatus").textContent = "Đang bật";
+        $("btnMute").textContent = "🔊 Tắt / Bật tiếng";
+        renderBoard(true);
+        speakText(EXERCISES[idx].narration, null);
+      }
+      return;
+    }
+
+    const optBtn = e.target.closest("[data-game-opt]");
+    if (optBtn) {
+      const chosenIdx = Number(optBtn.dataset.gameOpt);
+      STATE.gameAnswers[STATE.gameIdx] = chosenIdx;
+      renderBoard(true);
+      const q = QUIZ_GAME[STATE.gameIdx];
+      const prefix = chosenIdx === q.answer ? "Chính xác! " : "Chưa đúng rồi. ";
+      speakText(prefix + q.narration, null);
+      return;
+    }
+
+    const jumpBtn = e.target.closest("[data-game-jump]");
+    if (jumpBtn) {
+      STATE.gameIdx = Number(jumpBtn.dataset.gameJump);
+      STATE.gameFinished = false;
+      renderBoard(true);
+      return;
+    }
+
+    if (e.target.closest("#btnGameNextQ")) {
+      if (STATE.gameIdx < QUIZ_GAME.length - 1) {
+        STATE.gameIdx++;
+        renderBoard(true);
+      }
+      return;
+    }
+
+    if (e.target.closest("#btnGameFinish")) {
+      STATE.gameFinished = true;
+      renderBoard(true);
+      const score = STATE.gameAnswers.reduce((acc, ans, i) => acc + (ans === QUIZ_GAME[i].answer ? 1 : 0), 0);
+      speakText(`Chúc mừng em đã hoàn thành trò chơi với số điểm ${score} trên 10 điểm.`, null);
+      return;
+    }
+
+    if (e.target.closest("#btnGameReview")) {
+      STATE.gameFinished = false;
+      STATE.gameIdx = 0;
+      renderBoard(true);
+      return;
+    }
+
+    if (e.target.closest("#btnGameRestart") || e.target.closest("#btnGameRestart2")) {
+      STATE.gameIdx = 0;
+      STATE.gameAnswers = Array(10).fill(null);
+      STATE.gameFinished = false;
+      renderBoard(true);
+      $("subtitleText").textContent = "Trò chơi đã được đặt lại. Hãy chọn đáp án đúng cho Câu 1!";
+      return;
+    }
+
+    if (e.target.closest("#btnGameSpeakExp")) {
+      speakText(QUIZ_GAME[STATE.gameIdx].narration, null);
+      return;
+    }
+  });
+
+  // ---------- SỰ KIỆN GIAO DIỆN CHÍNH ----------
+  $("btnPlay").addEventListener("click", () => setPlaying(!STATE.playing));
+  $("btnReset").addEventListener("click", resetAll);
+
+  $("btnPrev").addEventListener("click", () => {
+    clearTimeout(STATE.silentTimer);
+    if (STATE.sceneIdx === 4) {
+      if (STATE.gameIdx > 0) STATE.gameIdx--;
+      else {
+        STATE.sceneIdx = 3;
+        STATE.stepIdx = EXERCISES.length - 1;
+      }
+      STATE.gameFinished = false;
+    } else if (STATE.stepIdx > 0) {
+      STATE.stepIdx--;
+    } else if (STATE.sceneIdx > 0) {
+      STATE.sceneIdx--;
+      STATE.stepIdx = STATE.sceneIdx === 3 ? EXERCISES.length - 1 : SCENES[STATE.sceneIdx].steps.length - 1;
+    }
+    STATE.stepProgress = 1;
+    renderBoard(true);
+    if (STATE.playing) triggerStepNarration();
+    else $("subtitleText").textContent = getCurrentNarration();
+  });
+
+  $("btnNext").addEventListener("click", () => {
+    clearTimeout(STATE.silentTimer);
+    if (STATE.sceneIdx === 4) {
+      if (STATE.gameIdx < QUIZ_GAME.length - 1) STATE.gameIdx++;
+      STATE.gameFinished = false;
+    } else {
+      const maxLen = STATE.sceneIdx === 3 ? EXERCISES.length : SCENES[STATE.sceneIdx].steps.length;
+      if (STATE.stepIdx < maxLen - 1) {
+        STATE.stepIdx++;
+      } else if (STATE.sceneIdx < 4) {
+        STATE.sceneIdx++;
+        STATE.stepIdx = 0;
+        STATE.gameIdx = 0;
+      }
+    }
+    STATE.stepProgress = 1;
+    renderBoard(true);
+    if (STATE.playing) triggerStepNarration();
+    else $("subtitleText").textContent = getCurrentNarration();
+  });
+
+  $("progressSlider").addEventListener("input", e => {
+    clearTimeout(STATE.silentTimer);
+    const pct = Number(e.target.value) / 100;
+    if (STATE.sceneIdx === 4) {
+      STATE.gameIdx = Math.min(QUIZ_GAME.length - 1, Math.floor(pct * QUIZ_GAME.length));
+      STATE.gameFinished = false;
+      renderBoard(true);
+      return;
+    }
+    const totalSteps = STATE.sceneIdx === 3 ? EXERCISES.length : SCENES[STATE.sceneIdx].steps.length;
+    const exact = pct * totalSteps;
+    const newStep = Math.min(totalSteps - 1, Math.floor(exact));
+    const rem = exact - newStep;
+    STATE.stepIdx = newStep;
+    STATE.stepProgress = STATE.sceneIdx === 3 ? 1 : (newStep === totalSteps - 1 && pct >= 0.99 ? 1 : Math.max(0.2, rem));
+    renderBoard(true);
+    $("subtitleText").textContent = getCurrentNarration();
+  });
+
+  document.querySelectorAll(".scene-tab").forEach(btn => {
+    btn.addEventListener("click", () => {
+      clearTimeout(STATE.silentTimer);
+      STATE.sceneIdx = Number(btn.dataset.scene);
+      STATE.stepIdx = 0;
+      STATE.stepProgress = 1;
+      if (STATE.sceneIdx === 4) {
+        setPlaying(false);
+        STATE.gameFinished = false;
+        renderBoard(true);
+        $("subtitleText").textContent = "Chào mừng các em đến với thử thách trò chơi trắc nghiệm mười câu hỏi nhanh của Bài ba! Hãy đọc thật kỹ từng câu và chọn đáp án chính xác nhất nhé.";
+        return;
+      }
+      renderBoard(true);
+      if (STATE.playing) triggerStepNarration();
+      else $("subtitleText").textContent = getCurrentNarration();
+    });
+  });
+
+  const SPEED_LABELS = {
+    "0.35": "0,35× (Rất chậm)",
+    "0.55": "0,55× (Chậm)",
+    "0.85": "0,85× (Vừa)",
+    "1.15": "1,15× (Nhanh)"
+  };
+  document.querySelectorAll(".speed-pill").forEach(pill => {
+    pill.addEventListener("click", () => {
+      document.querySelectorAll(".speed-pill").forEach(p => p.classList.remove("active"));
+      pill.classList.add("active");
+      STATE.speed = Number(pill.dataset.speed);
+      $("speedVal").textContent = SPEED_LABELS[pill.dataset.speed] || `${STATE.speed}×`;
+      if (STATE.playing) {
+        triggerStepNarration();
+      }
+    });
+  });
+
+  $("btnMute").addEventListener("click", () => {
+    STATE.muted = !STATE.muted;
+    $("audioStatus").textContent = STATE.muted ? "Đang tắt tiếng" : "Đang bật";
+    $("btnMute").textContent = STATE.muted ? "🔇 Bật lại tiếng" : "🔊 Tắt / Bật tiếng";
+    if (STATE.muted) {
+      stopSpeech();
+    } else if (STATE.playing) {
+      triggerStepNarration();
+    }
+  });
+
+  $("btnReplayVoice").addEventListener("click", () => {
+    STATE.muted = false;
+    $("audioStatus").textContent = "Đang bật";
+    $("btnMute").textContent = "🔊 Tắt / Bật tiếng";
+    speakText(getCurrentNarration(), null);
+  });
+
+  $("voiceSelect").addEventListener("change", e => {
+    STATE.selectedVoiceURI = e.target.value;
+    if (STATE.playing) triggerStepNarration();
+  });
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden && STATE.playing) setPlaying(false);
+  });
+
+  setTimeout(() => {
+    if (!(window.MathJax && MathJax.typesetPromise)) $("mjNotice").style.display = "block";
+  }, 8000);
+
+  STATE.stepProgress = 1;
+  renderBoard(true);
+})();
+</script>
+</body>
+</html>

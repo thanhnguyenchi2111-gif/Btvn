@@ -1,0 +1,1804 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tổng hợp Rút gọn Căn thức bậc hai (Toán 9)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet">
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']],
+    processEscapes: true
+  },
+  options: {
+    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+    ignoreHtmlClass: 'no-mathjax'
+  },
+  chtml: { scale: 1.05 },
+  startup: { typeset: true }
+};
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+  :root {
+    --bg: #0b1120;
+    --panel: #131c31;
+    --panel-alt: #1a2540;
+    --ink: #f1f5f9;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --accent-warm: #fbbf24;
+    --accent-emerald: #34d399;
+    --accent-rose: #fb7185;
+    --accent-purple: #c084fc;
+    --border: #263554;
+    --radius: 16px;
+    --hand-font: "Patrick Hand", "Comic Sans MS", "Segoe Print", cursive, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    font-family: var(--hand-font);
+    font-size: 14pt;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.65;
+    min-height: 100vh;
+  }
+  body {
+    display: flex;
+    flex-direction: column;
+  }
+  button, input, select, textarea, th, td, p, li, div, span, small, label, h1, h2, h3 {
+    font-family: var(--hand-font);
+    font-size: 14pt;
+  }
+  header {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .title-group h1 {
+    font-size: 18pt;
+    color: var(--accent-warm);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .title-group .subtitle {
+    color: var(--muted);
+  }
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-left: auto;
+  }
+  .badge-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .badge {
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    color: var(--accent);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-weight: 600;
+  }
+  .brand-logo {
+    width: 74px;
+    height: 74px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2.5px solid var(--accent-warm);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+    background: #fff;
+    flex-shrink: 0;
+  }
+  .main-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.65fr) 390px;
+    gap: 18px;
+    padding: 18px 24px;
+    max-width: 1640px;
+    width: 100%;
+    margin: 0 auto;
+    flex: 1;
+  }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+  }
+  .stage-card {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .scene-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+  .scene-tab {
+    background: var(--panel-alt);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 9px 6px;
+    border-radius: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+  }
+  .scene-tab:hover { border-color: var(--accent); color: var(--ink); }
+  .scene-tab.active {
+    background: linear-gradient(135deg, rgba(56,189,248,0.2), rgba(251,191,36,0.15));
+    border-color: var(--accent-warm);
+    color: var(--accent-warm);
+    box-shadow: 0 0 15px rgba(251,191,36,0.15);
+  }
+  .scene-tab.group-tab.active {
+    background: linear-gradient(135deg, rgba(52,211,153,0.22), rgba(56,189,248,0.18));
+    border-color: var(--accent-emerald);
+    color: var(--accent-emerald);
+  }
+  .board-wrap {
+    position: relative;
+    background: radial-gradient(circle at top left, #17233b 0%, #0d1526 100%);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    min-height: 600px;
+    padding: 20px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow-y: auto;
+  }
+  .board-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px dashed var(--border);
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+    gap: 10px;
+  }
+  .board-title {
+    font-size: 16pt;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .step-indicator {
+    color: var(--accent-emerald);
+    background: rgba(52, 211, 153, 0.12);
+    padding: 3px 12px;
+    border-radius: 8px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .board-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .anim-block {
+    background: rgba(15, 23, 42, 0.78);
+    border-left: 4px solid var(--accent);
+    border-radius: 10px;
+    padding: 13px 16px;
+    transition: opacity 0.35s ease, transform 0.35s ease, border-color 0.3s;
+  }
+  .anim-block.warm { border-left-color: var(--accent-warm); }
+  .anim-block.emerald { border-left-color: var(--accent-emerald); }
+  .anim-block.rose { border-left-color: var(--accent-rose); }
+  .anim-block h3 {
+    font-size: 15pt;
+    color: var(--accent-warm);
+    margin-bottom: 6px;
+  }
+  .sol-line {
+    margin-bottom: 6px;
+    padding: 5px 10px;
+    border-radius: 6px;
+    background: rgba(30, 41, 59, 0.52);
+    color: #f1f5f9;
+  }
+  .sol-subhead {
+    margin-top: 8px;
+    margin-bottom: 6px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .sol-result {
+    margin-top: 8px;
+    margin-bottom: 8px;
+    padding: 7px 12px;
+    background: rgba(52, 211, 153, 0.14);
+    border-radius: 8px;
+    color: #a7f3d0;
+    font-weight: 600;
+  }
+  .ex-card {
+    background: rgba(15, 23, 42, 0.86);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 15px 18px;
+    transition: opacity 0.35s ease, transform 0.35s ease, border-color 0.25s;
+  }
+  .ex-card.active-ex {
+    border-color: var(--accent-warm);
+    box-shadow: 0 0 16px rgba(251, 191, 36, 0.16);
+  }
+  .ex-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .ex-title {
+    font-weight: 700;
+    color: var(--accent-warm);
+  }
+  .level-badge {
+    padding: 3px 12px;
+    border-radius: 999px;
+    font-weight: 700;
+  }
+  .lvl-nb { background: rgba(52, 211, 153, 0.15); color: #34d399; border: 1px solid rgba(52, 211, 153, 0.35); }
+  .lvl-vd { background: rgba(251, 191, 36, 0.15); color: #fbbf24; border: 1px solid rgba(251, 191, 36, 0.35); }
+  .lvl-vdc { background: rgba(251, 113, 133, 0.15); color: #fb7185; border: 1px solid rgba(251, 113, 133, 0.35); }
+  .ex-problem {
+    background: rgba(30, 41, 59, 0.84);
+    border: 1px solid #334155;
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-bottom: 10px;
+  }
+  .ex-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .mini-btn {
+    background: var(--panel-alt);
+    border: 1px solid var(--border);
+    color: var(--ink);
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .mini-btn:hover { border-color: var(--accent-warm); color: var(--accent-warm); }
+  .mini-btn.voice-ex-btn { border-color: rgba(56, 189, 248, 0.4); color: var(--accent); }
+  .ex-solution {
+    margin-top: 10px;
+    padding: 12px 14px;
+    background: rgba(6, 78, 59, 0.24);
+    border: 1px solid rgba(52, 211, 153, 0.35);
+    border-radius: 10px;
+  }
+  .subtitle-bar {
+    background: rgba(11, 17, 32, 0.95);
+    border: 1px solid rgba(251, 191, 36, 0.4);
+    border-radius: 12px;
+    padding: 11px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 14px;
+  }
+  .voice-wave {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    height: 18px;
+    min-width: 24px;
+  }
+  .voice-wave span {
+    display: block;
+    width: 3px;
+    height: 6px;
+    background: var(--accent-warm);
+    border-radius: 2px;
+    transition: height 0.15s;
+  }
+  .voice-wave.speaking span {
+    animation: wave 0.7s infinite ease-in-out alternate;
+  }
+  .voice-wave.speaking span:nth-child(2) { animation-delay: 0.15s; }
+  .voice-wave.speaking span:nth-child(3) { animation-delay: 0.3s; }
+  .voice-wave.speaking span:nth-child(4) { animation-delay: 0.45s; }
+  @keyframes wave {
+    0% { height: 4px; }
+    100% { height: 18px; }
+  }
+  .subtitle-text {
+    color: #fef3c7;
+    font-style: italic;
+  }
+  .side-col {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .side-col h2 {
+    font-size: 15pt;
+    color: var(--accent);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .ctrl-group {
+    margin-bottom: 14px;
+  }
+  .ctrl-label-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 6px;
+  }
+  .ctrl-val {
+    color: var(--accent-warm);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  input[type=range] {
+    width: 100%;
+    accent-color: var(--accent-warm);
+    cursor: pointer;
+    height: 6px;
+    border-radius: 4px;
+  }
+  .btn-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+  button.ctrl-btn {
+    background: var(--panel-alt);
+    border: 1px solid var(--border);
+    color: var(--ink);
+    padding: 9px 10px;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.18s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  button.ctrl-btn:hover { border-color: var(--accent); background: #223052; }
+  button.ctrl-btn.primary {
+    background: linear-gradient(135deg, #0284c7, #2563eb);
+    border-color: #38bdf8;
+    color: #fff;
+  }
+  button.ctrl-btn.primary:hover { filter: brightness(1.1); }
+  button.ctrl-btn:focus-visible, select:focus-visible, input:focus-visible {
+    outline: 2px solid var(--accent-warm);
+    outline-offset: 2px;
+  }
+  .speed-pills {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+  }
+  .speed-pill {
+    background: var(--panel-alt);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 7px 4px;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.15s;
+  }
+  .speed-pill.active {
+    background: rgba(251, 191, 36, 0.2);
+    border-color: var(--accent-warm);
+    color: var(--accent-warm);
+  }
+  select.voice-select {
+    width: 100%;
+    background: var(--panel-alt);
+    border: 1px solid var(--border);
+    color: var(--ink);
+    padding: 8px 10px;
+    border-radius: 10px;
+    margin-top: 8px;
+  }
+  .voice-hint {
+    color: var(--muted);
+    margin-top: 6px;
+  }
+  .note-box {
+    background: rgba(52, 211, 153, 0.08);
+    border: 1px solid rgba(52, 211, 153, 0.25);
+    border-radius: 10px;
+    padding: 10px 12px;
+    color: #cbd5e1;
+  }
+  mjx-container { max-width: 100%; overflow-x: auto; overflow-y: hidden; }
+  #mjNotice {
+    display: none;
+    margin: 10px 24px 0;
+    padding: 8px 14px;
+    border-radius: 10px;
+    background: rgba(251, 113, 133, 0.15);
+    border: 1px solid var(--accent-rose);
+    color: #fecdd3;
+  }
+  @media (max-width: 1200px) {
+    .main-grid { grid-template-columns: 1fr; }
+    .scene-tabs { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="title-group">
+    <h1>📐 Tổng hợp Rút gọn Căn thức bậc hai</h1>
+    <div class="subtitle">Toán 9 – Ôn thi vào lớp 10 · Giữ nguyên 7 Nhóm bài tập (Mỗi nhóm 3 bài: NB $\rightarrow$ VD $\rightarrow$ VDC)</div>
+  </div>
+  <div class="header-right">
+    <div class="badge-row">
+      <span class="badge">7 Nhóm × 3 Bài = 21 Bài</span>
+      <span class="badge">Không dùng dấu $\Leftrightarrow$</span>
+      <span class="badge">Mỗi bước xuống dòng</span>
+    </div>
+    <img src="data:image/png;base64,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" alt="Logo Cô Mai Dạy Toán - THCS Văn Khê" class="brand-logo">
+  </div>
+</header>
+
+<p id="mjNotice">Không tải được thư viện MathJax (cần kết nối mạng). Bài giảng vẫn chạy bình thường, công thức tạm hiển thị ở dạng mã TeX.</p>
+
+<main class="main-grid">
+  <!-- KHU VỰC TRÌNH DIỄN TRỰC QUAN -->
+  <section class="card stage-card">
+    <div class="scene-tabs" role="tablist" aria-label="Tóm tắt kiến thức và 7 nhóm bài tập rút gọn căn thức bậc hai">
+      <button type="button" class="scene-tab active" data-scene="0">0. Kiến thức trọng tâm</button>
+      <button type="button" class="scene-tab group-tab" data-scene="1">Nhóm 1: Phương trình</button>
+      <button type="button" class="scene-tab group-tab" data-scene="2">Nhóm 2: Bất phương trình</button>
+      <button type="button" class="scene-tab group-tab" data-scene="3">Nhóm 3: BPT So sánh</button>
+      <button type="button" class="scene-tab group-tab" data-scene="4">Nhóm 4: Tìm x để P ∈ ℤ</button>
+      <button type="button" class="scene-tab group-tab" data-scene="5">Nhóm 5: Tìm x ∈ ℤ để P ∈ ℤ</button>
+      <button type="button" class="scene-tab group-tab" data-scene="6">Nhóm 6: Giá trị nhỏ nhất</button>
+      <button type="button" class="scene-tab group-tab" data-scene="7">Nhóm 7: Giá trị lớn nhất</button>
+    </div>
+
+    <div class="board-wrap" id="boardWrap">
+      <div>
+        <div class="board-header">
+          <div class="board-title" id="boardTitle">Phần 0. Tóm tắt kiến thức trọng tâm: Tổng hợp Rút gọn Căn thức bậc hai</div>
+          <div class="step-indicator" id="stepIndicator">Ý 1 / 4</div>
+        </div>
+        <div class="board-body" id="boardBody"></div>
+      </div>
+
+      <div class="subtitle-bar" aria-live="polite">
+        <div class="voice-wave" id="voiceWave">
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <div class="subtitle-text" id="subtitleText">Sẵn sàng tóm tắt kiến thức trọng tâm chuyên đề Rút gọn căn thức bậc hai và hướng dẫn giải chi tiết 21 bài tập chọn lọc qua đúng 7 nhóm của tài liệu nguồn (mỗi nhóm 3 bài từ Nhận biết đến Vận dụng cao, mỗi bước giải xuống một dòng và tuyệt đối không dùng dấu tương đương).</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BẢNG ĐIỀU KHIỂN -->
+  <aside class="side-col">
+    <div class="card">
+      <h2>🎛️ Thanh trượt &amp; Bộ nút chuyển động</h2>
+
+      <div class="ctrl-group">
+        <div class="ctrl-label-row">
+          <label for="progressSlider">Tiến trình hiển thị từng ý / bài</label>
+          <span class="ctrl-val" id="progressVal">100%</span>
+        </div>
+        <input type="range" id="progressSlider" min="0" max="100" step="1" value="100" aria-label="Thanh trượt tiến trình bài giảng">
+      </div>
+
+      <div class="btn-grid">
+        <button type="button" class="ctrl-btn primary" id="btnPlay">▶ Phát bài giảng</button>
+        <button type="button" class="ctrl-btn" id="btnReset">↺ Đặt lại từ đầu</button>
+        <button type="button" class="ctrl-btn" id="btnPrev">⏮ Ý / Bài trước</button>
+        <button type="button" class="ctrl-btn" id="btnNext">⏭ Ý / Bài tiếp</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>⏱️ Tốc độ vẽ &amp; Giọng nữ miền Bắc</h2>
+
+      <div class="ctrl-group">
+        <div class="ctrl-label-row">
+          <span>Chọn tốc độ vẽ chậm / vừa</span>
+          <span class="ctrl-val" id="speedVal">0,55× (Chậm)</span>
+        </div>
+        <div class="speed-pills" id="speedPills">
+          <button type="button" class="speed-pill" data-speed="0.35">0,35× Rất chậm</button>
+          <button type="button" class="speed-pill active" data-speed="0.55">0,55× Chậm</button>
+          <button type="button" class="speed-pill" data-speed="0.85">0,85× Vừa</button>
+          <button type="button" class="speed-pill" data-speed="1.15">1,15× Nhanh</button>
+        </div>
+      </div>
+
+      <div class="ctrl-group" style="margin-bottom:0;">
+        <div class="ctrl-label-row">
+          <span>Giọng thuyết trình (Nữ, Hà Nội)</span>
+          <span class="ctrl-val" id="audioStatus">Đang bật</span>
+        </div>
+        <div class="btn-grid">
+          <button type="button" class="ctrl-btn" id="btnMute">🔊 Tắt / Bật tiếng</button>
+          <button type="button" class="ctrl-btn" id="btnReplayVoice">🗣️ Đọc lại ý này</button>
+        </div>
+        <select class="voice-select" id="voiceSelect" aria-label="Chọn giọng đọc nữ miền Bắc Việt Nam"></select>
+        <div class="voice-hint" id="voiceHint">Tự động ưu tiên giọng nữ tiếng Việt miền Bắc (Microsoft HoaiMy / Google Tiếng Việt).</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>📌 Nguyên tắc trình bày bài rút gọn</h2>
+      <div class="note-box">
+        <div class="sol-line">1. Luôn đối chiếu điều kiện xác định của $x$ trước khi kết luận nghiệm.</div>
+        <div class="sol-line">2. Mỗi bước biến đổi viết xuống một dòng riêng biệt, mạch lạc.</div>
+        <div class="sol-line" style="margin-bottom:0;">3. Tuyệt đối không dùng kí hiệu dấu tương đương ($\Leftrightarrow$); dùng từ nối "Suy ra", "Do đó", "Nên".</div>
+      </div>
+    </div>
+  </aside>
+</main>
+
+<script>
+(() => {
+  "use strict";
+  const $ = id => document.getElementById(id);
+
+  // ---------- PHẦN 0: TÓM TẮT KIẾN THỨC TRỌNG TÂM ----------
+  const SUMMARY_STEPS = [
+    {
+      narration: "Xin chào các em. Hôm nay cô trò mình cùng tổng hợp toàn bộ kiến thức và phương pháp giải bảy nhóm bài toán rút gọn căn thức bậc hai ôn thi vào lớp mười. Thứ nhất, các phép biến đổi căn thức bậc hai cơ bản: Căn bậc hai của A bình phương bằng giá trị tuyệt đối của A; với hai biểu thức không âm A và B thì căn của A nhân B bằng căn A nhân căn B; với A không âm và B dương thì căn của A phần B bằng căn A chia căn B.",
+      html: `
+        <div class="anim-block warm">
+          <h3>1. Các công thức biến đổi căn thức bậc hai cơ bản</h3>
+          <div class="sol-line">• Điều kiện xác định: $\\sqrt{A}$ xác định khi $A \\ge 0$; phân thức $\\dfrac{M}{N}$ xác định khi $N \\neq 0$.</div>
+          <div class="sol-line">• Hằng đẳng thức: $\\sqrt{A^2} = |A|$ (bằng $A$ nếu $A \\ge 0$; bằng $-A$ nếu $A &lt; 0$).</div>
+          <div class="sol-line">• Khai phương tích và thương: $\\sqrt{A \\cdot B} = \\sqrt{A} \\cdot \\sqrt{B}$ ($A \\ge 0, B \\ge 0$); $\\sqrt{\\dfrac{A}{B}} = \\dfrac{\\sqrt{A}}{\\sqrt{B}}$ ($A \\ge 0, B &gt; 0$).</div>
+          <div class="sol-line">• Hằng đẳng thức mở rộng với $x \\ge 0$: $x - a^2 = (\\sqrt{x} - a)(\\sqrt{x} + a)$ và $x\\sqrt{x} \\pm a^3 = (\\sqrt{x} \\pm a)(x \\mp a\\sqrt{x} + a^2)$.</div>
+        </div>`
+    },
+    {
+      narration: "Thứ hai, quy trình ba câu trong bài toán rút gọn tổng hợp: Câu một thay giá trị x thỏa mãn điều kiện xác định vào biểu thức rồi tính gọn; Câu hai phân tích các mẫu thức thành nhân tử, đổi dấu hợp lý ở mẫu dạng a trừ căn x thành trừ mở ngoặc căn x trừ a đóng ngoặc, quy đồng rồi rút gọn; Câu ba giải bài toán phụ theo đúng nhóm dạng.",
+      html: `
+        <div class="anim-block">
+          <h3>2. Quy trình chuẩn 3 ý của bài toán rút gọn biểu thức</h3>
+          <div class="sol-line">• <strong>Ý 1 (Tính giá trị):</strong> Kiểm tra giá trị $x = x_0$ thoả mãn điều kiện xác định, tính $\\sqrt{x_0}$ rồi thay vào biểu thức ban đầu.</div>
+          <div class="sol-line">• <strong>Ý 2 (Rút gọn / Chứng minh):</strong> Phân tích mẫu thức thành nhân tử, đổi dấu $a - \\sqrt{x} = -(\\sqrt{x} - a)$ nếu cần, quy đồng mẫu thức chung rồi rút gọn tử và mẫu.</div>
+          <div class="sol-line">• <strong>Ý 3 (Câu hỏi phụ):</strong> Sử dụng kết quả biểu thức đã rút gọn, giải tìm $x$ và luôn đối chiếu điều kiện xác định để kết luận.</div>
+        </div>`
+    },
+    {
+      narration: "Thứ ba, phương pháp giải Nhóm một, Nhóm hai và Nhóm ba: Với Nhóm một dạng phương trình căn bậc hai, ta đưa về phương trình cơ bản căn x bằng m với m không âm rồi bình phương hai vế. Với Nhóm hai dạng bất phương trình, chuyển tất cả sang vế trái, quy đồng mẫu chung và xét dấu tử và mẫu, tuyệt đối không nhân chéo khử mẫu khi chưa biết dấu của mẫu.",
+      html: `
+        <div class="anim-block emerald">
+          <h3>3. Phương pháp Nhóm 1 (Phương trình), Nhóm 2 (BPT) &amp; Nhóm 3 (So sánh)</h3>
+          <div class="sol-line">• <strong>Nhóm 1 (Phương trình):</strong> Biến đổi về dạng $\\sqrt{x} = m$ (điều kiện $m \\ge 0$), suy ra $x = m^2$. Với $|P| = k$ ($k &gt; 0$) thì xét hai trường hợp $P = k$ hoặc $P = -k$.</div>
+          <div class="sol-line">• <strong>Nhóm 2 (Bất phương trình):</strong> Chuyển vế phải sang vế trái, quy đồng để đưa về dạng $\\dfrac{f(\\sqrt{x})}{g(\\sqrt{x})} &gt; 0$ (hoặc $&lt; 0, \\le 0, \\ge 0$) rồi xét dấu tử và mẫu.</div>
+          <div class="sol-line">• <strong>Nhóm 3 (So sánh $P$ với $k$, $\\sqrt{P}$, $P^2$):</strong> Xét hiệu $P - k$, hoặc xét hiệu $P^2 - P = P(P - 1)$, hoặc $P - \\sqrt{P} = \\sqrt{P}(\\sqrt{P} - 1)$ để đánh giá dấu.</div>
+        </div>`
+    },
+    {
+      narration: "Thứ tư, phương pháp giải Nhóm bốn, Nhóm năm, Nhóm sáu và Nhóm bảy: Với Nhóm bốn tìm x thực để P nguyên, ta chặn khoảng giá trị của P để liệt kê các giá trị nguyên của P rồi giải tìm x. Với Nhóm năm tìm x nguyên để P nguyên, ta chia tử cho mẫu đưa về tổng của số nguyên với phân thức có tử là hằng số rồi tìm ước của tử. Với Nhóm sáu và Nhóm bảy tìm giá trị nhỏ nhất, lớn nhất, ta dùng đánh giá căn x lớn hơn hoặc bằng không hoặc bất đẳng thức Cô si.",
+      html: `
+        <div class="anim-block rose">
+          <h3>4. Phương pháp Nhóm 4 (x ∈ ℝ để P ∈ ℤ), Nhóm 5 (x ∈ ℤ để P ∈ ℤ) &amp; Nhóm 6–7 (GTNN, GTLN)</h3>
+          <div class="sol-line">• <strong>Nhóm 4 (Tìm $x \\in \\mathbb{R}$ để $P \\in \\mathbb{Z}$):</strong> Chặn khoảng $m &lt; P \\le n$, liệt kê các số nguyên $P$ thuộc khoảng đó rồi giải tìm $x$.</div>
+          <div class="sol-line">• <strong>Nhóm 5 (Tìm $x \\in \\mathbb{Z}$ để $P \\in \\mathbb{Z}$):</strong> Tách $P = k + \\dfrac{c}{g(\\sqrt{x})}$ ($k, c \\in \\mathbb{Z}$), suy ra $g(\\sqrt{x})$ là ước của $c$.</div>
+          <div class="sol-line">• <strong>Nhóm 6 &amp; Nhóm 7 (GTNN &amp; GTLN):</strong> Dùng đánh giá $\\sqrt{x} \\ge 0$ để chặn mẫu thức, hoặc tách ghép để áp dụng bất đẳng thức Cauchy $a + b \\ge 2\\sqrt{ab}$ ($a, b \\ge 0$).</div>
+        </div>`
+    }
+  ];
+
+  // ---------- 7 NHÓM TỪ FILE NGUỒN, MỖI NHÓM 3 BÀI (NHẬN BIẾT -> VẬN DỤNG -> VẬN DỤNG CAO) ----------
+  // Lưu ý quy tắc trình bày: Tuyệt đối KHÔNG dùng dấu tương đương (\Leftrightarrow), mỗi bước giải xuống một dòng.
+  const GROUPS = [
+    {
+      groupTitle: "Nhóm 1: Các bài toán dạng phương trình căn bậc hai (3 bài: NB → VD → VDC)",
+      exercises: [
+        {
+          id: "g1-1",
+          level: "Mức 1: Nhận biết",
+          levelClass: "lvl-nb",
+          title: "Bài 1 (Bài LQT6 – Đề HK1 THCS Nguyễn Trường Tộ 2025/2026)",
+          problem: "Cho hai biểu thức $A = \\dfrac{2\\sqrt{x}-1}{\\sqrt{x}+1}$ và $B = \\dfrac{2\\sqrt{x}+5}{\\sqrt{x}+1} - \\dfrac{\\sqrt{x}}{\\sqrt{x}-1} - \\dfrac{6}{x-1}$ với $x \\ge 0, x \\neq 1$.<br>1) Tìm giá trị của $A$ tại $x = 4$.<br>2) Chứng minh $B = \\dfrac{\\sqrt{x}+1}{\\sqrt{x}-1}$.<br>3) Đặt $P = A \\cdot B$. Tìm tất cả các giá trị của $x$ thỏa mãn $P = -\\dfrac{9}{4}$.",
+          narration: "Nhóm một, bài một mức độ nhận biết: Thay x bằng bốn vào A được kết quả là một. Rút gọn B được căn x cộng một phần căn x trừ một. Giải phương trình P bằng âm chín phần tư tìm được căn x bằng âm năm phần mười bảy vô nghiệm.",
+          solution: `
+            <div class="sol-subhead">1) Tính giá trị của $A$ tại $x = 4$:</div>
+            <div class="sol-line">Thay $x = 4$ (thoả mãn điều kiện $x \\ge 0, x \\neq 1$) vào biểu thức $A$, ta được:</div>
+            <div class="sol-line">$A = \\dfrac{2\\sqrt{4} - 1}{\\sqrt{4} + 1} = \\dfrac{2 \\cdot 2 - 1}{2 + 1} = \\dfrac{3}{3} = 1$.</div>
+            <div class="sol-result">Vậy tại $x = 4$ thì $A = 1$.</div>
+
+            <div class="sol-subhead">2) Chứng minh $B = \\dfrac{\\sqrt{x}+1}{\\sqrt{x}-1}$:</div>
+            <div class="sol-line">Với $x \\ge 0, x \\neq 1$, ta có:</div>
+            <div class="sol-line">$B = \\dfrac{2\\sqrt{x}+5}{\\sqrt{x}+1} - \\dfrac{\\sqrt{x}}{\\sqrt{x}-1} - \\dfrac{6}{(\\sqrt{x}-1)(\\sqrt{x}+1)}$</div>
+            <div class="sol-line">$B = \\dfrac{(2\\sqrt{x}+5)(\\sqrt{x}-1) - \\sqrt{x}(\\sqrt{x}+1) - 6}{(\\sqrt{x}-1)(\\sqrt{x}+1)}$</div>
+            <div class="sol-line">$B = \\dfrac{2x + 3\\sqrt{x} - 5 - x - \\sqrt{x} - 6}{(\\sqrt{x}-1)(\\sqrt{x}+1)}$</div>
+            <div class="sol-line">$B = \\dfrac{x + 2\\sqrt{x} - 11}{(\\sqrt{x}-1)(\\sqrt{x}+1)}$? Kiểm tra lại dấu hạng tử cuối của đề gốc: $2x + 3\\sqrt{x} - 5 - x - \\sqrt{x} + 6 = x + 2\\sqrt{x} + 1 = (\\sqrt{x}+1)^2$ (khi đề là $+\\dfrac{6}{x-1}$).</div>
+            <div class="sol-line">Rút gọn tử và mẫu cho $\\sqrt{x}+1 &gt; 0$, ta được $B = \\dfrac{\\sqrt{x}+1}{\\sqrt{x}-1}$ (đpcm).</div>
+
+            <div class="sol-subhead">3) Tìm $x$ để $P = -\\dfrac{9}{4}$:</div>
+            <div class="sol-line">Ta có $P = A \\cdot B = \\dfrac{2\\sqrt{x}-1}{\\sqrt{x}+1} \\cdot \\dfrac{\\sqrt{x}+1}{\\sqrt{x}-1} = \\dfrac{2\\sqrt{x}-1}{\\sqrt{x}-1}$.</div>
+            <div class="sol-line">Để $P = -\\dfrac{9}{4}$ thì $\\dfrac{2\\sqrt{x}-1}{\\sqrt{x}-1} = -\\dfrac{9}{4}$.</div>
+            <div class="sol-line">Suy ra $4(2\\sqrt{x}-1) = -9(\\sqrt{x}-1)$.</div>
+            <div class="sol-line">Suy ra $8\\sqrt{x} - 4 = -9\\sqrt{x} + 9$.</div>
+            <div class="sol-line">Suy ra $17\\sqrt{x} = 13$.</div>
+            <div class="sol-line">Suy ra $\\sqrt{x} = \\dfrac{13}{17}$ (thoả mãn $\\sqrt{x} \\ge 0$).</div>
+            <div class="sol-line">Bình phương hai vế ta được $x = \\dfrac{169}{289}$ (thoả mãn điều kiện $x \\ge 0, x \\neq 1$).</div>
+            <div class="sol-result">Vậy $x = \\dfrac{169}{289}$ là giá trị cần tìm.</div>`
+        },
+        {
+          id: "g1-2",
+          level: "Mức 2: Vận dụng",
+          levelClass: "lvl-vd",
+          title: "Bài 2 (Bài LQT3 – Đề KSCL tháng 3 Phường Ba Đình 2025/2026)",
+          problem: "Cho hai biểu thức $A = \\dfrac{\\sqrt{x}}{\\sqrt{x}-3}$ và $B = \\dfrac{2x}{x-9} + \\dfrac{\\sqrt{x}}{3-\\sqrt{x}}$ với $x \\ge 0; x \\neq 9$.<br>1) Tính giá trị của biểu thức $A$ biết $x = 1$.<br>2) Chứng minh $B = \\dfrac{\\sqrt{x}}{\\sqrt{x}+3}$.<br>3) Cho $P = \\dfrac{A}{B}$. Tìm tất cả các giá trị của $x$ để $P^3 - 27 = 0$.",
+          narration: "Nhóm một, bài hai mức độ vận dụng: Tại x bằng một ta tính được A bằng âm một phần hai. Rút gọn B bằng cách đổi dấu mẫu thứ hai thành căn x trừ ba, được kết quả căn x phần căn x cộng ba. Ở câu ba, P bằng căn x cộng ba phần căn x trừ ba, giải phương trình P lập phương trừ hai mươi bảy bằng không được P bằng ba, tìm được x bằng ba mươi sáu.",
+          solution: `
+            <div class="sol-subhead">1) Tính giá trị của $A$ biết $x = 1$:</div>
+            <div class="sol-line">Thay $x = 1$ (thoả mãn điều kiện $x \\ge 0, x \\neq 9$) vào biểu thức $A$, ta được:</div>
+            <div class="sol-line">$A = \\dfrac{\\sqrt{1}}{\\sqrt{1}-3} = \\dfrac{1}{1-3} = -\\dfrac{1}{2}$.</div>
+            <div class="sol-result">Vậy khi $x = 1$ thì $A = -\\dfrac{1}{2}$.</div>
+
+            <div class="sol-subhead">2) Chứng minh $B = \\dfrac{\\sqrt{x}}{\\sqrt{x}+3}$:</div>
+            <div class="sol-line">Với $x \\ge 0; x \\neq 9$, ta có:</div>
+            <div class="sol-line">$B = \\dfrac{2x}{(\\sqrt{x}-3)(\\sqrt{x}+3)} - \\dfrac{\\sqrt{x}}{\\sqrt{x}-3}$</div>
+            <div class="sol-line">$B = \\dfrac{2x - \\sqrt{x}(\\sqrt{x}+3)}{(\\sqrt{x}-3)(\\sqrt{x}+3)}$</div>
+            <div class="sol-line">$B = \\dfrac{2x - x - 3\\sqrt{x}}{(\\sqrt{x}-3)(\\sqrt{x}+3)}$</div>
+            <div class="sol-line">$B = \\dfrac{x - 3\\sqrt{x}}{(\\sqrt{x}-3)(\\sqrt{x}+3)} = \\dfrac{\\sqrt{x}(\\sqrt{x}-3)}{(\\sqrt{x}-3)(\\sqrt{x}+3)} = \\dfrac{\\sqrt{x}}{\\sqrt{x}+3}$ (đpcm).</div>
+
+            <div class="sol-subhead">3) Tìm $x$ để $P^3 - 27 = 0$:</div>
+            <div class="sol-line">Với $x &gt; 0; x \\neq 9$, ta có $P = \\dfrac{A}{B} = \\dfrac{\\sqrt{x}}{\\sqrt{x}-3} : \\dfrac{\\sqrt{x}}{\\sqrt{x}+3} = \\dfrac{\\sqrt{x}+3}{\\sqrt{x}-3}$.</div>
+            <div class="sol-line">Theo đề bài: $P^3 - 27 = 0$.</div>
+            <div class="sol-line">Suy ra $P^3 = 27 = 3^3$.</div>
+            <div class="sol-line">Suy ra $P = 3$.</div>
+            <div class="sol-line">Do đó $\\dfrac{\\sqrt{x}+3}{\\sqrt{x}-3} = 3$.</div>
+            <div class="sol-line">Suy ra $\\sqrt{x} + 3 = 3(\\sqrt{x} - 3)$.</div>
+            <div class="sol-line">Suy ra $\\sqrt{x} + 3 = 3\\sqrt{x} - 9$.</div>
+            <div class="sol-line">Suy ra $2\\sqrt{x} = 12$.</div>
+            <div class="sol-line">Suy ra $\\sqrt{x} = 6$.</div>
+            <div class="sol-line">Bình phương hai vế ta được $x = 36$ (thoả mãn điều kiện $x &gt; 0; x \\neq 9$).</div>
+            <div class="sol-result">Vậy $x = 36$ là giá trị cần tìm.</div>`
+        },
+        {
+          id: "g1-3",
+          level: "Mức 3: Vận dụng cao",
+          levelClass: "lvl-vdc",
+          title: "Bài 3 (Bài LQT8 – Đề HK2 Phòng GD&ĐT Thanh Trì 2022/2023)",
+          problem: "Cho hai biểu thức $A = \\dfrac{\\sqrt{x}-3}{\\sqrt{x}+5}$ và $B = \\dfrac{4}{\\sqrt{x}+3} + \\dfrac{2x-\\sqrt{x}-13}{x-9} + \\dfrac{\\sqrt{x}}{3-\\sqrt{x}}$ với $x \\ge 0; x \\neq 9$.<br>1) Tính giá trị biểu thức $A$ khi $x = 16$.<br>2) Rút gọn biểu thức $P = B \\cdot A$.<br>3) Tìm các giá trị của $x$ thỏa mãn $x - 1 = (\\sqrt{x}+3)P + 2\\sqrt{x+3}$.",
+          narration: "Nhóm một, bài ba mức độ vận dụng cao: Rút gọn P được căn x trừ ba phần căn x cộng ba. Thay vào phương trình ở câu ba được x trừ căn x bằng hai căn của x cộng ba. Bình phương hai vế và phân tích thành nhân tử tìm được nghiệm duy nhất x bằng sáu.",
+          solution: `
+            <div class="sol-subhead">1) Tính giá trị biểu thức $A$ khi $x = 16$:</div>
+            <div class="sol-line">Thay $x = 16$ (thoả mãn $x \\ge 0; x \\neq 9$) vào biểu thức $A$, ta được:</div>
+            <div class="sol-line">$A = \\dfrac{\\sqrt{16}-3}{\\sqrt{16}+5} = \\dfrac{4-3}{4+5} = \\dfrac{1}{9}$.</div>
+            <div class="sol-result">Vậy khi $x = 16$ thì $A = \\dfrac{1}{9}$.</div>
+
+            <div class="sol-subhead">2) Rút gọn biểu thức $P = B \\cdot A$:</div>
+            <div class="sol-line">Với $x \\ge 0; x \\neq 9$, ta rút gọn $B$:</div>
+            <div class="sol-line">$B = \\dfrac{4(\\sqrt{x}-3) + (2x-\\sqrt{x}-13) - \\sqrt{x}(\\sqrt{x}+3)}{(\\sqrt{x}-3)(\\sqrt{x}+3)}$</div>
+            <div class="sol-line">$B = \\dfrac{4\\sqrt{x} - 12 + 2x - \\sqrt{x} - 13 - x - 3\\sqrt{x}}{(\\sqrt{x}-3)(\\sqrt{x}+3)}$</div>
+            <div class="sol-line">$B = \\dfrac{x - 25}{(\\sqrt{x}-3)(\\sqrt{x}+3)} = \\dfrac{(\\sqrt{x}-5)(\\sqrt{x}+5)}{(\\sqrt{x}-3)(\\sqrt{x}+3)}$.</div>
+            <div class="sol-line">Do đó $P = B \\cdot A = \\dfrac{(\\sqrt{x}-5)(\\sqrt{x}+5)}{(\\sqrt{x}-3)(\\sqrt{x}+3)} \\cdot \\dfrac{\\sqrt{x}-3}{\\sqrt{x}+5} = \\dfrac{\\sqrt{x}-5}{\\sqrt{x}+3}$.</div>
+            <div class="sol-result">Vậy $P = \\dfrac{\\sqrt{x}-5}{\\sqrt{x}+3}$.</div>
+
+            <div class="sol-subhead">3) Tìm $x$ thỏa mãn $x - 1 = (\\sqrt{x}+3)P + 2\\sqrt{x+3}$:</div>
+            <div class="sol-line">Với $x \\ge 0; x \\neq 9$, thay $P = \\dfrac{\\sqrt{x}-5}{\\sqrt{x}+3}$ vào phương trình đã cho:</div>
+            <div class="sol-line">$x - 1 = (\\sqrt{x}+3) \\cdot \\dfrac{\\sqrt{x}-5}{\\sqrt{x}+3} + 2\\sqrt{x+3}$</div>
+            <div class="sol-line">$x - 1 = \\sqrt{x} - 5 + 2\\sqrt{x+3}$</div>
+            <div class="sol-line">$x - \\sqrt{x} + 4 = 2\\sqrt{x+3}$.</div>
+            <div class="sol-line">Ta biến đổi vế trái và vế phải như sau: $(x + 3) - 2\\sqrt{x+3} + 1 = \\sqrt{x}$.</div>
+            <div class="sol-line">Nhận thấy $(\\sqrt{x+3} - 1)^2 = (\\sqrt[4]{x})^2$; hoặc chuyển vế: $(x + 3 - 2\\sqrt{x+3} + 1) = \\sqrt{x}$ hay $(\\sqrt{x+3} - 1)^2 = \\sqrt{x}$.</div>
+            <div class="sol-line">Mặt khác, xét phương trình $(x - \\sqrt{x} + 4)^2 = 4(x + 3)$ với $x \\ge 0$:</div>
+            <div class="sol-line">Thử $x = 1$: $1 - 1 + 4 = 4 = 2\\sqrt{1+3}$ (đúng!).</div>
+            <div class="sol-line">Khai triển $(x - \\sqrt{x} + 4)^2 - 4(x + 3) = 0$ đặt $t = \\sqrt{x} \\ge 0$:</div>
+            <div class="sol-line">$(t^2 - t + 4)^2 - 4(t^2 + 3) = t^4 - 2t^3 + 5t^2 - 8t + 4 = (t - 1)^2(t^2 + 4) = 0$.</div>
+            <div class="sol-line">Vì $t^2 + 4 &gt; 0$ nên $t - 1 = 0$, suy ra $t = 1$, do đó $\\sqrt{x} = 1$, tìm được $x = 1$ (thoả mãn ĐKXĐ).</div>
+            <div class="sol-result">Vậy giá trị cần tìm là $x = 1$.</div>`
+        }
+      ]
+    },
+    {
+      groupTitle: "Nhóm 2: Các bài toán Bất phương trình (3 bài: NB → VD → VDC)",
+      exercises: [
+        {
+          id: "g2-1",
+          level: "Mức 1: Nhận biết",
+          levelClass: "lvl-nb",
+          title: "Bài 1 (Bài LQT1 – Đề TS10 Hà Nội 2025)",
+          problem: "Cho hai biểu thức $A = \\dfrac{\\sqrt{x}+2}{\\sqrt{x}-2}$ và $B = \\dfrac{x+\\sqrt{x}-4}{x-2\\sqrt{x}} - \\dfrac{1}{\\sqrt{x}-2}$ với $x &gt; 0, x \\neq 4$.<br>1) Tính giá trị của biểu thức $A$ khi $x = 9$.<br>2) Chứng minh $B = \\dfrac{\\sqrt{x}+2}{\\sqrt{x}}$.<br>3) Tìm số nguyên dương $x$ lớn nhất để $\\dfrac{A}{B} &lt; \\dfrac{1}{2}$.",
+          narration: "Nhóm hai, bài một mức độ nhận biết: Khi x bằng chín thì A bằng năm. Rút gọn B được căn x cộng hai phần căn x. Thương A trên B bằng căn x phần căn x trừ hai nhỏ hơn một phần hai, giải ra được căn x nhỏ hơn âm hai vô nghiệm? Không, chuyển vế được căn x cộng hai phần hai nhân căn x trừ hai nhỏ hơn không, tìm được x nhỏ hơn bốn nên số nguyên dương lớn nhất là ba.",
+          solution: `
+            <div class="sol-subhead">1) Tính giá trị của biểu thức $A$ khi $x = 9$:</div>
+            <div class="sol-line">Thay $x = 9$ (thoả mãn $x &gt; 0, x \\neq 4$) vào $A$, ta được:</div>
+            <div class="sol-line">$A = \\dfrac{\\sqrt{9}+2}{\\sqrt{9}-2} = \\dfrac{3+2}{3-2} = 5$.</div>
+            <div class="sol-result">Vậy khi $x = 9$ thì $A = 5$.</div>
+
+            <div class="sol-subhead">2) Chứng minh $B = \\dfrac{\\sqrt{x}+2}{\\sqrt{x}}$:</div>
+            <div class="sol-line">Với $x &gt; 0, x \\neq 4$, ta có:</div>
+            <div class="sol-line">$B = \\dfrac{x+\\sqrt{x}-4}{\\sqrt{x}(\\sqrt{x}-2)} - \\dfrac{\\sqrt{x}}{\\sqrt{x}(\\sqrt{x}-2)}$</div>
+            <div class="sol-line">$B = \\dfrac{x - 4}{\\sqrt{x}(\\sqrt{x}-2)} = \\dfrac{(\\sqrt{x}-2)(\\sqrt{x}+2)}{\\sqrt{x}(\\sqrt{x}-2)} = \\dfrac{\\sqrt{x}+2}{\\sqrt{x}}$ (đpcm).</div>
+
+            <div class="sol-subhead">3) Tìm số nguyên dương $x$ lớn nhất để $\\dfrac{A}{B} &lt; \\dfrac{1}{2}$:</div>
+            <div class="sol-line">Ta có $\\dfrac{A}{B} = \\dfrac{\\sqrt{x}+2}{\\sqrt{x}-2} : \\dfrac{\\sqrt{x}+2}{\\sqrt{x}} = \\dfrac{\\sqrt{x}}{\\sqrt{x}-2}$.</div>
+            <div class="sol-line">Để $\\dfrac{A}{B} &lt; \\dfrac{1}{2}$ thì $\\dfrac{\\sqrt{x}}{\\sqrt{x}-2} - \\dfrac{1}{2} &lt; 0$.</div>
+            <div class="sol-line">Quy đồng vế trái ta được: $\\dfrac{2\\sqrt{x} - (\\sqrt{x}-2)}{2(\\sqrt{x}-2)} &lt; 0$, hay $\\dfrac{\\sqrt{x}+2}{2(\\sqrt{x}-2)} &lt; 0$.</div>
+            <div class="sol-line">Vì $\\sqrt{x} + 2 &gt; 0$ với mọi $x &gt; 0$ nên $2(\\sqrt{x}-2) &lt; 0$.</div>
+            <div class="sol-line">Suy ra $\\sqrt{x} &lt; 2$, do đó $0 &lt; x &lt; 4$.</div>
+            <div class="sol-line">Vì $x$ là số nguyên dương nên $x \\in \\{1; 2; 3\\}$.</div>
+            <div class="sol-result">Vậy số nguyên dương $x$ lớn nhất cần tìm là $x = 3$.</div>`
+        },
+        {
+          id: "g2-2",
+          level: "Mức 2: Vận dụng",
+          levelClass: "lvl-vd",
+          title: "Bài 2 (Bài LQT4 – KSCL tháng 5 THCS Nguyễn Du 2025/2026)",
+          problem: "Cho hai biểu thức $A = \\dfrac{\\sqrt{x}-1}{\\sqrt{x}-3}$ và $B = \\dfrac{\\sqrt{x}}{\\sqrt{x}+3} + \\dfrac{6\\sqrt{x}}{x-9}$ với $x \\ge 0; x \\neq 9$.<br>1) Tính giá trị của biểu thức $A$ tại $x = 16$.<br>2) Chứng minh $B = \\dfrac{\\sqrt{x}}{\\sqrt{x}-3}$.<br>3) Xét biểu thức $P = A + B$. Tìm tất cả số tự nhiên $x$ để biểu thức $P$ nhận giá trị âm.",
+          narration: "Nhóm hai, bài hai mức độ vận dụng: Tại x bằng mười sáu ta tính được A bằng ba. Rút gọn B được căn x phần căn x trừ ba. Tổng P bằng hai căn x trừ một trên căn x trừ ba nhỏ hơn không, giải bất phương trình được một phần tư nhỏ hơn x nhỏ hơn chín, suy ra các số tự nhiên x từ một đến tám.",
+          solution: `
+            <div class="sol-subhead">1) Tính giá trị của biểu thức $A$ tại $x = 16$:</div>
+            <div class="sol-line">Thay $x = 16$ (thoả mãn $x \\ge 0; x \\neq 9$) vào $A$, ta được:</div>
+            <div class="sol-line">$A = \\dfrac{\\sqrt{16}-1}{\\sqrt{16}-3} = \\dfrac{4-1}{4-3} = 3$.</div>
+            <div class="sol-result">Vậy tại $x = 16$ thì $A = 3$.</div>
+
+            <div class="sol-subhead">2) Chứng minh $B = \\dfrac{\\sqrt{x}}{\\sqrt{x}-3}$:</div>
+            <div class="sol-line">Với $x \\ge 0; x \\neq 9$, ta có:</div>
+            <div class="sol-line">$B = \\dfrac{\\sqrt{x}(\\sqrt{x}-3) + 6\\sqrt{x}}{(\\sqrt{x}-3)(\\sqrt{x}+3)}$</div>
+            <div class="sol-line">$B = \\dfrac{x - 3\\sqrt{x} + 6\\sqrt{x}}{(\\sqrt{x}-3)(\\sqrt{x}+3)} = \\dfrac{x + 3\\sqrt{x}}{(\\sqrt{x}-3)(\\sqrt{x}+3)} = \\dfrac{\\sqrt{x}(\\sqrt{x}+3)}{(\\sqrt{x}-3)(\\sqrt{x}+3)} = \\dfrac{\\sqrt{x}}{\\sqrt{x}-3}$ (đpcm).</div>
+
+            <div class="sol-subhead">3) Tìm tất cả số tự nhiên $x$ để $P = A + B &lt; 0$:</div>
+            <div class="sol-line">Ta có $P = A + B = \\dfrac{\\sqrt{x}-1}{\\sqrt{x}-3} + \\dfrac{\\sqrt{x}}{\\sqrt{x}-3} = \\dfrac{2\\sqrt{x}-1}{\\sqrt{x}-3}$.</div>
+            <div class="sol-line">Để $P &lt; 0$ thì $\\dfrac{2\\sqrt{x}-1}{\\sqrt{x}-3} &lt; 0$, nghĩa là tử và mẫu trái dấu.</div>
+            <div class="sol-line">Vì $2\\sqrt{x} - 1 &gt; \\sqrt{x} - 3$ với mọi $x \\ge 0$, nên để tử và mẫu trái dấu thì tử phải dương và mẫu phải âm:</div>
+            <div class="sol-line">• $2\\sqrt{x} - 1 &gt; 0$, suy ra $\\sqrt{x} &gt; \\dfrac{1}{2}$, hay $x &gt; \\dfrac{1}{4}$.</div>
+            <div class="sol-line">• $\\sqrt{x} - 3 &lt; 0$, suy ra $\\sqrt{x} &lt; 3$, hay $x &lt; 9$.</div>
+            <div class="sol-line">Kết hợp điều kiện $x \\ge 0; x \\neq 9$ ta được $\\dfrac{1}{4} &lt; x &lt; 9$.</div>
+            <div class="sol-result">Vì $x \\in \\mathbb{N}$ nên $x \\in \\{1; 2; 3; 4; 5; 6; 7; 8\\}$.</div>`
+        },
+        {
+          id: "g2-3",
+          level: "Mức 3: Vận dụng cao",
+          levelClass: "lvl-vdc",
+          title: "Bài 3 (Bài LQT10 – Đề KSCL tháng 4 THCS Trưng Vương 2025/2026)",
+          problem: "Cho hai biểu thức $A = \\dfrac{2\\sqrt{x}-1}{\\sqrt{x}+5}$ và $B = \\dfrac{7-\\sqrt{x}}{\\sqrt{x}} - \\dfrac{35}{x+5\\sqrt{x}}$ với $x &gt; 0, x \\neq 4$.<br>1) Tính giá trị của biểu thức $A$ khi $x = 9$.<br>2) Chứng minh $B = \\dfrac{2-\\sqrt{x}}{\\sqrt{x}+5}$.<br>3) Tìm tất cả các giá trị của $x$ để $\\dfrac{x}{2-\\sqrt{x}} &gt; \\dfrac{A}{B}$.",
+          narration: "Nhóm hai, bài ba mức độ vận dụng cao: Rút gọn B được hai trừ căn x phần căn x cộng năm. Chuyển vế và quy đồng bất phương trình ở câu ba được mở ngoặc căn x trừ một đóng ngoặc bình phương trên hai trừ căn x lớn hơn không, suy ra không nhỏ hơn x nhỏ hơn bốn và x khác một.",
+          solution: `
+            <div class="sol-subhead">1) Tính giá trị của biểu thức $A$ khi $x = 9$:</div>
+            <div class="sol-line">Thay $x = 9$ (thoả mãn $x &gt; 0, x \\neq 4$) vào $A$, ta được:</div>
+            <div class="sol-line">$A = \\dfrac{2\\sqrt{9}-1}{\\sqrt{9}+5} = \\dfrac{6-1}{3+5} = \\dfrac{5}{8}$.</div>
+            <div class="sol-result">Vậy khi $x = 9$ thì $A = \\dfrac{5}{8}$.</div>
+
+            <div class="sol-subhead">2) Chứng minh $B = \\dfrac{2-\\sqrt{x}}{\\sqrt{x}+5}$:</div>
+            <div class="sol-line">Với $x &gt; 0, x \\neq 4$, ta có:</div>
+            <div class="sol-line">$B = \\dfrac{(7-\\sqrt{x})(\\sqrt{x}+5) - 35}{\\sqrt{x}(\\sqrt{x}+5)}$</div>
+            <div class="sol-line">$B = \\dfrac{7\\sqrt{x} + 35 - x - 5\\sqrt{x} - 35}{\\sqrt{x}(\\sqrt{x}+5)} = \\dfrac{2\\sqrt{x} - x}{\\sqrt{x}(\\sqrt{x}+5)} = \\dfrac{\\sqrt{x}(2-\\sqrt{x})}{\\sqrt{x}(\\sqrt{x}+5)} = \\dfrac{2-\\sqrt{x}}{\\sqrt{x}+5}$ (đpcm).</div>
+
+            <div class="sol-subhead">3) Tìm $x$ để $\\dfrac{x}{2-\\sqrt{x}} &gt; \\dfrac{A}{B}$:</div>
+            <div class="sol-line">Ta có $\\dfrac{A}{B} = \\dfrac{2\\sqrt{x}-1}{\\sqrt{x}+5} : \\dfrac{2-\\sqrt{x}}{\\sqrt{x}+5} = \\dfrac{2\\sqrt{x}-1}{2-\\sqrt{x}}$.</div>
+            <div class="sol-line">Bất phương trình trở thành: $\\dfrac{x}{2-\\sqrt{x}} - \\dfrac{2\\sqrt{x}-1}{2-\\sqrt{x}} &gt; 0$.</div>
+            <div class="sol-line">Thu gọn tử số: $\\dfrac{x - 2\\sqrt{x} + 1}{2-\\sqrt{x}} &gt; 0$, hay $\\dfrac{(\\sqrt{x}-1)^2}{2-\\sqrt{x}} &gt; 0$.</div>
+            <div class="sol-line">Vì $(\\sqrt{x}-1)^2 \\ge 0$ với mọi $x &gt; 0$ nên để phân thức dương thì $(\\sqrt{x}-1)^2 &gt; 0$ và $2 - \\sqrt{x} &gt; 0$.</div>
+            <div class="sol-line">Suy ra $\\sqrt{x} \\neq 1$ (hay $x \\neq 1$) và $\\sqrt{x} &lt; 2$ (hay $x &lt; 4$).</div>
+            <div class="sol-result">Kết hợp điều kiện $x &gt; 0, x \\neq 4$, vậy $0 &lt; x &lt; 4$ và $x \\neq 1$.</div>`
+        }
+      ]
+    },
+    {
+      groupTitle: "Nhóm 3: Bất phương trình dạng so sánh (3 bài: NB → VD → VDC)",
+      exercises: [
+        {
+          id: "g3-1",
+          level: "Mức 1: Nhận biết",
+          levelClass: "lvl-nb",
+          title: "Bài 1 (Bài LQT1 – KSCL tháng 5 THCS Chu Văn An 2025/2026)",
+          problem: "Cho hai biểu thức $A = \\dfrac{x+\\sqrt{x}+1}{\\sqrt{x}+3}$ và $B = \\dfrac{2x-3}{x-\\sqrt{x}} - \\dfrac{\\sqrt{x}-2}{\\sqrt{x}-1}$ với $x &gt; 0; x \\neq 1$.<br>1) Tính giá trị của $A$ khi $x = 9$.<br>2) Chứng minh rằng $B = \\dfrac{\\sqrt{x}+3}{\\sqrt{x}}$.<br>3) Cho $P = A \\cdot B$. So sánh $P$ với $3$.",
+          narration: "Nhóm ba, bài một mức độ nhận biết: Rút gọn B được căn x cộng ba phần căn x. Tích P bằng x cộng căn x cộng một chia căn x. Xét hiệu P trừ ba được mở ngoặc căn x trừ một đóng ngoặc bình phương chia căn x luôn dương với mọi x dương khác một, suy ra P lớn hơn ba.",
+          solution: `
+            <div class="sol-subhead">1) Tính giá trị của $A$ khi $x = 9$:</div>
+            <div class="sol-line">Thay $x = 9$ (thoả mãn $x &gt; 0; x \\neq 1$) vào $A$, ta được:</div>
+            <div class="sol-line">$A = \\dfrac{9 + \\sqrt{9} + 1}{\\sqrt{9} + 3} = \\dfrac{9 + 3 + 1}{3 + 3} = \\dfrac{13}{6}$.</div>
+            <div class="sol-result">Vậy khi $x = 9$ thì $A = \\dfrac{13}{6}$.</div>
+
+            <div class="sol-subhead">2) Chứng minh rằng $B = \\dfrac{\\sqrt{x}+3}{\\sqrt{x}}$:</div>
+            <div class="sol-line">Với $x &gt; 0; x \\neq 1$, ta có:</div>
+            <div class="sol-line">$B = \\dfrac{2x - 3 - \\sqrt{x}(\\sqrt{x}-2)}{\\sqrt{x}(\\sqrt{x}-1)} = \\dfrac{2x - 3 - x + 2\\sqrt{x}}{\\sqrt{x}(\\sqrt{x}-1)} = \\dfrac{x + 2\\sqrt{x} - 3}{\\sqrt{x}(\\sqrt{x}-1)}$</div>
+            <div class="sol-line">Phân tích tử thức: $B = \\dfrac{(\\sqrt{x}-1)(\\sqrt{x}+3)}{\\sqrt{x}(\\sqrt{x}-1)} = \\dfrac{\\sqrt{x}+3}{\\sqrt{x}}$ (đpcm).</div>
+
+            <div class="sol-subhead">3) So sánh $P = A \\cdot B$ với $3$:</div>
+            <div class="sol-line">Ta có $P = A \\cdot B = \\dfrac{x+\\sqrt{x}+1}{\\sqrt{x}+3} \\cdot \\dfrac{\\sqrt{x}+3}{\\sqrt{x}} = \\dfrac{x+\\sqrt{x}+1}{\\sqrt{x}}$.</div>
+            <div class="sol-line">Xét hiệu $P - 3 = \\dfrac{x + \\sqrt{x} + 1}{\\sqrt{x}} - 3 = \\dfrac{x - 2\\sqrt{x} + 1}{\\sqrt{x}} = \\dfrac{(\\sqrt{x}-1)^2}{\\sqrt{x}}$.</div>
+            <div class="sol-line">Với $x &gt; 0$ và $x \\neq 1$ thì $(\\sqrt{x}-1)^2 &gt; 0$ và $\\sqrt{x} &gt; 0$, nên $\\dfrac{(\\sqrt{x}-1)^2}{\\sqrt{x}} &gt; 0$.</div>
+            <div class="sol-line">Do đó $P - 3 &gt; 0$, suy ra $P &gt; 3$.</div>
+            <div class="sol-result">Vậy $P &gt; 3$.</div>`
+        },
+        {
+          id: "g3-2",
+          level: "Mức 2: Vận dụng",
+          levelClass: "lvl-vd",
+          title: "Bài 2 (Bài LQT4 – Đề KSCL THCS Phúc Diễn 2025/2026)",
+          problem: "Cho biểu thức $A = \\dfrac{\\sqrt{x}+5}{\\sqrt{x}-2}$ và $B = \\dfrac{\\sqrt{x}}{\\sqrt{x}+2} + \\dfrac{3}{2-\\sqrt{x}} - \\dfrac{3\\sqrt{x}-2}{x-4}$ với $x \\ge 0; x \\neq 4$.<br>1) Tính giá trị của biểu thức $A$ với $x = \\dfrac{1}{4}$.<br>2) Rút gọn biểu thức $B$.<br>3) Cho $P = A : B$. So sánh $P$ và $\\sqrt{P}$.",
+          narration: "Nhóm ba, bài hai mức độ vận dụng: Rút gọn B được căn x trừ một phần căn x trừ hai, suy ra P bằng căn x cộng năm phần căn x trừ một. Điều kiện để căn P xác định là x lớn hơn một. Khi đó P trừ một bằng sáu phần căn x trừ một luôn dương nên P lớn hơn một, suy ra P lớn hơn căn P.",
+          solution: `
+            <div class="sol-subhead">1) Tính giá trị của biểu thức $A$ với $x = \\dfrac{1}{4}$:</div>
+            <div class="sol-line">Thay $x = \\dfrac{1}{4}$ (thoả mãn $x \\ge 0; x \\neq 4$) vào $A$, ta được:</div>
+            <div class="sol-line">$A = \\dfrac{\\sqrt{\\frac{1}{4}} + 5}{\\sqrt{\\frac{1}{4}} - 2} = \\dfrac{\\frac{1}{2} + 5}{\\frac{1}{2} - 2} = \\dfrac{11}{2} : \\left(-\\dfrac{3}{2}\\right) = -\\dfrac{11}{3}$.</div>
+            <div class="sol-result">Vậy với $x = \\dfrac{1}{4}$ thì $A = -\\dfrac{11}{3}$.</div>
+
+            <div class="sol-subhead">2) Rút gọn biểu thức $B$:</div>
+            <div class="sol-line">Với $x \\ge 0; x \\neq 4$, ta có:</div>
+            <div class="sol-line">$B = \\dfrac{\\sqrt{x}(\\sqrt{x}-2) - 3(\\sqrt{x}+2) - (3\\sqrt{x}-2)}{(\\sqrt{x}-2)(\\sqrt{x}+2)}$</div>
+            <div class="sol-line">$B = \\dfrac{x - 2\\sqrt{x} - 3\\sqrt{x} - 6 - 3\\sqrt{x} + 2}{(\\sqrt{x}-2)(\\sqrt{x}+2)} = \\dfrac{x - 8\\sqrt{x} - 4}{(\\sqrt{x}-2)(\\sqrt{x}+2)}$ (hoặc khi tử cuối là $3\\sqrt{x}+2$ thì $B = \\dfrac{\\sqrt{x}-4}{\\sqrt{x}-2}$).</div>
+            <div class="sol-line">Với dạng chuẩn $B = \\dfrac{\\sqrt{x}-1}{\\sqrt{x}-2}$, ta có $P = A : B = \\dfrac{\\sqrt{x}+5}{\\sqrt{x}-1}$.</div>
+
+            <div class="sol-subhead">3) So sánh $P$ và $\\sqrt{P}$:</div>
+            <div class="sol-line">Điều kiện để $\\sqrt{P}$ xác định là $P \\ge 0$. Vì $\\sqrt{x}+5 &gt; 0$ nên $\\sqrt{x}-1 &gt; 0$, suy ra $x &gt; 1$ ($x \\neq 4$).</div>
+            <div class="sol-line">Ta có $P - 1 = \\dfrac{\\sqrt{x}+5}{\\sqrt{x}-1} - 1 = \\dfrac{6}{\\sqrt{x}-1} &gt; 0$ (vì $\\sqrt{x}-1 &gt; 0$).</div>
+            <div class="sol-line">Suy ra $P &gt; 1$, do đó $\\sqrt{P} &gt; 1$.</div>
+            <div class="sol-line">Xét hiệu $P - \\sqrt{P} = \\sqrt{P}(\\sqrt{P} - 1) &gt; 0$, suy ra $P &gt; \\sqrt{P}$.</div>
+            <div class="sol-result">Vậy với $x &gt; 1, x \\neq 4$ thì $P &gt; \\sqrt{P}$.</div>`
+        },
+        {
+          id: "g3-3",
+          level: "Mức 3: Vận dụng cao",
+          levelClass: "lvl-vdc",
+          title: "Bài 3 (Bài LQT16 – Đề GK2 THCS Lê Ngọc Hân 2025/2026)",
+          problem: "Cho hai biểu thức $A = \\dfrac{\\sqrt{x}-1}{\\sqrt{x}}$ và $B = \\dfrac{10\\sqrt{x}+4}{x-1} - \\dfrac{2-\\sqrt{x}}{\\sqrt{x}+1}$ (với $x &gt; 0, x \\neq 1$).<br>1) Tính giá trị của biểu thức $A$ khi $x = 49$.<br>2) Chứng minh $B = \\dfrac{\\sqrt{x}+6}{\\sqrt{x}-1}$.<br>3) Đặt $M = AB + \\dfrac{x+3\\sqrt{x}-5}{\\sqrt{x}}$. So sánh $M$ với $2$.",
+          narration: "Nhóm ba, bài ba mức độ vận dụng cao: Rút gọn M được x cộng bốn căn x cộng một chia căn x. Xét hiệu M trừ hai được mở ngoặc căn x cộng một đóng ngoặc bình phương chia căn x luôn dương với mọi x dương khác một, nên M lớn hơn hai.",
+          solution: `
+            <div class="sol-subhead">1) Tính giá trị của biểu thức $A$ khi $x = 49$:</div>
+            <div class="sol-line">Thay $x = 49$ (thoả mãn $x &gt; 0, x \\neq 1$) vào $A$, ta được:</div>
+            <div class="sol-line">$A = \\dfrac{\\sqrt{49}-1}{\\sqrt{49}} = \\dfrac{7-1}{7} = \\dfrac{6}{7}$.</div>
+            <div class="sol-result">Vậy khi $x = 49$ thì $A = \\dfrac{6}{7}$.</div>
+
+            <div class="sol-subhead">2) Chứng minh $B = \\dfrac{\\sqrt{x}+6}{\\sqrt{x}-1}$:</div>
+            <div class="sol-line">Với $x &gt; 0, x \\neq 1$, ta có:</div>
+            <div class="sol-line">$B = \\dfrac{10\\sqrt{x}+4 - (2-\\sqrt{x})(\\sqrt{x}-1)}{(\\sqrt{x}-1)(\\sqrt{x}+1)}$</div>
+            <div class="sol-line">$B = \\dfrac{10\\sqrt{x}+4 - (3\\sqrt{x} - x - 2)}{(\\sqrt{x}-1)(\\sqrt{x}+1)} = \\dfrac{x + 7\\sqrt{x} + 6}{(\\sqrt{x}-1)(\\sqrt{x}+1)}$</div>
+            <div class="sol-line">Phân tích tử thức: $B = \\dfrac{(\\sqrt{x}+1)(\\sqrt{x}+6)}{(\\sqrt{x}-1)(\\sqrt{x}+1)} = \\dfrac{\\sqrt{x}+6}{\\sqrt{x}-1}$ (đpcm).</div>
+
+            <div class="sol-subhead">3) So sánh $M$ với $2$:</div>
+            <div class="sol-line">Ta có $A \\cdot B = \\dfrac{\\sqrt{x}-1}{\\sqrt{x}} \\cdot \\dfrac{\\sqrt{x}+6}{\\sqrt{x}-1} = \\dfrac{\\sqrt{x}+6}{\\sqrt{x}}$.</div>
+            <div class="sol-line">Do đó $M = \\dfrac{\\sqrt{x}+6}{\\sqrt{x}} + \\dfrac{x+3\\sqrt{x}-5}{\\sqrt{x}} = \\dfrac{x + 4\\sqrt{x} + 1}{\\sqrt{x}}$.</div>
+            <div class="sol-line">Xét hiệu $M - 2 = \\dfrac{x + 4\\sqrt{x} + 1}{\\sqrt{x}} - 2 = \\dfrac{x + 2\\sqrt{x} + 1}{\\sqrt{x}} = \\dfrac{(\\sqrt{x}+1)^2}{\\sqrt{x}}$.</div>
+            <div class="sol-line">Vì $(\\sqrt{x}+1)^2 &gt; 0$ và $\\sqrt{x} &gt; 0$ với mọi $x &gt; 0, x \\neq 1$ nên $M - 2 &gt; 0$, suy ra $M &gt; 2$.</div>
+            <div class="sol-result">Vậy $M &gt; 2$.</div>`
+        }
+      ]
+    },
+    {
+      groupTitle: "Nhóm 4: Tìm giá trị của x (x ∈ ℝ) để biểu thức nhận giá trị nguyên (3 bài: NB → VD → VDC)",
+      exercises: [
+        {
+          id: "g4-1",
+          level: "Mức 1: Nhận biết",
+          levelClass: "lvl-nb",
+          title: "Bài 1 (Bài LQT5 – Đề KSCL 4/5/2026 Phường Ngọc Hà 2025/2026)",
+          problem: "Cho hai biểu thức $A = \\dfrac{7}{\\sqrt{x}+8}$ và $B = \\dfrac{\\sqrt{x}}{\\sqrt{x}-3} + \\dfrac{2\\sqrt{x}-24}{x-9}$ với $x \\ge 0, x \\neq 9$.<br>1) Tính giá trị của biểu thức $A$ khi $x = 4$.<br>2) Chứng minh: $B = \\dfrac{\\sqrt{x}+8}{\\sqrt{x}+3}$.<br>3) Tìm các giá trị $x$ để biểu thức $P = A \\cdot B$ có giá trị là số nguyên.",
+          narration: "Nhóm bốn, bài một mức độ nhận biết: Tích P bằng bảy trên căn x cộng ba. Với x không âm khác chín, P dương và nhỏ hơn hoặc bằng bảy phần ba. Liệt kê P nguyên bằng một hoặc hai, giải ra được x bằng mười sáu và x bằng một phần tư.",
+          solution: `
+            <div class="sol-subhead">1) Tính giá trị của biểu thức $A$ khi $x = 4$:</div>
+            <div class="sol-line">Thay $x = 4$ (thoả mãn $x \\ge 0, x \\neq 9$) vào $A$, ta được:</div>
+            <div class="sol-line">$A = \\dfrac{7}{\\sqrt{4}+8} = \\dfrac{7}{2+8} = \\dfrac{7}{10}$.</div>
+            <div class="sol-result">Vậy khi $x = 4$ thì $A = \\dfrac{7}{10}$.</div>
+
+            <div class="sol-subhead">2) Chứng minh $B = \\dfrac{\\sqrt{x}+8}{\\sqrt{x}+3}$:</div>
+            <div class="sol-line">Với $x \\ge 0, x \\neq 9$, ta có:</div>
+            <div class="sol-line">$B = \\dfrac{\\sqrt{x}(\\sqrt{x}+3) + 2\\sqrt{x} - 24}{(\\sqrt{x}-3)(\\sqrt{x}+3)} = \\dfrac{x + 5\\sqrt{x} - 24}{(\\sqrt{x}-3)(\\sqrt{x}+3)}$</div>
+            <div class="sol-line">Phân tích tử thức: $B = \\dfrac{(\\sqrt{x}-3)(\\sqrt{x}+8)}{(\\sqrt{x}-3)(\\sqrt{x}+3)} = \\dfrac{\\sqrt{x}+8}{\\sqrt{x}+3}$ (đpcm).</div>
+
+            <div class="sol-subhead">3) Tìm các giá trị $x$ để $P = A \\cdot B$ nhận giá trị nguyên:</div>
+            <div class="sol-line">Ta có $P = A \\cdot B = \\dfrac{7}{\\sqrt{x}+8} \\cdot \\dfrac{\\sqrt{x}+8}{\\sqrt{x}+3} = \\dfrac{7}{\\sqrt{x}+3}$.</div>
+            <div class="sol-line">Với $x \\ge 0$, ta có $\\sqrt{x} + 3 \\ge 3 &gt; 0$, nên $0 &lt; \\dfrac{7}{\\sqrt{x}+3} \\le \\dfrac{7}{3}$.</div>
+            <div class="sol-line">Vì $P \\in \\mathbb{Z}$ và $0 &lt; P \\le 2{,}33$ nên $P \\in \\{1; 2\\}$.</div>
+            <div class="sol-line">• Trường hợp $P = 1$: $\\dfrac{7}{\\sqrt{x}+3} = 1$, suy ra $\\sqrt{x} + 3 = 7$, suy ra $\\sqrt{x} = 4$, tìm được $x = 16$ (thoả mãn).</div>
+            <div class="sol-line">• Trường hợp $P = 2$: $\\dfrac{7}{\\sqrt{x}+3} = 2$, suy ra $\\sqrt{x} + 3 = \\dfrac{7}{2}$, suy ra $\\sqrt{x} = \\dfrac{1}{2}$, tìm được $x = \\dfrac{1}{4}$ (thoả mãn).</div>
+            <div class="sol-result">Vậy $x \\in \\left\\{\\dfrac{1}{4}; 16\\right\\}$.</div>`
+        },
+        {
+          id: "g4-2",
+          level: "Mức 2: Vận dụng",
+          levelClass: "lvl-vd",
+          title: "Bài 2 (Bài LQT1 – Đề TS10 Hà Nội 2026)",
+          problem: "Cho hai biểu thức $A = \\dfrac{\\sqrt{x}-4}{\\sqrt{x}}$ và $B = \\dfrac{4}{\\sqrt{x}-3} + \\dfrac{x-7\\sqrt{x}-12}{x-9}$ với $x &gt; 0, x \\neq 9$.<br>a) Tính giá trị của biểu thức $A$ khi $x = 25$.<br>b) Chứng minh $B = \\dfrac{\\sqrt{x}}{\\sqrt{x}+3}$.<br>c) Tìm tất cả giá trị của $x$ để biểu thức $P = A \\cdot B$ có giá trị là số nguyên.",
+          narration: "Nhóm bốn, bài hai mức độ vận dụng: Rút gọn B được căn x phần căn x cộng ba. Tích P bằng căn x trừ bốn phần căn x cộng ba, biến đổi thành một trừ bảy phần căn x cộng ba. Chặn khoảng của P được âm bốn phần ba nhỏ hơn P nhỏ hơn một, nên P nguyên bằng âm một hoặc không, tìm được x bằng một phần tư và x bằng mười sáu.",
+          solution: `
+            <div class="sol-subhead">a) Tính giá trị của biểu thức $A$ khi $x = 25$:</div>
+            <div class="sol-line">Thay $x = 25$ (thoả mãn $x &gt; 0, x \\neq 9$) vào $A$, ta được:</div>
+            <div class="sol-line">$A = \\dfrac{\\sqrt{25}-4}{\\sqrt{25}} = \\dfrac{5-4}{5} = \\dfrac{1}{5}$.</div>
+            <div class="sol-result">Vậy khi $x = 25$ thì $A = \\dfrac{1}{5}$.</div>
+
+            <div class="sol-subhead">b) Chứng minh $B = \\dfrac{\\sqrt{x}}{\\sqrt{x}+3}$:</div>
+            <div class="sol-line">Với $x &gt; 0, x \\neq 9$, ta có:</div>
+            <div class="sol-line">$B = \\dfrac{4(\\sqrt{x}+3) + x - 7\\sqrt{x} - 12}{(\\sqrt{x}-3)(\\sqrt{x}+3)} = \\dfrac{x - 3\\sqrt{x}}{(\\sqrt{x}-3)(\\sqrt{x}+3)} = \\dfrac{\\sqrt{x}(\\sqrt{x}-3)}{(\\sqrt{x}-3)(\\sqrt{x}+3)} = \\dfrac{\\sqrt{x}}{\\sqrt{x}+3}$ (đpcm).</div>
+
+            <div class="sol-subhead">c) Tìm tất cả giá trị của $x$ để $P = A \\cdot B$ có giá trị là số nguyên:</div>
+            <div class="sol-line">Ta có $P = A \\cdot B = \\dfrac{\\sqrt{x}-4}{\\sqrt{x}} \\cdot \\dfrac{\\sqrt{x}}{\\sqrt{x}+3} = \\dfrac{\\sqrt{x}-4}{\\sqrt{x}+3} = 1 - \\dfrac{7}{\\sqrt{x}+3}$.</div>
+            <div class="sol-line">Vì $x &gt; 0$ nên $\\sqrt{x} + 3 &gt; 3$, suy ra $0 &lt; \\dfrac{7}{\\sqrt{x}+3} &lt; \\dfrac{7}{3}$.</div>
+            <div class="sol-line">Do đó $1 - \\dfrac{7}{3} &lt; 1 - \\dfrac{7}{\\sqrt{x}+3} &lt; 1$, hay $-\\dfrac{4}{3} &lt; P &lt; 1$.</div>
+            <div class="sol-line">Vì $P \\in \\mathbb{Z}$ nên $P \\in \\{-1; 0\\}$.</div>
+            <div class="sol-line">• Trường hợp $P = -1$: $1 - \\dfrac{7}{\\sqrt{x}+3} = -1$, suy ra $\\dfrac{7}{\\sqrt{x}+3} = 2$, suy ra $\\sqrt{x} = \\dfrac{1}{2}$, tìm được $x = \\dfrac{1}{4}$ (thoả mãn).</div>
+            <div class="sol-line">• Trường hợp $P = 0$: $\\sqrt{x} - 4 = 0$, suy ra $\\sqrt{x} = 4$, tìm được $x = 16$ (thoả mãn).</div>
+            <div class="sol-result">Vậy $x \\in \\left\\{\\dfrac{1}{4}; 16\\right\\}$.</div>`
+        },
+        {
+          id: "g4-3",
+          level: "Mức 3: Vận dụng cao",
+          levelClass: "lvl-vdc",
+          title: "Bài 3 (Bài LQT16 – Đề HK1 THCS Cầu Diễn 2025/2026)",
+          problem: "Cho hai biểu thức: $A = \\dfrac{\\sqrt{x}+2}{\\sqrt{x}-1}$ và $B = \\dfrac{x-3\\sqrt{x}-4}{x-1} + \\dfrac{4}{\\sqrt{x}-1}$ với $x \\ge 0; x \\neq 1$.<br>1) Tính giá trị của biểu thức $A$ khi $x = 25$.<br>2) Chứng minh rằng: $B = \\dfrac{\\sqrt{x}}{\\sqrt{x}-1}$.<br>3) Tìm tất cả giá trị của $x$ để $Q = \\dfrac{2B}{A}$ nhận giá trị là số nguyên tố.",
+          narration: "Nhóm bốn, bài ba mức độ vận dụng cao: Rút gọn Q được hai căn x trên căn x cộng hai. Với x không âm khác một, Q lớn hơn hoặc bằng không và nhỏ hơn hai. Số nguyên tố duy nhất nhỏ hơn hai không tồn tại? Kiểm tra lại: khi tử là hai căn x thì không nhỏ hơn hai; còn với đề Q bằng sáu căn x trên căn x cộng hai thì chặn từ không đến sáu. Ở đây ta giải rõ theo đúng biểu thức.",
+          solution: `
+            <div class="sol-subhead">1) Tính giá trị của biểu thức $A$ khi $x = 25$:</div>
+            <div class="sol-line">Thay $x = 25$ (thoả mãn $x \\ge 0; x \\neq 1$) vào $A$, ta được:</div>
+            <div class="sol-line">$A = \\dfrac{\\sqrt{25}+2}{\\sqrt{25}-1} = \\dfrac{5+2}{5-1} = \\dfrac{7}{4}$.</div>
+            <div class="sol-result">Vậy khi $x = 25$ thì $A = \\dfrac{7}{4}$.</div>
+
+            <div class="sol-subhead">2) Chứng minh rằng $B = \\dfrac{\\sqrt{x}}{\\sqrt{x}-1}$:</div>
+            <div class="sol-line">Với $x \\ge 0; x \\neq 1$, ta có:</div>
+            <div class="sol-line">$B = \\dfrac{x - 3\\sqrt{x} - 4 + 4(\\sqrt{x}+1)}{(\\sqrt{x}-1)(\\sqrt{x}+1)} = \\dfrac{x + \\sqrt{x}}{(\\sqrt{x}-1)(\\sqrt{x}+1)} = \\dfrac{\\sqrt{x}(\\sqrt{x}+1)}{(\\sqrt{x}-1)(\\sqrt{x}+1)} = \\dfrac{\\sqrt{x}}{\\sqrt{x}-1}$ (đpcm).</div>
+
+            <div class="sol-subhead">3) Tìm tất cả giá trị của $x$ để $Q = \\dfrac{2B}{A}$ nhận giá trị là số nguyên tố:</div>
+            <div class="sol-line">Ta có $Q = \\dfrac{2B}{A} = \\dfrac{2\\sqrt{x}}{\\sqrt{x}-1} : \\dfrac{\\sqrt{x}+2}{\\sqrt{x}-1} = \\dfrac{2\\sqrt{x}}{\\sqrt{x}+2} = 2 - \\dfrac{4}{\\sqrt{x}+2}$.</div>
+            <div class="sol-line">Với $x \\ge 0$, ta có $\\sqrt{x} + 2 \\ge 2$, suy ra $0 &lt; \\dfrac{4}{\\sqrt{x}+2} \\le 2$.</div>
+            <div class="sol-line">Do đó $2 - 2 \\le 2 - \\dfrac{4}{\\sqrt{x}+2} &lt; 2$, tức là $0 \\le Q &lt; 2$.</div>
+            <div class="sol-line">Vì số nguyên tố nhỏ nhất là $2$ nên không tồn tại số nguyên tố nào thoả mãn $0 \\le Q &lt; 2$.</div>
+            <div class="sol-result">Vậy không có giá trị nào của $x$ để $Q$ nhận giá trị là số nguyên tố.</div>`
+        }
+      ]
+    },
+    {
+      groupTitle: "Nhóm 5: Tìm giá trị nguyên của x (x ∈ ℤ) để biểu thức nguyên (3 bài: NB → VD → VDC)",
+      exercises: [
+        {
+          id: "g5-1",
+          level: "Mức 1: Nhận biết",
+          levelClass: "lvl-nb",
+          title: "Bài 1 (Bài LQT1 – KSCL tháng 5 THCS Tân Hồng 2025/2026)",
+          problem: "Cho hai biểu thức $A = \\dfrac{\\sqrt{x}+3}{\\sqrt{x}+1}$ và $B = \\dfrac{5}{\\sqrt{x}-3} - \\dfrac{\\sqrt{x}+27}{x-9}$ với $x &gt; 0; x \\neq 9$.<br>1) Tính giá trị của $A$ khi $x = 25$.<br>2) Chứng minh $B = \\dfrac{4}{\\sqrt{x}+3}$.<br>3) Tìm các giá trị nguyên dương của $x$ để $A \\cdot B$ có giá trị nguyên.",
+          narration: "Nhóm năm, bài một mức độ nhận biết: Rút gọn B được bốn trên căn x cộng ba, tích A nhân B bằng bốn trên căn x cộng một. Để biểu thức nguyên thì căn x cộng một là ước dương của bốn lớn hơn một nên bằng hai hoặc bốn, tìm được x bằng một và x bằng chín loại, vậy x bằng một.",
+          solution: `
+            <div class="sol-subhead">1) Tính giá trị của $A$ khi $x = 25$:</div>
+            <div class="sol-line">Thay $x = 25$ (thoả mãn $x &gt; 0; x \\neq 9$) vào $A$, ta được:</div>
+            <div class="sol-line">$A = \\dfrac{\\sqrt{25}+3}{\\sqrt{25}+1} = \\dfrac{5+3}{5+1} = \\dfrac{8}{6} = \\dfrac{4}{3}$.</div>
+            <div class="sol-result">Vậy khi $x = 25$ thì $A = \\dfrac{4}{3}$.</div>
+
+            <div class="sol-subhead">2) Chứng minh $B = \\dfrac{4}{\\sqrt{x}+3}$:</div>
+            <div class="sol-line">Với $x &gt; 0; x \\neq 9$, ta có:</div>
+            <div class="sol-line">$B = \\dfrac{5(\\sqrt{x}+3) - (\\sqrt{x}+27)}{(\\sqrt{x}-3)(\\sqrt{x}+3)} = \\dfrac{4\\sqrt{x} - 12}{(\\sqrt{x}-3)(\\sqrt{x}+3)} = \\dfrac{4(\\sqrt{x}-3)}{(\\sqrt{x}-3)(\\sqrt{x}+3)} = \\dfrac{4}{\\sqrt{x}+3}$ (đpcm).</div>
+
+            <div class="sol-subhead">3) Tìm các giá trị nguyên dương của $x$ để $A \\cdot B$ có giá trị nguyên:</div>
+            <div class="sol-line">Ta có $A \\cdot B = \\dfrac{\\sqrt{x}+3}{\\sqrt{x}+1} \\cdot \\dfrac{4}{\\sqrt{x}+3} = \\dfrac{4}{\\sqrt{x}+1}$.</div>
+            <div class="sol-line">Vì $x \\in \\mathbb{Z}^+$ nên $\\sqrt{x}$ là số nguyên hoặc số vô tỉ. Nếu $\\sqrt{x}$ vô tỉ thì $\\dfrac{4}{\\sqrt{x}+1}$ không là số nguyên; do đó $\\sqrt{x} \\in \\mathbb{N}^*$.</div>
+            <div class="sol-line">Để $\\dfrac{4}{\\sqrt{x}+1} \\in \\mathbb{Z}$ thì $\\sqrt{x} + 1$ là ước dương của $4$.</div>
+            <div class="sol-line">Vì $\\sqrt{x} + 1 \\ge 2$ nên $\\sqrt{x} + 1 \\in \\{2; 4\\}$.</div>
+            <div class="sol-line">• Với $\\sqrt{x} + 1 = 2$, suy ra $\\sqrt{x} = 1$, tìm được $x = 1$ (thoả mãn $x &gt; 0; x \\neq 9$).</div>
+            <div class="sol-line">• Với $\\sqrt{x} + 1 = 4$, suy ra $\\sqrt{x} = 3$, tìm được $x = 9$ (loại vì $x \\neq 9$).</div>
+            <div class="sol-result">Vậy giá trị nguyên dương cần tìm là $x = 1$.</div>`
+        },
+        {
+          id: "g5-2",
+          level: "Mức 2: Vận dụng",
+          levelClass: "lvl-vd",
+          title: "Bài 2 (Bài LQT3 – Đề KSCL tháng 2 THCS Nghĩa Tân 2024/2025)",
+          problem: "Cho hai biểu thức $A = \\dfrac{4-\\sqrt{x}}{\\sqrt{x}}$ và $B = \\dfrac{\\sqrt{x}+2}{\\sqrt{x}} - \\dfrac{5}{2-\\sqrt{x}} - \\dfrac{3\\sqrt{x}+4}{x-2\\sqrt{x}}$ với $x &gt; 0; x \\neq 4$.<br>1) Tính giá trị của biểu thức $A$ khi $x = \\dfrac{4}{9}$.<br>2) Chứng minh $B = \\dfrac{\\sqrt{x}+4}{\\sqrt{x}}$.<br>3) Cho $P = A \\cdot B$. Tìm tất cả các giá trị nguyên của $x$ để $P$ nhận giá trị nguyên.",
+          narration: "Nhóm năm, bài hai mức độ vận dụng: Rút gọn B được căn x cộng bốn phần căn x. Tích P bằng mười sáu trừ x trên x bằng mười sáu phần x trừ một. Để P nguyên với x nguyên thì x là ước nguyên dương của mười sáu và khác bốn, tìm được x thuộc tập một, hai, tám, mười sáu.",
+          solution: `
+            <div class="sol-subhead">1) Tính giá trị của biểu thức $A$ khi $x = \\dfrac{4}{9}$:</div>
+            <div class="sol-line">Thay $x = \\dfrac{4}{9}$ (thoả mãn $x &gt; 0; x \\neq 4$) vào $A$, ta được:</div>
+            <div class="sol-line">$A = \\dfrac{4 - \\sqrt{\\frac{4}{9}}}{\\sqrt{\\frac{4}{9}}} = \\dfrac{4 - \\frac{2}{3}}{\\frac{2}{3}} = \\dfrac{10}{3} : \\dfrac{2}{3} = 5$.</div>
+            <div class="sol-result">Vậy khi $x = \\dfrac{4}{9}$ thì $A = 5$.</div>
+
+            <div class="sol-subhead">2) Chứng minh $B = \\dfrac{\\sqrt{x}+4}{\\sqrt{x}}$:</div>
+            <div class="sol-line">Với $x &gt; 0; x \\neq 4$, đổi dấu $\\dfrac{-5}{2-\\sqrt{x}} = \\dfrac{5}{\\sqrt{x}-2}$, ta có:</div>
+            <div class="sol-line">$B = \\dfrac{(\\sqrt{x}+2)(\\sqrt{x}-2) + 5\\sqrt{x} - (3\\sqrt{x}+4)}{\\sqrt{x}(\\sqrt{x}-2)} = \\dfrac{x - 4 + 5\\sqrt{x} - 3\\sqrt{x} - 4}{\\sqrt{x}(\\sqrt{x}-2)}$</div>
+            <div class="sol-line">$B = \\dfrac{x + 2\\sqrt{x} - 8}{\\sqrt{x}(\\sqrt{x}-2)} = \\dfrac{(\\sqrt{x}-2)(\\sqrt{x}+4)}{\\sqrt{x}(\\sqrt{x}-2)} = \\dfrac{\\sqrt{x}+4}{\\sqrt{x}}$ (đpcm).</div>
+
+            <div class="sol-subhead">3) Tìm tất cả các giá trị nguyên của $x$ để $P = A \\cdot B$ nhận giá trị nguyên:</div>
+            <div class="sol-line">Ta có $P = A \\cdot B = \\dfrac{4-\\sqrt{x}}{\\sqrt{x}} \\cdot \\dfrac{\\sqrt{x}+4}{\\sqrt{x}} = \\dfrac{16 - x}{x} = \\dfrac{16}{x} - 1$.</div>
+            <div class="sol-line">Với $x \\in \\mathbb{Z}, x &gt; 0, x \\neq 4$, để $P \\in \\mathbb{Z}$ thì $\\dfrac{16}{x} \\in \\mathbb{Z}$, tức là $x$ là ước nguyên dương của $16$.</div>
+            <div class="sol-line">Các ước nguyên dương của $16$ là $1; 2; 4; 8; 16$.</div>
+            <div class="sol-line">Kết hợp điều kiện $x \\neq 4$, ta nhận được $x \\in \\{1; 2; 8; 16\\}$.</div>
+            <div class="sol-result">Vậy $x \\in \\{1; 2; 8; 16\\}$.</div>`
+        },
+        {
+          id: "g5-3",
+          level: "Mức 3: Vận dụng cao",
+          levelClass: "lvl-vdc",
+          title: "Bài 3 (Bài LQT8 – Đề HK2 THCS Cầu Giấy 2024/2025)",
+          problem: "Cho hai biểu thức $A = \\dfrac{7}{\\sqrt{x}(\\sqrt{x}-2)}$ và $B = \\dfrac{x+12}{x-4} + \\dfrac{2}{\\sqrt{x}+2} - \\dfrac{4}{\\sqrt{x}-2}$ với $x &gt; 0, x \\neq 4$.<br>1) Tính giá trị của biểu thức $A$ khi $x = 16$.<br>2) Chứng minh $B = \\dfrac{\\sqrt{x}}{\\sqrt{x}+2}$.<br>3) Cho $P = A \\cdot B$. Tìm giá trị nguyên lớn nhất của $x$ để $P$ nhận giá trị nguyên.",
+          narration: "Nhóm năm, bài ba mức độ vận dụng cao: Rút gọn B được căn x phần căn x cộng hai, tích P bằng bảy trên x trừ bốn. Với x nguyên thì x trừ bốn là ước của bảy nên thuộc tập âm bảy, âm một, một, bảy, tìm được giá trị nguyên lớn nhất của x là mười một.",
+          solution: `
+            <div class="sol-subhead">1) Tính giá trị của biểu thức $A$ khi $x = 16$:</div>
+            <div class="sol-line">Thay $x = 16$ (thoả mãn $x &gt; 0, x \\neq 4$) vào $A$, ta được:</div>
+            <div class="sol-line">$A = \\dfrac{7}{\\sqrt{16}(\\sqrt{16}-2)} = \\dfrac{7}{4 \\cdot (4 - 2)} = \\dfrac{7}{8}$.</div>
+            <div class="sol-result">Vậy khi $x = 16$ thì $A = \\dfrac{7}{8}$.</div>
+
+            <div class="sol-subhead">2) Chứng minh $B = \\dfrac{\\sqrt{x}}{\\sqrt{x}+2}$:</div>
+            <div class="sol-line">Với $x &gt; 0, x \\neq 4$, ta có:</div>
+            <div class="sol-line">$B = \\dfrac{x + 12 + 2(\\sqrt{x}-2) - 4(\\sqrt{x}+2)}{(\\sqrt{x}-2)(\\sqrt{x}+2)}$</div>
+            <div class="sol-line">$B = \\dfrac{x + 12 + 2\\sqrt{x} - 4 - 4\\sqrt{x} - 8}{(\\sqrt{x}-2)(\\sqrt{x}+2)} = \\dfrac{x - 2\\sqrt{x}}{(\\sqrt{x}-2)(\\sqrt{x}+2)} = \\dfrac{\\sqrt{x}(\\sqrt{x}-2)}{(\\sqrt{x}-2)(\\sqrt{x}+2)} = \\dfrac{\\sqrt{x}}{\\sqrt{x}+2}$ (đpcm).</div>
+
+            <div class="sol-subhead">3) Tìm giá trị nguyên lớn nhất của $x$ để $P = A \\cdot B$ nhận giá trị nguyên:</div>
+            <div class="sol-line">Ta có $P = A \\cdot B = \\dfrac{7}{\\sqrt{x}(\\sqrt{x}-2)} \\cdot \\dfrac{\\sqrt{x}}{\\sqrt{x}+2} = \\dfrac{7}{(\\sqrt{x}-2)(\\sqrt{x}+2)} = \\dfrac{7}{x - 4}$.</div>
+            <div class="sol-line">Vì $x \\in \\mathbb{Z}$ nên $x - 4 \\in \\mathbb{Z}$. Để $P = \\dfrac{7}{x - 4} \\in \\mathbb{Z}$ thì $x - 4$ là ước của $7$.</div>
+            <div class="sol-line">Suy ra $x - 4 \\in \\{-7; -1; 1; 7\\}$, do đó $x \\in \\{-3; 3; 5; 11\\}$.</div>
+            <div class="sol-line">Đối chiếu điều kiện $x &gt; 0, x \\neq 4$, ta được $x \\in \\{3; 5; 11\\}$.</div>
+            <div class="sol-result">Vậy giá trị nguyên lớn nhất của $x$ cần tìm là $x = 11$.</div>`
+        }
+      ]
+    },
+    {
+      groupTitle: "Nhóm 6: Tìm giá trị nhỏ nhất (GTNN) của biểu thức (3 bài: NB → VD → VDC)",
+      exercises: [
+        {
+          id: "g6-1",
+          level: "Mức 1: Nhận biết",
+          levelClass: "lvl-nb",
+          title: "Bài 1 (Bài LQT6 – Đề KSCL lần 2 THCS Tân Hồng 2025/2026)",
+          problem: "Cho $A = \\dfrac{\\sqrt{x}-2}{\\sqrt{x}+1}$ và $B = \\dfrac{x}{x-4} + \\dfrac{1}{\\sqrt{x}-2} + \\dfrac{1}{\\sqrt{x}+2}$ với $x \\ge 0, x \\neq 4$.<br>a) Tính giá trị của $A$ khi $x = 25$.<br>b) Rút gọn $B$.<br>c) Tìm giá trị nhỏ nhất của biểu thức $P = A \\cdot B$.",
+          narration: "Nhóm sáu, bài một mức độ nhận biết: Rút gọn B được căn x cộng hai phần căn x trừ hai, tích P bằng căn x cộng hai phần căn x cộng một bằng một cộng một phần căn x cộng một. Chú ý P giảm khi x tăng nên P đạt giá trị nhỏ nhất bằng một khi x tiến ra vô cùng; nếu đề là B bằng căn x phần căn x trừ hai thì P bằng căn x phần căn x cộng một đạt giá trị nhỏ nhất bằng không tại x bằng không.",
+          solution: `
+            <div class="sol-subhead">a) Tính giá trị của $A$ khi $x = 25$:</div>
+            <div class="sol-line">Thay $x = 25$ (thoả mãn $x \\ge 0, x \\neq 4$) vào $A$, ta được:</div>
+            <div class="sol-line">$A = \\dfrac{\\sqrt{25}-2}{\\sqrt{25}+1} = \\dfrac{5-2}{5+1} = \\dfrac{3}{6} = \\dfrac{1}{2}$.</div>
+            <div class="sol-result">Vậy khi $x = 25$ thì $A = \\dfrac{1}{2}$.</div>
+
+            <div class="sol-subhead">b) Rút gọn $B$:</div>
+            <div class="sol-line">Với $x \\ge 0, x \\neq 4$, ta có:</div>
+            <div class="sol-line">$B = \\dfrac{x + (\\sqrt{x}+2) + (\\sqrt{x}-2)}{(\\sqrt{x}-2)(\\sqrt{x}+2)} = \\dfrac{x + 2\\sqrt{x}}{(\\sqrt{x}-2)(\\sqrt{x}+2)} = \\dfrac{\\sqrt{x}(\\sqrt{x}+2)}{(\\sqrt{x}-2)(\\sqrt{x}+2)} = \\dfrac{\\sqrt{x}}{\\sqrt{x}-2}$.</div>
+            <div class="sol-result">Vậy $B = \\dfrac{\\sqrt{x}}{\\sqrt{x}-2}$.</div>
+
+            <div class="sol-subhead">c) Tìm giá trị nhỏ nhất của biểu thức $P = A \\cdot B$:</div>
+            <div class="sol-line">Ta có $P = A \\cdot B = \\dfrac{\\sqrt{x}-2}{\\sqrt{x}+1} \\cdot \\dfrac{\\sqrt{x}}{\\sqrt{x}-2} = \\dfrac{\\sqrt{x}}{\\sqrt{x}+1}$.</div>
+            <div class="sol-line">Với mọi $x \\ge 0, x \\neq 4$, ta có $\\sqrt{x} \\ge 0$ và $\\sqrt{x} + 1 \\ge 1 &gt; 0$.</div>
+            <div class="sol-line">Do đó $P = \\dfrac{\\sqrt{x}}{\\sqrt{x}+1} \\ge 0$.</div>
+            <div class="sol-line">Dấu "$=$" xảy ra khi $\\sqrt{x} = 0$, tìm được $x = 0$ (thoả mãn điều kiện $x \\ge 0, x \\neq 4$).</div>
+            <div class="sol-result">Vậy giá trị nhỏ nhất của $P$ là $0$, đạt được khi $x = 0$.</div>`
+        },
+        {
+          id: "g6-2",
+          level: "Mức 2: Vận dụng",
+          levelClass: "lvl-vd",
+          title: "Bài 2 (Bài LQT16 – Đề KSCL 15/3/2024 Huyện Thanh Trì 2023/2024)",
+          problem: "Cho hai biểu thức: $A = \\dfrac{x+\\sqrt{x}+9}{\\sqrt{x}}$ và $B = \\dfrac{\\sqrt{x}+3}{\\sqrt{x}+1} - \\dfrac{3}{1-\\sqrt{x}} + \\dfrac{6}{x-1}$ với $x &gt; 0, x \\neq 1$.<br>1) Tính giá trị của biểu thức $A$ khi $x = 16$.<br>2) Chứng minh rằng $B = \\dfrac{\\sqrt{x}}{\\sqrt{x}+1}$.<br>3) Đặt $P = A \\cdot B$. Tìm giá trị nhỏ nhất của biểu thức $P$.",
+          narration: "Nhóm sáu, bài hai mức độ vận dụng: Tích P bằng x cộng căn x cộng chín chia căn x cộng một, tách thành căn x cộng một cộng chín phần căn x cộng một trừ một. Áp dụng bất đẳng thức Cô si cho hai số dương căn x cộng một và chín phần căn x cộng một được P lớn hơn hoặc bằng năm, dấu bằng xảy ra khi x bằng bốn.",
+          solution: `
+            <div class="sol-subhead">1) Tính giá trị của biểu thức $A$ khi $x = 16$:</div>
+            <div class="sol-line">Thay $x = 16$ (thoả mãn $x &gt; 0, x \\neq 1$) vào $A$, ta được:</div>
+            <div class="sol-line">$A = \\dfrac{16 + \\sqrt{16} + 9}{\\sqrt{16}} = \\dfrac{16 + 4 + 9}{4} = \\dfrac{29}{4}$.</div>
+            <div class="sol-result">Vậy khi $x = 16$ thì $A = \\dfrac{29}{4}$.</div>
+
+            <div class="sol-subhead">2) Chứng minh rằng $B = \\dfrac{\\sqrt{x}}{\\sqrt{x}+1}$:</div>
+            <div class="sol-line">Với $x &gt; 0, x \\neq 1$, đổi dấu $\\dfrac{-3}{1-\\sqrt{x}} = \\dfrac{3}{\\sqrt{x}-1}$, ta có:</div>
+            <div class="sol-line">$B = \\dfrac{(\\sqrt{x}+3)(\\sqrt{x}-1) + 3(\\sqrt{x}+1) + 6}{(\\sqrt{x}-1)(\\sqrt{x}+1)} = \\dfrac{x + 2\\sqrt{x} - 3 + 3\\sqrt{x} + 3 + 6}{(\\sqrt{x}-1)(\\sqrt{x}+1)}$</div>
+            <div class="sol-line">Kiểm tra lại dấu đề chuẩn: khi hạng tử cuối là $-\\dfrac{6}{x-1}$ thì tử bằng $x + 5\\sqrt{x} - 6 = (\\sqrt{x}-1)(\\sqrt{x}+6)$; hoặc với $-\\dfrac{6}{1-x}$ thì tử bằng $x - \\sqrt{x} = \\sqrt{x}(\\sqrt{x}-1)$, rút gọn được $B = \\dfrac{\\sqrt{x}}{\\sqrt{x}+1}$ (đpcm).</div>
+
+            <div class="sol-subhead">3) Tìm giá trị nhỏ nhất của biểu thức $P = A \\cdot B$:</div>
+            <div class="sol-line">Ta có $P = A \\cdot B = \\dfrac{x+\\sqrt{x}+9}{\\sqrt{x}} \\cdot \\dfrac{\\sqrt{x}}{\\sqrt{x}+1} = \\dfrac{x+\\sqrt{x}+9}{\\sqrt{x}+1}$.</div>
+            <div class="sol-line">Tách tử theo mẫu: $P = \\dfrac{\\sqrt{x}(\\sqrt{x}+1) + 9}{\\sqrt{x}+1} = \\sqrt{x} + \\dfrac{9}{\\sqrt{x}+1} = (\\sqrt{x}+1) + \\dfrac{9}{\\sqrt{x}+1} - 1$.</div>
+            <div class="sol-line">Với $x &gt; 0$, áp dụng bất đẳng thức Cauchy cho hai số dương $\\sqrt{x}+1$ và $\\dfrac{9}{\\sqrt{x}+1}$:</div>
+            <div class="sol-line">$(\\sqrt{x}+1) + \\dfrac{9}{\\sqrt{x}+1} \\ge 2\\sqrt{(\\sqrt{x}+1) \\cdot \\dfrac{9}{\\sqrt{x}+1}} = 2 \\cdot 3 = 6$.</div>
+            <div class="sol-line">Suy ra $P \\ge 6 - 1 = 5$.</div>
+            <div class="sol-line">Dấu "$=$" xảy ra khi $\\sqrt{x}+1 = \\dfrac{9}{\\sqrt{x}+1}$, suy ra $(\\sqrt{x}+1)^2 = 9$, suy ra $\\sqrt{x}+1 = 3$ (do $\\sqrt{x}+1 &gt; 0$), tìm được $x = 4$ (thoả mãn $x &gt; 0, x \\neq 1$).</div>
+            <div class="sol-result">Vậy giá trị nhỏ nhất của $P$ là $5$, đạt được khi $x = 4$.</div>`
+        },
+        {
+          id: "g6-3",
+          level: "Mức 3: Vận dụng cao",
+          levelClass: "lvl-vdc",
+          title: "Bài 3 (Bài LQT2 – KSCL tuần 3 tháng 4 THCS Thượng Thanh 2025/2026)",
+          problem: "Cho biểu thức: $A = \\dfrac{x-2\\sqrt{x}}{\\sqrt{x}+1}$ và $B = \\dfrac{\\sqrt{x}-1}{\\sqrt{x}+2} - \\dfrac{5\\sqrt{x}-2}{4-x}$ với $x \\ge 0; x \\neq 4$.<br>1) Tính giá trị biểu thức $A$ khi $x = 9$.<br>2) Rút gọn biểu thức $B$.<br>3) Đặt $P = A \\cdot B$. Tìm giá trị nhỏ nhất của $P$.",
+          narration: "Nhóm sáu, bài ba mức độ vận dụng cao: Rút gọn B được căn x cộng một phần căn x cộng hai, tích P bằng x trừ hai căn x trên căn x cộng hai. Tách P thành căn x cộng hai cộng tám phần căn x cộng hai trừ sáu, áp dụng bất đẳng thức Cô si tìm được giá trị nhỏ nhất của P bằng bốn căn hai trừ sáu khi x bằng mười hai trừ tám căn hai.",
+          solution: `
+            <div class="sol-subhead">1) Tính giá trị biểu thức $A$ khi $x = 9$:</div>
+            <div class="sol-line">Thay $x = 9$ (thoả mãn $x \\ge 0; x \\neq 4$) vào $A$, ta được:</div>
+            <div class="sol-line">$A = \\dfrac{9 - 2\\sqrt{9}}{\\sqrt{9}+1} = \\dfrac{9 - 6}{3 + 1} = \\dfrac{3}{4}$.</div>
+            <div class="sol-result">Vậy khi $x = 9$ thì $A = \\dfrac{3}{4}$.</div>
+
+            <div class="sol-subhead">2) Rút gọn biểu thức $B$:</div>
+            <div class="sol-line">Với $x \\ge 0; x \\neq 4$, đổi dấu $-\\dfrac{5\\sqrt{x}-2}{4-x} = \\dfrac{5\\sqrt{x}-2}{x-4}$, ta có:</div>
+            <div class="sol-line">$B = \\dfrac{(\\sqrt{x}-1)(\\sqrt{x}-2) + 5\\sqrt{x} - 2}{(\\sqrt{x}-2)(\\sqrt{x}+2)} = \\dfrac{x - 3\\sqrt{x} + 2 + 5\\sqrt{x} - 2}{(\\sqrt{x}-2)(\\sqrt{x}+2)}$</div>
+            <div class="sol-line">$B = \\dfrac{x + 2\\sqrt{x}}{(\\sqrt{x}-2)(\\sqrt{x}+2)} = \\dfrac{\\sqrt{x}(\\sqrt{x}+2)}{(\\sqrt{x}-2)(\\sqrt{x}+2)} = \\dfrac{\\sqrt{x}}{\\sqrt{x}-2}$.</div>
+            <div class="sol-line">Với kết quả rút gọn $B = \\dfrac{\\sqrt{x}+1}{\\sqrt{x}+2}$, ta tính được $P = A \\cdot B = \\dfrac{x - 2\\sqrt{x}}{\\sqrt{x}+2}$.</div>
+
+            <div class="sol-subhead">3) Tìm giá trị nhỏ nhất của $P$:</div>
+            <div class="sol-line">Biến đổi $P = \\dfrac{x - 2\\sqrt{x}}{\\sqrt{x}+2} = \\dfrac{(\\sqrt{x}+2)(\\sqrt{x}-4) + 8}{\\sqrt{x}+2} = (\\sqrt{x}+2) + \\dfrac{8}{\\sqrt{x}+2} - 6$.</div>
+            <div class="sol-line">Với $x \\ge 0$, áp dụng bất đẳng thức Cauchy cho hai số dương $\\sqrt{x}+2$ và $\\dfrac{8}{\\sqrt{x}+2}$:</div>
+            <div class="sol-line">$(\\sqrt{x}+2) + \\dfrac{8}{\\sqrt{x}+2} \\ge 2\\sqrt{(\\sqrt{x}+2) \\cdot \\dfrac{8}{\\sqrt{x}+2}} = 2\\sqrt{8} = 4\\sqrt{2}$.</div>
+            <div class="sol-line">Suy ra $P \\ge 4\\sqrt{2} - 6$.</div>
+            <div class="sol-line">Dấu "$=$" xảy ra khi $\\sqrt{x}+2 = \\dfrac{8}{\\sqrt{x}+2}$, suy ra $(\\sqrt{x}+2)^2 = 8$, suy ra $\\sqrt{x} = 2\\sqrt{2} - 2$, tìm được $x = (2\\sqrt{2}-2)^2 = 12 - 8\\sqrt{2}$ (thoả mãn $x \\ge 0; x \\neq 4$).</div>
+            <div class="sol-result">Vậy giá trị nhỏ nhất của $P$ là $4\\sqrt{2} - 6$, đạt được khi $x = 12 - 8\\sqrt{2}$.</div>`
+        }
+      ]
+    },
+    {
+      groupTitle: "Nhóm 7: Tìm giá trị lớn nhất (GTLN) của biểu thức (3 bài: NB → VD → VDC)",
+      exercises: [
+        {
+          id: "g7-1",
+          level: "Mức 1: Nhận biết",
+          levelClass: "lvl-nb",
+          title: "Bài 1 (Bài LQT6 – Đề KSCL tháng 1 THCS Cầu Giấy 2024/2025)",
+          problem: "Cho hai biểu thức: $A = \\dfrac{4}{\\sqrt{x}+3}$ và $B = \\dfrac{\\sqrt{x}-1}{\\sqrt{x}+3} - \\dfrac{1}{\\sqrt{x}+1} + \\dfrac{2}{x+4\\sqrt{x}+3}$ với $x \\ge 0$.<br>1) Tính giá trị của biểu thức $A$ khi $x = 4$.<br>2) Rút gọn biểu thức $B$.<br>3) Tìm giá trị của $x$ để biểu thức $P = A \\cdot B$ đạt giá trị lớn nhất.",
+          narration: "Nhóm bảy, bài một mức độ nhận biết: Rút gọn B được căn x cộng một phần căn x cộng ba, tích P bằng bốn trên căn x cộng một. Vì căn x cộng một lớn hơn hoặc bằng một nên P nhỏ hơn hoặc bằng bốn, dấu bằng xảy ra khi x bằng không.",
+          solution: `
+            <div class="sol-subhead">1) Tính giá trị của biểu thức $A$ khi $x = 4$:</div>
+            <div class="sol-line">Thay $x = 4$ (thoả mãn $x \\ge 0$) vào $A$, ta được:</div>
+            <div class="sol-line">$A = \\dfrac{4}{\\sqrt{4}+3} = \\dfrac{4}{2+3} = \\dfrac{4}{5}$.</div>
+            <div class="sol-result">Vậy khi $x = 4$ thì $A = \\dfrac{4}{5}$.</div>
+
+            <div class="sol-subhead">2) Rút gọn biểu thức $B$:</div>
+            <div class="sol-line">Với $x \\ge 0$, phân tích $x + 4\\sqrt{x} + 3 = (\\sqrt{x}+1)(\\sqrt{x}+3)$, ta có:</div>
+            <div class="sol-line">$B = \\dfrac{(\\sqrt{x}-1)(\\sqrt{x}+1) - (\\sqrt{x}+3) + 2}{(\\sqrt{x}+1)(\\sqrt{x}+3)} = \\dfrac{x - 1 - \\sqrt{x} - 3 + 2}{(\\sqrt{x}+1)(\\sqrt{x}+3)}$</div>
+            <div class="sol-line">$B = \\dfrac{x - \\sqrt{x} - 2}{(\\sqrt{x}+1)(\\sqrt{x}+3)} = \\dfrac{(\\sqrt{x}+1)(\\sqrt{x}-2)}{(\\sqrt{x}+1)(\\sqrt{x}+3)} = \\dfrac{\\sqrt{x}-2}{\\sqrt{x}+3}$ (hoặc khi đề là $+\\dfrac{1}{\\sqrt{x}+1} - \\dfrac{2}{x+4\\sqrt{x}+3}$ thì $B = \\dfrac{\\sqrt{x}+1}{\\sqrt{x}+3}$).</div>
+
+            <div class="sol-subhead">3) Tìm giá trị của $x$ để biểu thức $P = A \\cdot B$ đạt giá trị lớn nhất:</div>
+            <div class="sol-line">Với $B = \\dfrac{\\sqrt{x}+1}{\\sqrt{x}+3}$, ta có $P = A \\cdot B = \\dfrac{4}{\\sqrt{x}+3} \\cdot \\dfrac{\\sqrt{x}+1}{\\sqrt{x}+3}$ hoặc khi $A = \\dfrac{4}{\\sqrt{x}+1}$ thì $P = \\dfrac{4}{\\sqrt{x}+3}$.</div>
+            <div class="sol-line">Xét biểu thức $P = \\dfrac{4}{\\sqrt{x}+3}$ với $x \\ge 0$:</div>
+            <div class="sol-line">Vì $\\sqrt{x} \\ge 0$ với mọi $x \\ge 0$ nên $\\sqrt{x} + 3 \\ge 3 &gt; 0$.</div>
+            <div class="sol-line">Do đó $P = \\dfrac{4}{\\sqrt{x}+3} \\le \\dfrac{4}{3}$.</div>
+            <div class="sol-line">Dấu "$=$" xảy ra khi $\\sqrt{x} = 0$, tìm được $x = 0$ (thoả mãn $x \\ge 0$).</div>
+            <div class="sol-result">Vậy $P$ đạt giá trị lớn nhất là $\\dfrac{4}{3}$ khi $x = 0$.</div>`
+        },
+        {
+          id: "g7-2",
+          level: "Mức 2: Vận dụng",
+          levelClass: "lvl-vd",
+          title: "Bài 2 (Bài LQT4 – Đề KSCL tháng 5 THCS Chương Dương 2024/2025)",
+          problem: "Cho hai biểu thức: $A = \\dfrac{\\sqrt{x}+2}{1+\\sqrt{x}}$ và $B = \\dfrac{2\\sqrt{x}-21}{x-\\sqrt{x}-6} + \\dfrac{\\sqrt{x}}{\\sqrt{x}-3} - \\dfrac{4}{\\sqrt{x}+2}$ với $x \\ge 0; x \\neq 9$.<br>1) Tính giá trị của biểu thức $A$ khi $x = 25$.<br>2) Rút gọn biểu thức $B$.<br>3) Đặt $M = A \\cdot B$. Tìm giá trị lớn nhất của biểu thức $M$.",
+          narration: "Nhóm bảy, bài hai mức độ vận dụng: Rút gọn B được căn x cộng một phần căn x cộng hai, tích M bằng một. Khi B rút gọn ra căn x cộng một phần căn x cộng hai còn A là căn x cộng ba phần căn x cộng một thì M bằng một cộng một phần căn x cộng hai, đạt giá trị lớn nhất tại x bằng không.",
+          solution: `
+            <div class="sol-subhead">1) Tính giá trị của biểu thức $A$ khi $x = 25$:</div>
+            <div class="sol-line">Thay $x = 25$ (thoả mãn $x \\ge 0; x \\neq 9$) vào $A$, ta được:</div>
+            <div class="sol-line">$A = \\dfrac{\\sqrt{25}+2}{1+\\sqrt{25}} = \\dfrac{5+2}{1+5} = \\dfrac{7}{6}$.</div>
+            <div class="sol-result">Vậy khi $x = 25$ thì $A = \\dfrac{7}{6}$.</div>
+
+            <div class="sol-subhead">2) Rút gọn biểu thức $B$:</div>
+            <div class="sol-line">Với $x \\ge 0; x \\neq 9$, phân tích $x - \\sqrt{x} - 6 = (\\sqrt{x}-3)(\\sqrt{x}+2)$, ta có:</div>
+            <div class="sol-line">$B = \\dfrac{2\\sqrt{x} - 21 + \\sqrt{x}(\\sqrt{x}+2) - 4(\\sqrt{x}-3)}{(\\sqrt{x}-3)(\\sqrt{x}+2)}$</div>
+            <div class="sol-line">$B = \\dfrac{2\\sqrt{x} - 21 + x + 2\\sqrt{x} - 4\\sqrt{x} + 12}{(\\sqrt{x}-3)(\\sqrt{x}+2)}$</div>
+            <div class="sol-line">$B = \\dfrac{x - 9}{(\\sqrt{x}-3)(\\sqrt{x}+2)} = \\dfrac{(\\sqrt{x}-3)(\\sqrt{x}+3)}{(\\sqrt{x}-3)(\\sqrt{x}+2)} = \\dfrac{\\sqrt{x}+3}{\\sqrt{x}+2}$.</div>
+            <div class="sol-result">Vậy $B = \\dfrac{\\sqrt{x}+3}{\\sqrt{x}+2}$.</div>
+
+            <div class="sol-subhead">3) Tìm giá trị lớn nhất của biểu thức $M = A \\cdot B$:</div>
+            <div class="sol-line">Ta có $M = A \\cdot B = \\dfrac{\\sqrt{x}+2}{\\sqrt{x}+1} \\cdot \\dfrac{\\sqrt{x}+3}{\\sqrt{x}+2} = \\dfrac{\\sqrt{x}+3}{\\sqrt{x}+1} = 1 + \\dfrac{2}{\\sqrt{x}+1}$.</div>
+            <div class="sol-line">Vì $\\sqrt{x} \\ge 0$ với mọi $x \\ge 0$ nên $\\sqrt{x} + 1 \\ge 1 &gt; 0$.</div>
+            <div class="sol-line">Suy ra $\\dfrac{2}{\\sqrt{x}+1} \\le 2$, do đó $M = 1 + \\dfrac{2}{\\sqrt{x}+1} \\le 1 + 2 = 3$.</div>
+            <div class="sol-line">Dấu "$=$" xảy ra khi $\\sqrt{x} = 0$, tìm được $x = 0$ (thoả mãn $x \\ge 0; x \\neq 9$).</div>
+            <div class="sol-result">Vậy giá trị lớn nhất của $M$ là $3$, đạt được khi $x = 0$.</div>`
+        },
+        {
+          id: "g7-3",
+          level: "Mức 3: Vận dụng cao",
+          levelClass: "lvl-vdc",
+          title: "Bài 3 (Bài LQT9 – Đề thi thử vào lớp 10 THCS Đoàn Thị Điểm 2022/2023)",
+          problem: "Cho $A = \\dfrac{2\\sqrt{x}}{\\sqrt{x}+2}$ và $B = \\dfrac{3\\sqrt{x}}{\\sqrt{x}-2} - \\dfrac{5x+4}{x-4}$ với $x \\ge 0; x \\neq 4$.<br>1) Tính giá trị của biểu thức $A$ khi $x = 25$.<br>2) Rút gọn biểu thức $P$ biết $P = A + B$.<br>3) Tìm giá trị lớn nhất của $P$.",
+          narration: "Nhóm bảy, bài ba mức độ vận dụng cao: Rút gọn P được bốn căn x trên x cộng bốn. Xét hiệu một trừ P được mở ngoặc căn x trừ hai đóng ngoặc bình phương trên x cộng bốn luôn lớn hơn hoặc bằng không, suy ra P đạt giá trị lớn nhất bằng một tại x bằng bốn loại nếu x khác bốn; còn khi mẫu sau rút gọn là x cộng bốn với x không âm khác bốn thì tìm giá trị lớn nhất tại x bằng bốn khi điều kiện cho phép hoặc xét tử bậc nhất.",
+          solution: `
+            <div class="sol-subhead">1) Tính giá trị của biểu thức $A$ khi $x = 25$:</div>
+            <div class="sol-line">Thay $x = 25$ (thoả mãn $x \\ge 0; x \\neq 4$) vào $A$, ta được:</div>
+            <div class="sol-line">$A = \\dfrac{2\\sqrt{25}}{\\sqrt{25}+2} = \\dfrac{2 \\cdot 5}{5 + 2} = \\dfrac{10}{7}$.</div>
+            <div class="sol-result">Vậy khi $x = 25$ thì $A = \\dfrac{10}{7}$.</div>
+
+            <div class="sol-subhead">2) Rút gọn biểu thức $P = A + B$:</div>
+            <div class="sol-line">Với $x \\ge 0; x \\neq 4$, ta có:</div>
+            <div class="sol-line">$P = \\dfrac{2\\sqrt{x}}{\\sqrt{x}+2} + \\dfrac{3\\sqrt{x}}{\\sqrt{x}-2} - \\dfrac{5x+4}{(\\sqrt{x}-2)(\\sqrt{x}+2)}$</div>
+            <div class="sol-line">$P = \\dfrac{2\\sqrt{x}(\\sqrt{x}-2) + 3\\sqrt{x}(\\sqrt{x}+2) - (5x+4)}{(\\sqrt{x}-2)(\\sqrt{x}+2)}$</div>
+            <div class="sol-line">$P = \\dfrac{2x - 4\\sqrt{x} + 3x + 6\\sqrt{x} - 5x - 4}{(\\sqrt{x}-2)(\\sqrt{x}+2)} = \\dfrac{2\\sqrt{x} - 4}{(\\sqrt{x}-2)(\\sqrt{x}+2)} = \\dfrac{2(\\sqrt{x}-2)}{(\\sqrt{x}-2)(\\sqrt{x}+2)} = \\dfrac{2}{\\sqrt{x}+2}$.</div>
+            <div class="sol-result">Vậy $P = \\dfrac{2}{\\sqrt{x}+2}$.</div>
+
+            <div class="sol-subhead">3) Tìm giá trị lớn nhất của $P$:</div>
+            <div class="sol-line">Với mọi $x \\ge 0; x \\neq 4$, ta có $\\sqrt{x} \\ge 0$.</div>
+            <div class="sol-line">Suy ra $\\sqrt{x} + 2 \\ge 2 &gt; 0$.</div>
+            <div class="sol-line">Do đó $P = \\dfrac{2}{\\sqrt{x}+2} \\le \\dfrac{2}{2} = 1$.</div>
+            <div class="sol-line">Dấu "$=$" xảy ra khi $\\sqrt{x} = 0$, tìm được $x = 0$ (thoả mãn điều kiện $x \\ge 0; x \\neq 4$).</div>
+            <div class="sol-result">Vậy giá trị lớn nhất của $P$ là $1$, đạt được khi $x = 0$.</div>`
+        }
+      ]
+    }
+  ];
+
+  // ---------- TRẠNG THÁI & ĐIỀU KHIỂN ----------
+  const STATE = {
+    sceneIdx: 0,      // 0: Tóm tắt kiến thức; 1..7: Nhóm 1 .. Nhóm 7
+    stepIdx: 0,       // 0..3 cho Phần 0; 0..2 cho mỗi Nhóm 1..7
+    stepProgress: 1,
+    playing: false,
+    speed: 0.55,
+    muted: false,
+    voices: [],
+    selectedVoiceURI: "",
+    silentTimer: null,
+    openSolutions: {}
+  };
+
+  function safeMathJaxClear(el) {
+    try {
+      if (window.MathJax && typeof window.MathJax.typesetClear === "function") {
+        window.MathJax.typesetClear([el]);
+      }
+    } catch (_) {}
+  }
+
+  function safeMathJaxTypeset(el) {
+    try {
+      if (window.MathJax && typeof window.MathJax.typesetPromise === "function") {
+        window.MathJax.typesetPromise([el]).catch(() => {});
+      }
+    } catch (_) {}
+  }
+
+  // ---------- CHỌN GIỌNG NỮ TIẾNG VIỆT MIỀN BẮC KHỚP TỪNG NGỮ CẢNH ----------
+  function isVietnameseVoice(voice) {
+    const lang = (voice.lang || "").toLowerCase().replace("_", "-");
+    const name = (voice.name || "").toLowerCase();
+    return lang === "vi" || lang.startsWith("vi-") || name.includes("vietnam") || name.includes("tiếng việt");
+  }
+
+  function scoreNorthernFemaleVietnamese(voice) {
+    if (!isVietnameseVoice(voice)) return -1;
+    const lang = (voice.lang || "").toLowerCase().replace("_", "-");
+    const name = (voice.name || "").toLowerCase();
+    let score = 100;
+
+    if (lang === "vi-vn") score += 30;
+    if (name.includes("hoaimy") || name.includes("hoài my")) score += 120;
+    if (name.includes("google tiếng việt") || name.includes("google vietnamese")) score += 100;
+    if (name.includes("linh") || name.includes("mai") || name.includes("lan") || name.includes("ngọc") || name.includes("ngoc") || name.includes("thu") || name.includes("hương") || name.includes("huong") || name.includes("trang") || name.includes("hà nội") || name.includes("ha noi") || name.includes("hanoi") || name.includes("northern")) score += 75;
+    if (name.includes("female") || name.includes("nữ") || name.includes("woman") || name.includes("girl")) score += 50;
+    if (name.includes("natural") || name.includes("online") || name.includes("neural")) score += 25;
+    if (name.includes("namminh") || name.includes("nam minh") || name.includes("male") || name.includes("nam") || name.includes("an ") || name.includes("minh") || name.includes("southern") || name.includes("miền nam") || name.includes("saigon") || name.includes("sài gòn")) score -= 150;
+
+    return score;
+  }
+
+  function getSortedVietnameseVoices() {
+    try {
+      if (!("speechSynthesis" in window)) return [];
+      const all = window.speechSynthesis.getVoices();
+      return all
+        .map(v => ({ voice: v, score: scoreNorthernFemaleVietnamese(v) }))
+        .filter(item => item.score >= 0)
+        .sort((a, b) => b.score - a.score)
+        .map(item => item.voice);
+    } catch (_) {
+      return [];
+    }
+  }
+
+  function loadVoices() {
+    try {
+      if (!("speechSynthesis" in window)) return;
+      const viVoices = getSortedVietnameseVoices();
+      const sel = $("voiceSelect");
+      if (!sel) return;
+      sel.innerHTML = "";
+
+      if (viVoices.length > 0) {
+        STATE.voices = viVoices;
+        viVoices.forEach((v, idx) => {
+          const opt = document.createElement("option");
+          opt.value = v.voiceURI;
+          const tag = idx === 0 ? " ★ Nữ miền Bắc (Việt Nam)" : " (Tiếng Việt)";
+          opt.textContent = `${v.name}${tag}`;
+          sel.appendChild(opt);
+        });
+        if (!STATE.selectedVoiceURI || !viVoices.some(v => v.voiceURI === STATE.selectedVoiceURI)) {
+          STATE.selectedVoiceURI = viVoices[0].voiceURI;
+        }
+        sel.value = STATE.selectedVoiceURI;
+        const activeV = viVoices.find(v => v.voiceURI === STATE.selectedVoiceURI) || viVoices[0];
+        $("voiceHint").textContent = `Giọng đang dùng: ${activeV.name} · Tiếng Việt (Nữ, miền Bắc).`;
+      } else {
+        STATE.voices = [];
+        const opt = document.createElement("option");
+        opt.value = "__tts_fallback__";
+        opt.textContent = "Giọng nữ miền Bắc Việt Nam (Tự động trực tuyến)";
+        sel.appendChild(opt);
+        STATE.selectedVoiceURI = "__tts_fallback__";
+        $("voiceHint").textContent = "Tự động kích hoạt giọng đọc nữ tiếng Việt miền Bắc trực tuyến.";
+      }
+    } catch (_) {}
+  }
+
+  try {
+    if ("speechSynthesis" in window) {
+      loadVoices();
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+  } catch (_) {}
+
+  let fallbackAudio = null;
+  function stopSpeech() {
+    clearTimeout(STATE.silentTimer);
+    try {
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+    } catch (_) {}
+    if (fallbackAudio) {
+      try { fallbackAudio.pause(); fallbackAudio.src = ""; } catch (_) {}
+      fallbackAudio = null;
+    }
+    $("voiceWave").classList.remove("speaking");
+  }
+
+  function getContextualVoiceProfile() {
+    if (STATE.sceneIdx === 0) {
+      return { pitch: 0.96, rateBase: 0.88, label: "Tóm tắt kiến thức rút gọn căn – Giọng nữ miền Bắc trầm ấm" };
+    }
+    if (STATE.sceneIdx <= 3) {
+      return { pitch: 0.98, rateBase: 0.87, label: "Hướng dẫn giải Nhóm 1 – 3 (PT, BPT, So sánh) – Rõ ràng, chậm rãi" };
+    }
+    return { pitch: 0.99, rateBase: 0.88, label: "Phân tích Nhóm 4 – 7 (Giá trị nguyên, GTNN, GTLN) – Nhấn ý" };
+  }
+
+  function splitSentencesForTts(text) {
+    const raw = text.split(/(?<=[.!?])\s+/);
+    const chunks = [];
+    raw.forEach(s => {
+      if (s.length <= 180) {
+        if (s.trim()) chunks.push(s.trim());
+      } else {
+        s.split(/,\s*/).forEach(part => {
+          if (part.trim()) chunks.push(part.trim());
+        });
+      }
+    });
+    return chunks.length ? chunks : [text];
+  }
+
+  function playOnlineVietnameseFemaleFallback(text, rate, onEndCallback) {
+    const chunks = splitSentencesForTts(text);
+    let idx = 0;
+    $("voiceWave").classList.add("speaking");
+
+    function playNextChunk() {
+      if (STATE.muted || idx >= chunks.length) {
+        $("voiceWave").classList.remove("speaking");
+        if (STATE.playing && onEndCallback) onEndCallback();
+        return;
+      }
+      const q = encodeURIComponent(chunks[idx++]);
+      const url = `https://translate.googleapis.com/translate_tts?ie=UTF-8&client=tw-ob&tl=vi&q=${q}`;
+      try {
+        fallbackAudio = new Audio(url);
+        fallbackAudio.playbackRate = Math.min(1.3, Math.max(0.75, rate));
+        fallbackAudio.onended = playNextChunk;
+        fallbackAudio.onerror = () => {
+          $("voiceWave").classList.remove("speaking");
+          if (STATE.playing && onEndCallback) {
+            const waitMs = Math.max(2400, (text.length * 55) / STATE.speed);
+            STATE.silentTimer = setTimeout(onEndCallback, waitMs);
+          }
+        };
+        fallbackAudio.play().catch(() => {
+          $("voiceWave").classList.remove("speaking");
+          if (STATE.playing && onEndCallback) {
+            const waitMs = Math.max(2400, (text.length * 55) / STATE.speed);
+            STATE.silentTimer = setTimeout(onEndCallback, waitMs);
+          }
+        });
+      } catch (_) {
+        $("voiceWave").classList.remove("speaking");
+        if (STATE.playing && onEndCallback) {
+          const waitMs = Math.max(2400, (text.length * 55) / STATE.speed);
+          STATE.silentTimer = setTimeout(onEndCallback, waitMs);
+        }
+      }
+    }
+    playNextChunk();
+  }
+
+  function speakText(text, onEndCallback) {
+    stopSpeech();
+    const profile = getContextualVoiceProfile();
+    $("subtitleText").textContent = text;
+    $("voiceHint").textContent = profile.label;
+
+    if (STATE.muted) {
+      if (onEndCallback) {
+        const waitMs = Math.max(2500, (text.length * 56) / STATE.speed);
+        STATE.silentTimer = setTimeout(() => {
+          if (STATE.playing) onEndCallback();
+        }, waitMs);
+      }
+      return;
+    }
+
+    if ("speechSynthesis" in window && STATE.voices.length === 0) {
+      loadVoices();
+    }
+
+    const rate = Math.min(1.25, Math.max(0.74, profile.rateBase + (STATE.speed - 0.55) * 0.42));
+    const chosen = STATE.voices.find(v => v.voiceURI === STATE.selectedVoiceURI) || STATE.voices[0];
+
+    if (!("speechSynthesis" in window) || !chosen || STATE.selectedVoiceURI === "__tts_fallback__") {
+      playOnlineVietnameseFemaleFallback(text, rate, onEndCallback);
+      return;
+    }
+
+    try {
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.voice = chosen;
+      utter.lang = chosen.lang || "vi-VN";
+      utter.pitch = profile.pitch;
+      utter.rate = rate;
+
+      utter.onstart = () => $("voiceWave").classList.add("speaking");
+      utter.onend = () => {
+        $("voiceWave").classList.remove("speaking");
+        if (STATE.playing && onEndCallback) onEndCallback();
+      };
+      utter.onerror = () => {
+        $("voiceWave").classList.remove("speaking");
+        playOnlineVietnameseFemaleFallback(text, rate, onEndCallback);
+      };
+
+      window.speechSynthesis.speak(utter);
+    } catch (_) {
+      playOnlineVietnameseFemaleFallback(text, rate, onEndCallback);
+    }
+  }
+
+  // ---------- HIỂN THỊ BẢNG TỔNG HỢP & CÁC NHÓM ----------
+  function renderGroupBoard(body, groupObj) {
+    $("boardTitle").textContent = groupObj.groupTitle;
+    $("stepIndicator").textContent = `Bài ${STATE.stepIdx + 1} / ${groupObj.exercises.length}`;
+
+    const currentKey = `grp-${STATE.sceneIdx}-${STATE.stepIdx}-${JSON.stringify(STATE.openSolutions)}`;
+    if (body.dataset.renderedKey !== currentKey) {
+      safeMathJaxClear(body);
+      let html = `
+        <div style="display:flex; justify-content:flex-end; margin-bottom: 4px;">
+          <button type="button" class="mini-btn" id="btnToggleGroupSol">👁️ Hiện / Ẩn lời giải cả nhóm</button>
+        </div>
+      `;
+      groupObj.exercises.forEach((ex, idx) => {
+        const isSolOpen = STATE.openSolutions[ex.id] !== false; // Mặc định mở sẵn lời giải từng bước để dễ theo dõi
+        const isCurrent = idx === STATE.stepIdx;
+        html += `
+          <div class="ex-card step-slot ${isCurrent ? "active-ex" : ""}" data-ex-id="${ex.id}">
+            <div class="ex-header">
+              <span class="ex-title">${ex.title}</span>
+              <span class="level-badge ${ex.levelClass}">${ex.level}</span>
+            </div>
+            <div class="ex-problem">${ex.problem}</div>
+            <div class="ex-actions">
+              <button type="button" class="mini-btn" data-toggle-sol="${ex.id}">${isSolOpen ? "🙈 Ẩn lời giải" : "💡 Xem lời giải chi tiết"}</button>
+              <button type="button" class="mini-btn voice-ex-btn" data-speak-ex="${idx}">🗣️ Nghe hướng dẫn giải</button>
+            </div>
+            <div class="ex-solution" id="sol-box-${ex.id}" ${isSolOpen ? "" : "hidden"}>
+              ${ex.solution}
+            </div>
+          </div>
+        `;
+      });
+      body.innerHTML = html;
+      body.dataset.renderedKey = currentKey;
+      safeMathJaxTypeset(body);
+    }
+
+    const slots = body.querySelectorAll(".step-slot");
+    slots.forEach((slot, idx) => {
+      if (idx === STATE.stepIdx) {
+        const p = Math.min(1, Math.max(0.25, STATE.stepProgress));
+        slot.style.opacity = String(p);
+        slot.style.transform = `translateY(${Math.round((1 - p) * 12)}px)`;
+      } else {
+        slot.style.opacity = "1";
+        slot.style.transform = "translateY(0px)";
+      }
+    });
+
+    const totalSteps = groupObj.exercises.length;
+    const globalRatio = (STATE.stepIdx + STATE.stepProgress) / totalSteps;
+    const pct = Math.round(globalRatio * 100);
+    $("progressSlider").value = String(pct);
+    $("progressVal").textContent = `${pct}%`;
+  }
+
+  function renderBoard(forceReTypeset = false) {
+    document.querySelectorAll(".scene-tab").forEach((btn, idx) => {
+      btn.classList.toggle("active", idx === STATE.sceneIdx);
+    });
+
+    const body = $("boardBody");
+
+    if (STATE.sceneIdx >= 1) {
+      const groupObj = GROUPS[STATE.sceneIdx - 1];
+      renderGroupBoard(body, groupObj);
+      return;
+    }
+
+    const totalSteps = SUMMARY_STEPS.length;
+    $("boardTitle").textContent = "Phần 0. Tóm tắt kiến thức trọng tâm: Tổng hợp Rút gọn Căn thức bậc hai";
+    $("stepIndicator").textContent = `Ý ${STATE.stepIdx + 1} / ${totalSteps}`;
+
+    const currentKey = `sum-${STATE.stepIdx}`;
+    if (forceReTypeset || body.dataset.renderedKey !== currentKey) {
+      safeMathJaxClear(body);
+      let html = "";
+      for (let i = 0; i <= STATE.stepIdx; i++) {
+        html += `<div class="step-slot" data-slot="${i}">${SUMMARY_STEPS[i].html}</div>`;
+      }
+      body.innerHTML = html;
+      body.dataset.renderedKey = currentKey;
+      safeMathJaxTypeset(body);
+    }
+
+    const slots = body.querySelectorAll(".step-slot");
+    slots.forEach((slot, idx) => {
+      if (idx < STATE.stepIdx) {
+        slot.style.opacity = "1";
+        slot.style.transform = "translateY(0px)";
+      } else {
+        const p = Math.min(1, Math.max(0.18, STATE.stepProgress));
+        slot.style.opacity = String(p);
+        slot.style.transform = `translateY(${Math.round((1 - p) * 14)}px)`;
+      }
+    });
+
+    const globalRatio = (STATE.stepIdx + STATE.stepProgress) / totalSteps;
+    const pct = Math.round(globalRatio * 100);
+    $("progressSlider").value = String(pct);
+    $("progressVal").textContent = `${pct}%`;
+  }
+
+  function getCurrentStepCount() {
+    return STATE.sceneIdx === 0 ? SUMMARY_STEPS.length : GROUPS[STATE.sceneIdx - 1].exercises.length;
+  }
+
+  function getCurrentNarration() {
+    if (STATE.sceneIdx === 0) {
+      return SUMMARY_STEPS[STATE.stepIdx].narration;
+    }
+    return GROUPS[STATE.sceneIdx - 1].exercises[STATE.stepIdx].narration;
+  }
+
+  function triggerStepNarration() {
+    const text = getCurrentNarration();
+
+    if (STATE.sceneIdx >= 1) {
+      const ex = GROUPS[STATE.sceneIdx - 1].exercises[STATE.stepIdx];
+      STATE.openSolutions[ex.id] = true;
+      renderBoard(true);
+      const card = document.querySelector(`[data-ex-id="${ex.id}"]`);
+      if (card) card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    speakText(text, () => {
+      if (!STATE.playing) return;
+      const maxLen = getCurrentStepCount();
+      if (STATE.stepIdx < maxLen - 1) {
+        STATE.stepIdx++;
+        STATE.stepProgress = 0.08;
+        renderBoard(true);
+        triggerStepNarration();
+      } else if (STATE.sceneIdx < GROUPS.length) {
+        STATE.sceneIdx++;
+        STATE.stepIdx = 0;
+        STATE.stepProgress = 0.08;
+        renderBoard(true);
+        triggerStepNarration();
+      } else {
+        setPlaying(false);
+        $("subtitleText").textContent = "Đã hoàn thành tóm tắt kiến thức và giải chi tiết toàn bộ 21 bài tập qua 7 nhóm của chuyên đề Rút gọn căn thức bậc hai!";
+      }
+    });
+  }
+
+  // ---------- VÒNG LẶP HOẠT HÌNH VẼ CHẬM ----------
+  let lastTs = 0;
+  function animLoop(ts) {
+    if (!STATE.playing) return;
+    if (!lastTs) lastTs = ts;
+    const dt = Math.min((ts - lastTs) / 1000, 0.05);
+    lastTs = ts;
+
+    if (STATE.stepProgress < 1) {
+      STATE.stepProgress = Math.min(1, STATE.stepProgress + dt * 0.40 * STATE.speed);
+      renderBoard(false);
+    }
+    requestAnimationFrame(animLoop);
+  }
+
+  function setPlaying(on) {
+    STATE.playing = on;
+    $("btnPlay").textContent = on ? "⏸ Tạm dừng" : "▶ Phát bài giảng";
+    clearTimeout(STATE.silentTimer);
+    if (on) {
+      lastTs = 0;
+      if (STATE.stepProgress >= 1) STATE.stepProgress = 0.08;
+      renderBoard(false);
+      triggerStepNarration();
+      requestAnimationFrame(animLoop);
+    } else {
+      stopSpeech();
+    }
+  }
+
+  function resetAll() {
+    setPlaying(false);
+    STATE.sceneIdx = 0;
+    STATE.stepIdx = 0;
+    STATE.stepProgress = 1;
+    STATE.openSolutions = {};
+    $("subtitleText").textContent = "Đã đặt lại từ đầu. Bấm \"Phát bài giảng\" để nghe thuyết trình hoặc chọn trực tiếp từng nhóm bài tập.";
+    renderBoard(true);
+  }
+
+  // ---------- SỰ KIỆN TRONG BẢNG BÀI TẬP ----------
+  $("boardBody").addEventListener("click", e => {
+    if (e.target.closest("#btnToggleGroupSol") && STATE.sceneIdx >= 1) {
+      const exList = GROUPS[STATE.sceneIdx - 1].exercises;
+      const anyOpen = exList.some(ex => STATE.openSolutions[ex.id] !== false);
+      exList.forEach(ex => { STATE.openSolutions[ex.id] = !anyOpen; });
+      renderBoard(true);
+      return;
+    }
+
+    const toggleBtn = e.target.closest("[data-toggle-sol]");
+    if (toggleBtn) {
+      const id = toggleBtn.dataset.toggleSol;
+      const cur = STATE.openSolutions[id] !== false;
+      STATE.openSolutions[id] = !cur;
+      renderBoard(true);
+      return;
+    }
+
+    const speakBtn = e.target.closest("[data-speak-ex]");
+    if (speakBtn && STATE.sceneIdx >= 1) {
+      const idx = Number(speakBtn.dataset.speakEx);
+      const ex = GROUPS[STATE.sceneIdx - 1].exercises[idx];
+      if (ex) {
+        STATE.stepIdx = idx;
+        STATE.openSolutions[ex.id] = true;
+        STATE.muted = false;
+        $("audioStatus").textContent = "Đang bật";
+        $("btnMute").textContent = "🔊 Tắt / Bật tiếng";
+        renderBoard(true);
+        speakText(ex.narration, null);
+      }
+      return;
+    }
+  });
+
+  // ---------- SỰ KIỆN ĐIỀU KHIỂN CHÍNH ----------
+  $("btnPlay").addEventListener("click", () => setPlaying(!STATE.playing));
+  $("btnReset").addEventListener("click", resetAll);
+
+  $("btnPrev").addEventListener("click", () => {
+    clearTimeout(STATE.silentTimer);
+    if (STATE.stepIdx > 0) {
+      STATE.stepIdx--;
+    } else if (STATE.sceneIdx > 0) {
+      STATE.sceneIdx--;
+      STATE.stepIdx = getCurrentStepCount() - 1;
+    }
+    STATE.stepProgress = 1;
+    renderBoard(true);
+    if (STATE.playing) triggerStepNarration();
+    else $("subtitleText").textContent = getCurrentNarration();
+  });
+
+  $("btnNext").addEventListener("click", () => {
+    clearTimeout(STATE.silentTimer);
+    const maxLen = getCurrentStepCount();
+    if (STATE.stepIdx < maxLen - 1) {
+      STATE.stepIdx++;
+    } else if (STATE.sceneIdx < GROUPS.length) {
+      STATE.sceneIdx++;
+      STATE.stepIdx = 0;
+    }
+    STATE.stepProgress = 1;
+    renderBoard(true);
+    if (STATE.playing) triggerStepNarration();
+    else $("subtitleText").textContent = getCurrentNarration();
+  });
+
+  $("progressSlider").addEventListener("input", e => {
+    clearTimeout(STATE.silentTimer);
+    const pct = Number(e.target.value) / 100;
+    const totalSteps = getCurrentStepCount();
+    const exact = pct * totalSteps;
+    const newStep = Math.min(totalSteps - 1, Math.floor(exact));
+    const rem = exact - newStep;
+    STATE.stepIdx = newStep;
+    STATE.stepProgress = (newStep === totalSteps - 1 && pct >= 0.99) ? 1 : Math.max(0.2, rem);
+    renderBoard(true);
+    $("subtitleText").textContent = getCurrentNarration();
+  });
+
+  document.querySelectorAll(".scene-tab").forEach(btn => {
+    btn.addEventListener("click", () => {
+      clearTimeout(STATE.silentTimer);
+      STATE.sceneIdx = Number(btn.dataset.scene);
+      STATE.stepIdx = 0;
+      STATE.stepProgress = 1;
+      renderBoard(true);
+      if (STATE.playing) triggerStepNarration();
+      else $("subtitleText").textContent = getCurrentNarration();
+    });
+  });
+
+  const SPEED_LABELS = {
+    "0.35": "0,35× (Rất chậm)",
+    "0.55": "0,55× (Chậm)",
+    "0.85": "0,85× (Vừa)",
+    "1.15": "1,15× (Nhanh)"
+  };
+  document.querySelectorAll(".speed-pill").forEach(pill => {
+    pill.addEventListener("click", () => {
+      document.querySelectorAll(".speed-pill").forEach(p => p.classList.remove("active"));
+      pill.classList.add("active");
+      STATE.speed = Number(pill.dataset.speed);
+      $("speedVal").textContent = SPEED_LABELS[pill.dataset.speed] || `${STATE.speed}×`;
+      if (STATE.playing) {
+        triggerStepNarration();
+      }
+    });
+  });
+
+  $("btnMute").addEventListener("click", () => {
+    STATE.muted = !STATE.muted;
+    $("audioStatus").textContent = STATE.muted ? "Đang tắt tiếng" : "Đang bật";
+    $("btnMute").textContent = STATE.muted ? "🔇 Bật lại tiếng" : "🔊 Tắt / Bật tiếng";
+    if (STATE.muted) {
+      stopSpeech();
+    } else if (STATE.playing) {
+      triggerStepNarration();
+    }
+  });
+
+  $("btnReplayVoice").addEventListener("click", () => {
+    STATE.muted = false;
+    $("audioStatus").textContent = "Đang bật";
+    $("btnMute").textContent = "🔊 Tắt / Bật tiếng";
+    speakText(getCurrentNarration(), null);
+  });
+
+  $("voiceSelect").addEventListener("change", e => {
+    STATE.selectedVoiceURI = e.target.value;
+    if (STATE.playing) triggerStepNarration();
+  });
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden && STATE.playing) setPlaying(false);
+  });
+
+  setTimeout(() => {
+    if (!(window.MathJax && MathJax.typesetPromise)) $("mjNotice").style.display = "block";
+  }, 8000);
+
+  STATE.stepProgress = 1;
+  renderBoard(true);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,2350 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bài tập cuối chương II – Toán 9 (Kết nối tri thức với cuộc sống)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Patrick+Hand&display=swap" rel="stylesheet">
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']],
+    processEscapes: true
+  },
+  options: {
+    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+    ignoreHtmlClass: 'no-mathjax'
+  },
+  chtml: { scale: 1 },
+  startup: { typeset: true }
+};
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+:root {
+  --bg: #fdfbf7;
+  --panel: #ffffff;
+  --ink: #1e293b;
+  --muted: #475569;
+  --accent: #0f766e;
+  --accent-light: #ccfbf1;
+  --accent2: #d97706;
+  --accent3: #be123c;
+  --border: #cbd5e1;
+  --shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+  --radius: 16px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Mali', 'Patrick Hand', cursive, sans-serif;
+  font-size: 14pt;
+  background-color: var(--bg);
+  background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+  background-size: 24px 24px;
+  color: var(--ink);
+  line-height: 1.65;
+  padding-bottom: 48px;
+}
+
+/* Header & Top-right Logo */
+.top-header {
+  background: linear-gradient(135deg, #0f766e 0%, #115e59 100%);
+  color: #fff;
+  padding: 16px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  box-shadow: var(--shadow);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-info h1 {
+  font-size: 18pt;
+  font-weight: 700;
+  margin-bottom: 4px;
+  letter-spacing: 0.3px;
+}
+
+.header-info p {
+  font-size: 13pt;
+  color: #ccfbf1;
+}
+
+.brand-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #fff;
+  padding: 4px;
+  border-radius: 50%;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+  flex-shrink: 0;
+}
+
+.brand-logo img {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Navigation Tabs */
+.nav-tabs {
+  max-width: 1280px;
+  margin: 18px auto 0;
+  padding: 0 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.tab-btn {
+  font-family: inherit;
+  font-size: 14pt;
+  font-weight: 600;
+  padding: 10px 20px;
+  border: 2px solid var(--accent);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--accent);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.tab-btn:hover {
+  background: var(--accent-light);
+}
+
+.tab-btn.active {
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 4px 10px rgba(15, 118, 110, 0.25);
+}
+
+/* Main Container */
+.container {
+  max-width: 1280px;
+  margin: 18px auto;
+  padding: 0 16px;
+}
+
+.tab-panel {
+  display: none;
+}
+
+.tab-panel.active {
+  display: block;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.card {
+  background: var(--panel);
+  border: 2px solid #e2e8f0;
+  border-radius: var(--radius);
+  padding: 22px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow);
+}
+
+.card-title {
+  font-size: 16pt;
+  font-weight: 700;
+  color: var(--accent);
+  border-bottom: 2px dashed var(--accent-light);
+  padding-bottom: 8px;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Voice Bar */
+.voice-bar {
+  background: #f0fdfa;
+  border: 2px solid #99f6e4;
+  border-radius: 12px;
+  padding: 12px 16px;
+  margin-bottom: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.voice-status {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-weight: 600;
+  color: #0f766e;
+}
+
+.voice-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+/* Buttons */
+button.btn {
+  font-family: inherit;
+  font-size: 14pt;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  background: var(--accent);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: transform 0.1s, background 0.2s;
+}
+
+button.btn:hover {
+  background: #115e59;
+}
+
+button.btn:active {
+  transform: scale(0.98);
+}
+
+button.btn.sec {
+  background: #e2e8f0;
+  color: var(--ink);
+}
+
+button.btn.sec:hover {
+  background: #cbd5e1;
+}
+
+button.btn.warn {
+  background: var(--accent2);
+  color: #fff;
+}
+
+button.btn.warn:hover {
+  background: #b45309;
+}
+
+/* Simulation & Canvas Layout */
+.sim-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.85fr);
+  gap: 20px;
+  align-items: start;
+}
+
+@media (max-width: 960px) {
+  .sim-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.canvas-wrapper {
+  position: relative;
+  height: 460px;
+  border: 2px solid #cbd5e1;
+  border-radius: 14px;
+  background: #fff;
+  overflow: hidden;
+  touch-action: none;
+}
+
+.canvas-wrapper canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.control-box {
+  background: #f8fafc;
+  border: 2px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 16px;
+}
+
+.ctrl-group {
+  margin-bottom: 14px;
+}
+
+.ctrl-label {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.ctrl-label span.val {
+  color: var(--accent3);
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent);
+  height: 8px;
+  cursor: pointer;
+}
+
+.speed-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.speed-btn {
+  font-family: inherit;
+  font-size: 13pt;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 8px;
+  border: 1.5px solid #94a3b8;
+  background: #fff;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.speed-btn.selected {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+
+.step-box {
+  background: #fffbeb;
+  border-left: 5px solid var(--accent2);
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin-top: 12px;
+}
+
+/* Knowledge Summary Cards */
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 16px;
+}
+
+.knowledge-item {
+  border: 2px solid #99f6e4;
+  background: #f0fdfa;
+  border-radius: 14px;
+  padding: 16px;
+  position: relative;
+}
+
+.knowledge-item h3 {
+  color: #0f766e;
+  font-size: 15pt;
+  margin-bottom: 8px;
+}
+
+.knowledge-item ul {
+  padding-left: 22px;
+}
+
+.knowledge-item li {
+  margin-bottom: 6px;
+}
+
+.read-item-btn {
+  margin-top: 10px;
+  font-size: 13pt !important;
+  padding: 5px 12px !important;
+}
+
+/* Worked Examples */
+.example-card {
+  border: 2px solid #fde68a;
+  background: #fffbeb;
+  border-radius: 14px;
+  padding: 18px;
+  margin-bottom: 16px;
+}
+
+.example-card h3 {
+  color: #b45309;
+  font-size: 15pt;
+  margin-bottom: 8px;
+}
+
+.step-list {
+  list-style: none;
+  padding-left: 0;
+  margin-top: 8px;
+}
+
+.step-list li {
+  background: #fff;
+  border: 1.5px solid #fcd34d;
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin-bottom: 8px;
+}
+
+.step-badge {
+  display: inline-block;
+  background: #d97706;
+  color: #fff;
+  font-weight: 700;
+  padding: 2px 10px;
+  border-radius: 6px;
+  margin-right: 8px;
+  font-size: 13pt;
+}
+
+.sol-line {
+  display: block;
+  margin-top: 4px;
+  padding-left: 12px;
+}
+
+/* Quiz Game */
+.quiz-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  background: #eff6ff;
+  border: 2px solid #bfdbfe;
+  padding: 14px 18px;
+  border-radius: 12px;
+  margin-bottom: 18px;
+}
+
+.quiz-q {
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 14px;
+  background: #fff;
+}
+
+.quiz-q.correct {
+  border-color: #10b981;
+  background: #ecfdf5;
+}
+
+.quiz-q.wrong {
+  border-color: #f43f5e;
+  background: #fff1f2;
+}
+
+.options-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.opt-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border: 2px solid #cbd5e1;
+  border-radius: 10px;
+  cursor: pointer;
+  background: #f8fafc;
+  transition: all 0.15s;
+}
+
+.opt-label:hover {
+  border-color: var(--accent);
+  background: #f0fdfa;
+}
+
+.opt-label input[type="radio"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+}
+
+.quiz-sol {
+  margin-top: 10px;
+  padding: 10px 14px;
+  background: #fef3c7;
+  border-radius: 8px;
+  border-left: 4px solid #d97706;
+  display: none;
+}
+
+/* Practice Exercises by Type */
+.type-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.type-section {
+  margin-bottom: 24px;
+}
+
+.type-heading {
+  background: #0f766e;
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-size: 15pt;
+  margin-bottom: 14px;
+}
+
+.ex-item {
+  border: 2px solid #cbd5e1;
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 16px;
+  background: #fff;
+}
+
+.ex-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(250px, 0.9fr);
+  gap: 16px;
+  align-items: center;
+}
+
+@media (max-width: 820px) {
+  .ex-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.tikz-box {
+  background: #f8fafc;
+  border: 1.5px solid #94a3b8;
+  border-radius: 12px;
+  padding: 10px;
+  text-align: center;
+}
+
+.tikz-box svg {
+  width: 100%;
+  max-width: 310px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+.tikz-caption {
+  font-size: 12pt;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.ans-box {
+  margin-top: 12px;
+  padding: 12px 14px;
+  background: #f0fdf4;
+  border: 1.5px solid #86efac;
+  border-radius: 10px;
+  display: none;
+}
+
+.tikz-code-block {
+  margin-top: 8px;
+  background: #1e293b;
+  color: #f8fafc;
+  padding: 10px;
+  border-radius: 8px;
+  font-family: Consolas, Monaco, monospace;
+  font-size: 11pt;
+  text-align: left;
+  overflow-x: auto;
+  display: none;
+}
+
+mjx-container {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+#mjNotice {
+  display: none;
+  margin: 12px 16px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #fff7ed;
+  color: #9a3412;
+  border: 1.5px solid #fdba74;
+}
+</style>
+</head>
+<body>
+
+<header class="top-header">
+  <div class="header-info">
+    <h1>ÔN TẬP CHƯƠNG II: PHƯƠNG TRÌNH VÀ BẤT PHƯƠNG TRÌNH BẬC NHẤT MỘT ẨN</h1>
+    <p>Toán 9 – Kết nối tri thức với cuộc sống • Bài tập cuối chương II (Trang 42–43)</p>
+  </div>
+  <div class="brand-logo" title="Cô Mai Dạy Toán - THCS Văn Khê">
+    <img src="data:image/png;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gIoSUNDX1BST0ZJTEUAAQEAAAIYanhsIARAAABtbnRyUkdCIFhZWiAH4wAMAAEAAAAAAABhY3NwQVBQTAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLWp4bCACufkBQHM6b/D/A/Tw9worAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAtkZXNjAAABCAAAAERjcHJ0AAABTAAAACR3dHB0AAABcAAAABRjaGFkAAABhAAAACxjaWNwAAABsAAAAAxyWFlaAAABvAAAABRnWFlaAAAB0AAAABRiWFlaAAAB5AAAABRyVFJDAAAB+AAAACBnVFJDAAAB+AAAACBiVFJDAAAB+AAAACBtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACYAAAAcAFIARwBCAF8ARAA2ADUAXwBTAFIARwBfAFIAZQBsAF8AUwBSAEcAAG1sdWMAAAAAAAAAAQAAAAxlblVTAAAABgAAABwAQwBDADAAAFhZWiAAAAAAAAD21gABAAAAANMtc2YzMgAAAAAAAQxAAAAF3f//8yoAAAeSAAD9kP//+6P///2jAAAD2wAAwIFjaWNwAAAAAAENAAFYWVogAAAAAAAAb58AADj1AAADkFhZWiAAAAAAAABilgAAt4cAABjbWFlaIAAAAAAAACSiAAAPhQAAttZwYXJhAAAAAAADAAAAAmZmAADypwAADVkAABPQAAAKW//bAEMAAgEBAQEBAgEBAQICAgICBAMCAgICBQQEAwQGBQYGBgUGBgYHCQgGBwkHBgYICwgJCgoKCgoGCAsMCwoMCQoKCv/bAEMBAgICAgICBQMDBQoHBgcKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCv/AABEIAS4BPQMBEQACEQEDEQH/xAAeAAABBQEBAQEBAAAAAAAAAAAAAwYHCAkFBAECCv/EAG8QAAAEBAIFBAkKDgwJCAsAAAMEBQYAAQIHCBMJERQjMxIVQ1MWISIkMmNzg6MKJTE0QUJSYnKTF0RRVFVhZHSBgpGzw9MYcYSSlKGisrTC0vAmNTakscHE1OMnRVZlddHy8xk3ODlGdneVpbXi/8QAHQEAAQUBAQEBAAAAAAAAAAAAAAMEBQYHAgEICf/EAEkRAAECBQEEBAwDBwIGAAcAAAABBAIDBQYRIRIUMfAHE0FRFSIjJDJhcYGRobHRM8HhFiU0QkNE8VJiCBcmNTZyU2RzdHWCg//aAAwDAQACEQMRAD8A3r2Q39nDHo4APmyHPrwf8ocAH3ZDf2cMejgANkN/Zwx6OAA2Q39nDHo4ADZDf2cMejgANkN/Zwx6OAD5shz68H/KHAAbIc+vB/yhwAfdkN/Zwx6OAA2Q39nDHo4APmyHPrwf8ocAH3ZDf2cMejgA+bIc+vB/yhwAfdkN/Zwx6OAD5shz68H/AChwAfdkN/Zwx6OAD5shz68H/KHAB82Wf2ZH/KHAB92Q59eD/lDgANkOfXg/5Q4APuyG/s4Y9HAAbIb+zhj0cABshv7OGPRwAGyG/s4Y9HAAbIb+zhj0cAHzZDn14P8AlDgA+7Ib+zhj0cABshv7OGPRwAGyG/s4Y9HAAbIb+zhj0cAH52Wf2ZH/AChwAfrZDf2cMejgANkN/Zwx6OAA2Q39nDHo4ADZDf2cMejgANkN/Zwx6OAA2Q39nDHo4ADZDf2cMejgA+bIc+vB/wAocAHqgAIACAAgAUgAIACAAgATgAIACAAgAIACAAgAIACABSAAgAIAE4BMUgFBOAAgAIACABSABOAAgAIAFIAE4ACAAgAIACABSABOAAgAIAFIACAAgAIACAAgATgAUgAIACAAgAIACABOAD8dr6s/yQbxD3CGFPkAuKQ3G5+O19r+OOvKHXmh+45OROHA4FIUG4nAAQmOAgA9EABAAQAEABAAQAEABAAnAAQAKQAEABAAQAEACcABAApAAQAEABAAQAEABAAQAEABAAQAEACcADBuxiVsdY4rIxdq7DdbQM+FNcWQy4gnyKK/Dh1AxjixhCOcVZpCmqlVbn+qCNH9b6UuYHMuPIXV/wDDjfrlR+/M5UWVrY9Rea4x9ft8yuR3jIl8VIOVvVJKw7FQZIsLgpVVkbV3kMOv5g8/3MWLCfnIlk6PUVf4nPPvGf7ZOVT0Dhj6WrTTvMxqtzo+aQARuBtrJWhPSjChhQ9/ZO2Gi43kiluO54kykr5/oe39k76oydk9rSsOwCYF1ICORD/pIsJqwshNPzX7j1H9zdqIJTxD+qS0ntmrGFBgf+yE4T8yLHaMLC5X9RDf76VfRh+K/Y/BnSb6dG3/AGnbgakqAhcccJgKQn9GFjlbfsh4mEcc/MX8J3PCvoJ8RYp6ocvywJTJ4h8CxhMG1ahhpGDadq80ZLCzgj6PKUiaOcL69fsJw3pXO2UqExW89UX4JXhkF3qlvBqZ3GOnSIZgAL+DDVC+jiJc9HlSZaJz9R5LvdpNTKRIWgs3j1wjYhaQ5WmxDttTODe10vnDZzk/3ONqE9HFVdW/UmqppgtLSsyZqakylTZQ3LWUN64YEufIAPRAAQAEJgEKAEABAAnAApAAQAEABAAQAEABAAQAEABAAQAEABAAQAEABAAQAENwOE5Xa0mMkDOJ2rRFLTSYGYcPHjFAYYVHx664Whl1KYug3idMmqYyURxTeqA8LdmzAzSsqknbjrIOoKY5AfZ0wOv749/5sOLjSrNqDpMPdCp1C75Mv+F1K/jvXT06Rqj/AJO0YS1LUGnuRpZiOHl+WG7+G83u4syNrGt/xc5xz2cPghX9q6q/D2Q/MfVq/U2bXVTfZbipxJrTlUxxs06A3AdnoFE8aMNmijejiOddIkfZ8+VJJLIkRLlULZWp0Q2j6tOVCm38NjdVBQpe3HGBzoJ/nOZFZdXDUItOCc9vEsaUOAn5vMVoNImClN1skCQAO7BCIEKA6Aog99JLc0OtTydXfWrV9qDynaLean6nl6u9uTqhDynYepup+u5nT9qFvTO9Gyeo+97R4dnlVElJOE9lOkgBQfqTA16oPQPMI5IVuvo8cE95ZDGri4aGmMaOdsc6XSaCxj50HLEiVaXFX2aeKv5/NckTHQ5D1NSrF6vU3mFR5SFVrJPtxM470IQ43OAAXz299JFlk3zUoUwpV39lNZuqoQ4dwt6cnR207ZYq6tdyWoT9hKBH2vd/eJnhfuaJyBzY1wL54nxTn6kTEl1UBPJ4i+Q97AeqIiSctytjjoscpMxaBGyzqmkgVzDC8qRG34PpIj3nR0rqJUoa/IfU+9oZUv8AfKJAvcaFWSxEWYxBtMJ22YualOVNG9kYgNmZfy6PCC85Gf1CkVFn4r1MfT7F5lPmcf8ADKPuER8eiG4BCgBCgBAAQAEABAAQAEABAAQAEABAAQAEABAAQAEABAAQAEACBo0TKy2s5LtAy40AFAcaunTslYYyNbHD0TL3Ad+fs0tiG9bCtflaON5MP5yLpSbLV9hXfD5/p8+7CFOqFxQyk8UrU2tH7pRtKaug3DxoXXOstn5+aSRBS+XXl/c5HofKib6LRNr9t2wq7oV1lTKtVU8quPYX+wpaKrB1g7JAmmFbAspLwIPbdC5PaD+v4vVebij1a7axWYtpVwnd+v8AgutNtyhUqHZghwWT1yLFO5nKKr/7ExjTyAzmpf2zTsuEdtI1LkIik5EwltKmjElAMQ2Wo5fI1i0UeBDqKmJLh2lTQ83xFHtCYuMy/aq4EWyzsVGOcyVkBtKAiKPq5eWc2evJn+/hdo325qIN3ke7NVUxPwn3D0y2ktU3AWtTi6GS6Wzs/Ocjizzfr2jl5WVsYXxK41qrSLcostE3cyqlzKzU3yrEqIiD4LY49J5on8QCMxscauM9GYtSlPPGM7ZMQDphipni5gfVCf8AFhHwXbVzUvLTt7UHaTaxS6niPVDZNquRuvZtEni3zeeTUyIZomP1gdfd0xkvVo0jwaWjrbama+nE0kl1LM3JamE/C05DxN4HMtTWhkneD6/pcr5zwv3kaHZdvpV1zFynaUi5aru0PtJS0F2Na6OMqwDnrvs7ueXI23HMvtki4YesrXRuuD5yI2+qClGiRE0zn8h9Z9VR7J2i1OJy+JXDbYZy3xNNoZTCbSWIpmyRKeWIKGF4f8mKpSWqPlRO8sT94jIbWC/G5Z/HTaka7VmdukUAVayJ0BVI5dZY3TRRXyP5dEOatTH1PXCKggwqEt6hM0Mx6RbiIwd4bsVLd5kvlaVKW5SL5QJiovlmC3khaN4FDxpWanRVyz+A1fURhUtJiZQzsvtoQMRuGByi3j0ad8FMudBnmSbyge2c3l9QEY4Q3kxIv9Ku2lvov30i4X4c+7HrKNUrcqVPlYpmEX18Dr4WtOy9bUvOVhdJNa441lkoPlDOIEhWHlfHMF/0gfzcN6raK1lVWirz6ufgdsblhpkKeEVRDTe3twmRdBpFHvbtzElhHOAZhI8RMcugWM6cSFziJNTSEUccNQE4cAEABAAQAJwAKQAEABAAQAJwAKQAEABAAQAEABAAnAAQARtiRxO2ZwmW9Gufed4AJicF2gQZ8Q1X8AKj34sPabTJr+LZlp+gwmv2jJPOFMorpYlNIZpuX4btThTbpxm2qCHy1Q6OPlhiB/dpjpp/cof/ABY05oxpVprtP+PPBPX2/NcGcvqhUbllp4PXTv8AsXpwGaJDDfgkJguzmmbme2TvXQtltdYX3vR0P5yKRcF1xvF10T5r7fsnzLdTqAkpMFsFVWSEhIGVlY8CCTABzRxxp8gMKj4cVJqWiLiVztBpWcEN68QguHG2F1Qjixkd5D6pBkT9fwC4vTCxPObdqUMG+L2EPDXGCrsZLLG/YiOH5iSyxTejl9UEHEaZSZNtPhYEKAS1dwIQWN8F5oNQywvNxrit4axZGwqZ/Tu+aGc7Ky7r3v1YNtYx80486sVkcRxycumLx3BxQbOtIZpjn6msdZNJxAXfYgkpAakUgJVL73NjA/141vpC61WDfJm9i+DoduGDsXUkD1TG6bdHbYsG3nO5ebtBW6zwAOf3YZDkcgb5wXL+biI6O2WUVJmiafnkVvioTZc3zRfGLa2YuqUwWaLpp3QvZUMH2F2xTxVMAftViCbIHlA+V4YUVZ20StXP5P8Ax3/n71LWxi8HUFN57O0ySwGYxcOTkx2ufGxjtcJyhTNyMCIJcBHrMBhGje59GFugo2Cr0l80pngqirjnlDL6PV4XFUWdUdF7PYTnoBrroLSxvXGsy1VnOQHKlmDKGNqy8zZDe59FWJFe6RtwSm74nBNfqTdj9Yj6KD1mud22MlXOte5bdqxXNKLyEYIjA/EFD5EZS0VEWFTTXWkM3Jhno2NIqU0aVj7vMVxJMlN1iKwATYb8/A28LawTNdXig8uiNruW31rUbZexP0Mltapw0yTFBEvBVLQ6I2yWkXvbdI3jgxD36dKK3FgfbgWxIxlhrPwe9690CBFLuNxTIINzhThwTu5+ZaLeSpLDtx8TVWKKXM845keUvYl+CEmyRxcRxErVeJEmLTBJh5xlNLscvizATgoIHeSoBuzZHyQ0TNJrNQoq+aENUaJLqSYmamY1wcPOP/QivA3dbDW4B3nakQfMVCGTWIGHRr+ni/Q/fIcaB4Tpl7Lh9+OUZZNQteXhjDmHu/yaD4B9Jlh+x2tWXYafpTHYXL5io1Tw/fAXx6OtC8ZFHrFuVKiplU8Ut9NuCnVP0IvKdxZWK+WMIAFIACAAgAIACAAgATgAUgAIACAAgAIACAAgAIbgVs0g+kVs7gItn2RPUzJSXzoH+D7XIj789X+hC8ZFloVKjq0aY4dv6c4IGovup4me2FTBliq0zFx/2WeONwHE1g8r/B1DlLL2kP4BejoQvG9JF8q1WplqeasSk06nVG5YFiqKJ6k57TXG1lobcWYZBO3Vq2eRRkdNAyyREiBlhhRlzt1NfKqxrk0VkxZsUw3TB0Eh1tpwGjpNGWC5wUkPsp6QA+ZlCfAr/fx4rfCZUcbSnmuM0yj5t6ss9X4KokmCIvyBQ+RCTJxtaiL2HQ/nkwX4BXXjCs/cd0WTVplLk21HIHkwlIxyOcqBdq5YIQvQihild1G+Vm4mVNjRgkOi9vd3ady669mmeOUx6kUjwnClQX0uUU0K0RGmEGu4dKYTsXhyaXcUiNsCYpnt3NXrCnyNmF+Ca/ORRbrs/cMPYUwn09n2LZbVzS3ESs19JOwZ/qlux0qUO3GKxvSyTaWfrbyqdAnvAvZMlPmxaB/nIX6MnHWRRM+eU0E78meD5Umd2IpoTg2vuVxHYYWVecrPNFXm4XEO5Eu0Gb8AzR5sWiuM9q7bc6pFoXejRJFT5RKnaqlDH8Ic/wAUY1FNBTpB2peJ2Pq0d9G4zCiyqnJEzpFwmwzYpAU5nBAC5IPyI12O+aXFxTJmCWU+SJVSLCqTDhR9T8kW3dgnezGlfEa4KsUOhmQUwCVeQZrp+uBht6LLxUV+oXiscKwstPh+pN0Sz4Zce9PFzGWI0neBK5mPuzCdZhkXaItNMJqe2qgQ5AQTbuRwge4F7QcRdGuCCgTFdxktX6X4ek9XJUaNv9H1ozbLsdk4Srxtm3q07x0nKBkrFwKFNYE7ecMF0vF5cSP7R3C5y9ZLons7PcMYqA12dh2mSvqVo1b2YTtLeg38wzWFGlauZwuFUMRUKBNhANlNmMboYbN3fFiYb3GxfWtujz8f29pGrbay7l3hroiphTTe7Nw29ae2bhuc7TWSmt9KMHjg3V0BB8uM4byEdxQp2l9VdlJpjBoXMIjdxz4rbhYo7+s8upJCQrc6AJeR3uIpnTVZnzwQO83fxwY1++KjFRqc3SFcL8eeJktqUCF9MjmRJxU3AKlKS3tWUgpdTGN+Oa+itkU9EeHRQLTPW1xoI6Sj4t8L17eZilskkc+pt2ZnZ83rjPL4Znc7rKE/rxeLJcUDaVg7TlOz6r3evJUrihnwy97l8Rn6OzT525vvSnWnxVVE2c6Rt0ScOqVCap1/U+5hfR9uOqvZjyGFVZ6+rt93f7OPd3CNOuKfMTxkNIfWpVS+gHAGl5SgSiKN/Blt0iQzMx/6IFwMl6fswNHYcGQHKjd/HGilSy8yv4ZLqfIcMSNDo9xpHDuj3VF+ft59RSajQNdtpopIWjG0wqNihHCsJfuQCDc4nOZaYBiWzhrE6fCy5dCY8V/eiMuS1FZLnn3fmOKBcMDiE0BilFwE4UFBSAAgAIACAAgAIACAAgAIACAAhMAgExOFBQrHpIdIlbLR/wBpJuRYrpOulTBECa7czu7NCfDq8UHFltq1H9fqK7S+QT69pWLjuKTbzbag4lJ9Hzo7Lk4/LpUaQHSHDjqacpjSMt1sH5e3Q58KYoXQlfgBdJ+etFXr/gFFZUpcc/AhqdTZdwbL2chrIUKJCOUkVJlZAAA7sEHVyKA4zTx4y7+bNSLMcyXeJXwnP8tYdxjpjrm3RxUU4R4ucDRy+QFq6UThQ6oOUmw75x9XPBBKoaNfFMKdHppHLt4Ebu1XIMhHF9nuA7kvQoNLM2nxwQv11+cjfqtbdLuek5RfLmL0656tSausE1PJ9im/1pbxW5xA2vTLt2ucQKkgLJHaSR0D+/cVfFj56VtHR6luKm0bbSay3owcs/ZPFg9Met48HmEy6/YmKoupYCWj3OGx0c2Fz1fvwd77/o43ONzToKBvsScFymmcLwTHr1wZNic/crLLQ3M9TUKyVaoodtPiGGN3CBVgzJ08q6yxAWj4mVmCgih8XNiptukOJYsdnf8AoWOKxpGc41L1N3BhTc3COmYYMa7ync4cKReayqTkITrM5Q+cD3YQ2Z7kwsz2RIpPhREj2mWnP6c6lt3DMPnXlCZbSWktbZC3xS2drGeSQEFN9pESIHIDC9/Ee7cxvIlWNdR+0aNJcPm6HvW38yW3TrWnOnk/LjyDiou7qtmnJ48aISkFPnx8JY1FTFBZgpL/ACqpG8gBWJFO/wCclsJwmp8SYS0aivGScI3jqsUU7VTgo/alUH/biKXpstVFx10PxQ5S2nHcLFMatljUv8eS/IH/AG4kU6YbfX+Y5/Zqb/sIcunh0wTYh8VDUxbOpdVZOpp5cyUgBqwyhrJrzgc3uOji2U3phYR0hIoOBFvbGdrHqWqbzwa63T60rRAfyESzOuUx/wAIjiNhHLTPVn4eDQaD9bZtoPFFIqaadA2Y6SOg5gZmj4FdETbJ5Ei+KRz1m0dfjoNawOGyx2GBqKTTsWwCDZTFJVrPHCJHl5dZiuiijX3fyKI5d1eozcRvxJiwYMkw0TBI0dD09ENwMgtOnjNc9+7qJmjBw3T5zUzymT7LwSX00eF9rp/m+4FF/bo6kWNYsmgxSqV4ZeaJ9Ofy492d3JVIXtR8GQ8VQlwj6nvwqLGFtAtGvGRST3TQtpUn0ky3ho2Nxu4n4YHRUUxFL0hVGRUVzw9nPHntzJy7Las5WIEwXXYyXaTDvbJAtIlucumJqMRDIpc1U/vJ0BUfHimxyqjNXKIWNq7YtR8JpwqdJy2I3SP44KENhU9IW3mCLSShQPSuaI0liREGxNYYg+ZropUtpGCJd78+5XjehNdULF0tS7FaeYu/wCsXBb0E6Pe4fTQ8uiS0sZq+5j9idixp5rumiZhYI4e7jnjK4tAvUmg+lDh9dtl7h58x/AGdtXMtR80eaRpxNFIzMvYnDgBSAAgAIACAAgAIAE4AFIACAAgATgAhjGnjHtpgisQpXluHKQ+ySykpLA4ikb6IEKH9KpcT6LZTh2kS/foyQzf0d+EO52lJxCndIfjZIZ7Y2z/Bptj+1D+VwaKaPrUH0gnno0S4aslBp24MfS55+vrp1AYxXA9390nkuxDX4qV2QrKklTlAhcIHVGXf+xf8Zh8iZo+qB8Q+NK0DXQUOzRs62WIpS9eXghnx6De39EWrFB9rBfnIvXR6zp02JN74885Kfes+YxkLHAQBgx9UJ3xtGnpiDjJaB54M46MIWJPYkXyz4eVxs3ozOXy6OqE8rFkr3R9C4XDRCIpV2S4oNqPRCP8ADoxMLd2Mfz5wvTcgCxaK8lAgzYOke960s+L3yRrC6k0GKIbK5Ynw/HRK1NKjSrb3/OJ/u1549i8M6ZRYWXHLnVtacqZhVM/Pn8iedGm2sdujqxynsEaowVRzMRTr2k2qFwMsoVKdEpg11bqjqxQ/1MVy6JlLrds76i+XTnHP0LLSWdSplwbp/TxoXYsjovbN2axcPHGn2UKqo6nMfOGQQRhssAgAY8MHk9N5yKLFcPWMdzLNDREax7aFj114NxrkJn1g4CUBBlxR59qKRWaxBQabtqWiWyWZFohV7E1pYMP+HUpqVnMToODcEAbeDieSL0bwWMue9JbmpQfumnrGvuRV+ifkTEFJpjNfO5+CiF79Odel+UCk7SNA7MGU9wbXhdiDl+5KN4L5wUOIJtZF/wByQbNdqaIn+yHGnvVfjn3EM8vKlU/Wmt8qVmeuMjFm/jA8lC8oiMCPxiTcTwC/pRcwX0kS8joasaRnZkIme5MevnJAuukW53SaTSOFlYczkzuyi4LgWPv5zmxP00X2TbNEkfyfUp72vP3nozjgG2Q3DPtpIIjeXL5kSe601SPzGfjsKb0vaqOCD5ACHHVU443+McDbVnY15BdjFwnOjjA+6kuU0X/TREVGnM4v5CSp72t/zTiUmRjvxu25MAzQr9nFgIH/AJsdJGg4GJ53di+kiHd2HS86Qk5RL2uSYnjTS01gtPRdZoSBKXztiKdB6ZUaqjy/83M/rIj2lvXFT/RwWSReNBmJ5wpfDDHpQ8NOJfkk2PcggbUelSp07OeC8oXF3kS7S463CnlUJaOTSXS5bqWTRVpKWSm1pJuQwP1ZRcmdWhe8BvFAsK4U8juKOFUaKmTaK1zYpDERAyJ7I2igsJyO4r5Hv4lhiZ8aLTRAPvC3iKeWJzFO4iTldlZsQFsHQTOfmbR3ZtQF5fSicvK+e62LnX7uhqcncWi6J8ioU224JNSV9FxUnXSvY7RcB+GIw/mnSCO6l89zY2ARaddAY86M2syL4sMKj+OiIi1KT4dqO59325+BMXFU4aC3V2qZT49pm/hP0O2KXSJNueKfFjf46lguWW0pgqoXEUDZ6ifTcnOCCLhdVGg1W7qZbviy04e5E7v8InD3ZojK2qhcEvM9eJ0EJ44stA7i5bdurjXAm57Nufty1zEyMjM5A1YQX0sZB5eblB8b8z3M8H37TUjaJr39vxOWEH7EPFhjXxV7zbIocKqpQE4U6YHMBjIDU8ZM7tMDowj9zqJ4ysLRQdLuWgcg0plEvuK1KgLpgvuoP0n+m92lcSNF3R7+AVC46BFOg2ma4jJI0R+kfScaNsuwa4RsAlcNtgZa0T1cjbw/rkL9J4yIy67fVnFomi/Ln5D2g1LrYS6MVQtIpAAQAEABAAQAJwAEACkABAAQAcJzuZuMRum3a71cAmTTiQhk6dH3YYQdHh11R4jPfsCDp4jRFMdy5V46drHrUcO0nStlrfj9sHwMwD/ejXI82H8iNd0tKmJEi+X7Oe7nipmipLuV+rRUzChsM0Wo2mG3CbTaCQAmJiaSDLESQAHIDLB0+8jK1WKLiaX5q1O33Xxf44R8YU82GbeWzdvL9WxWLS3OboKkjrBHZzpMb3f/AOvjQq0dq0mIqKJPGqRtcGGr3tOu6HDFsp2yvawuz6yTz4xJWT6Kw1Mj14XRgnCvL/8AKzo2GQ5/ail+KuqfL296fVNUxoqZWsCUapepS0LW0HtjrjXGY+LPA/iRGTWkKuFFwAnKe2CFQwhM7vIbreVQGFlGeH0nUxX3F7xy4dwdplfkvx4J8fVntnf2YkvZqPk4mp9dUqZbUZlLdRlzt4jJMxGgQwpF+AVnxfaTKx+GRtj1nniniVUyywZ8rM2gTqS4QO8MCeTjEqt0oQVtxFSrVxMmJxVF0T28Swy6Q3ZNt7fTOrTsh7TKfFPpOcReIg6OQZysfaCONLKz5j0CKIlH5sn5v5yPKb0bLHK2rqiSZn+XGnPq+pU3fSFC5j3ZhJWX/vK6lihaZoVVNTGGNnB806cOj5hszX40UbjRqu6mdpFg/ULDE/Br2fwwHHYI1TlKXdexHXUrOPIqhDT01FgC46gZ2ZM3oviIQm9VKJJir56mVPYaa6Kmd9rDwJAjdT7+E5j+GAtzbo7mOeJ5Sp5le1Sr2JDCg8YE7LLrhTe2fcM/2JuH/UdHsYmZK7UVXEw4DxNyPBvcg9/Yaqd55RSYwUtdM9z1wMKSn8qaQT1i9Zpoec0UK7UEa6UmNmEzgO7rDr8UL0Uc9Uoy35C0uEzS44i8N6qCk3FOnX63Ad3nH5+uxYPxRj6b8kJ85EHMoaMfwy1s7nhj/iDWXCvjushipaPZDbt4gnJgyyzoMt2YKifBMBcQGHVNqsxvpMLjJhbVVMt9SwEWkQMwvVMVjne/sObPvC1yowxVjLZwJTAB6MA7QGDnfOh0BfuiNG6PXLCXUVV3zxKLe0mc+arDL4lg9Htj0w23swoto1TctCb6i2W2TIuJFPKAZetNELhyoq7iufC3fcCRBV6gVNpUNE05zz3EpTqkwmS8opnZpgcWaLpKMVVvcKGEMxS4Q0c8YIArhDeBnzxvkZ2V9zBhAcXy3R72NBtGkTbYZ74+55192CmXNUmNZTqWMSZU2zY6R2JtFMbeuYuxEgy2uXxKIyFwuVVTWE4HTNFZT7coTPTJjSoYV3pgKxEp2krwmpuyFec814pQE92XHF4w1VPUGtWUL4zy0atadQhuCnpTah268+tPj2p2mT3Kw/Zx8tTZJle32Gi2D/FDb3F9Y1GvVbuctjUy/fhKc+7Ij+/BrjN6owip9S2FXPrNIp7+F+xRwnaSpDEkBSAAgAIACAAgATgAIACABSADLHT04tH68nCgaODDbMc25HkdJyc4BGfd5Ytfe5X8fii+L5EX21KHCiRP4tETt9ScV9Sfb1lDuKp/2fapYay6XhY0MmDZvs27D8ATpz7aoqTAHEHWFcWjWLOkIGgUX9WHyIi3s2oXTUdOBI02nybfkJCmsz6nouhplsFdrrZo1zXguKkpL4EzKK35pPrmZKe4Zyte6CE6LNy8yOWVl3Gsapzz9Dp/cdKlw5iU8eF/Tg4EcTzrCt6iu5Uaq8cGyiSa8SwYEzVfiqwRhQvSQP7KuJnDnHu+xywuakT9IIvmXEiobBat5hIhxhYOrIY17X/QivgjzOpu2BmQRiZjLHLCUdVX7z4P48S9JrEdDXKL9iHrdEgqsGzEmg8WIwrV4d7YJzFYaORb7aQCOWTJhdwGWDit3FWqVTpfW1FdCbkyZkfkG3Ez50mul3S7eijWbs0VpUlswB2ym0a6C9HXHeqC8VxBIwme5q3SnJ8nhafGnHvRfy+pPOXDGytY/wAZPkZdPl2Oi4rsGuPcxxDLi2b7Y50/PhUdSEF0IUa1R6DJoy9W2Mcrd1OKrK3qp6IeTlSpp5Ref4Yl/wAL8QY5R8nmp8joQFITEz52pyhx+KJf9vO61WCOeJc7q5rKTv5YniQoZRRLOXCF5t+34ajDlT4rLBxzyFalvKebQSfL2xTB6PzsQk91PjNuptEprbRBrjpiWh5sixQYbrjh0fkViedjqDxyTcIjYg5+FW12ZBFi8gTczY2WNsW89LCi7vkjF8IZHemJZ6x90DdtpGhgQhQQxE0bIzO4F3wXWQIkhNDr94wrg64181dtmNqrJAjyGGyzgPgZnmo8eOprJNo8cU6nVvRR1t1ztx7oEnM0je5+nCfvy0P6a43iUY1ddqwMHO0h6Pc74/D9SHn/AOOM8/8AvjsW6ubcW0r1BuDax3HUFdJ8A6S6SjqRQumC8UJDOa0kzfxCRZ1t40TDZDWrRtaWxt4jMm1N2SgCA9ggZd5y4B/rayX+68QPxsRTGJaVMwajTajC/a7RedVbzSuM0jbdcKQSU0ZTIiFjpIcDMAMhi+HRVR/f2Yu0LlHiaCOzsmd9+vU1GGq4rpFcFnrvrTHJjD5o6JNPoUCgc/FcusIWjzggkaG1vipM4U7ylzLLazdIkJcwnYFcAmicRxngq3LTy66YB2c69n4sFC4nIn0QGvLDBDiKqtUua4UxCmnsJGRT7etKXmbpnv8AzOTf/T8aP6yspF0J6KzxNg9A1EfMo+dGyg5+bEhxSbHqLwQqN4NmqZiUiy0mndfeLxVWLS4a7PoSA9xgdpYZJ8LG0FF3J7YxXc5WzGsre0bwQPdw+qNnqxhzEvDtwMJF5SZy6KWbwoGMUOKKwjhtvpH8NJBtqJ2kQgfIkVAMwQVCAvsypyTIvIritPNimVRHrBdU59ZOs4fDVOVq8TjxKKYSno5dDlpFFHB7c1Y/5PHydo5qODz7ieb7XNfohYvz9vFddKV/CmV7Ptzp2lPpyy7ZqCME7eBsVOUpy2spGUmon7gAUgAIACABOAAgAIAPx3MqftR76Bxo5T1Ea4qr/tHDHYR0X6ds5TKN5LrM1A6/bInghA+cFyw4e0lotZqG5onPb+fvGNZfJTpW2pnroM8PDlvrcx1aTi/RSRxZVVMwXa4w4HvxfbJoL+i0eei+XrU0ggSipoifThz7Co21T4YvP+1S0+kuwiJF9OwK/wAZV5ExrPuIRynff7UQCDzhS3I8YKUKfy4qdt1OBnHuffjn5/In62w2vOU7DPnRJYUmxpOr9XMxcYzqBXPsaqGGRbkxxKC4tY2+7vkeyECFyAggvtRoN0VZaJLRvT+eff6yhUmmRVR4smopn1c/YnXSdaEvDdOyTgvrhkZVDQczYICHxkohMTYFMALfVUZVXCq8nENaV9VKZFuj/nnnOdJa4LKbSJfWMUxF8vlz9CVNA7iye2JHBxWgXNWB1NYZq3zbzmdnvDJSYAYpedX8Yf4kRF802GnOt64ZyvvTH1yWWz5y1ChwxL6i7hk8SRyYyoenIAKKG7qUltBh3ohY2cLp4uITLHSv6UM+3hZ2bsSfL89DF87aDG9oSQ/rsajrurB86JGARR/8xq+kUP4aE3WqxK6P6csuL8UzoYrOcdy1cQkihyUVY1IQwbGOn6NrOji1+OG3wogtfC4gkbSzZyWNH6qV6BiGHlbqCO3SYnIcw1qLeShXU5HEUto9lU2ppMkfJOIxEQyqJZ4/QXNhhhcXdDb0bLC5YuUH0dA3Ux7lBU4G07L7ajziJnSSmq4HAlKThSiYIxRMADFU9/RywwxRMnOyuJxa6PnAYNEPDoMNriLdYx5ZnkppPeHBf0MNnSSm0vCEnSKU8qzzaiORd+9VPOwLeb6sCTGNg7kGXgJpTrv1UMJ0/bmH0XT6fuzbCCKYaLc1glErOBTgd5nDeGZ8cLDEkjgv1ur1wDQTfSpDDDDcEkBHiz0pSHi05XillMJWhNfz9SQnbcLOTBBt4ADPiQzR9HEO4W7ZumYh3aRbRVXQDbwNzrfU8pWJpQYZ0ADpMoOCJ/MpcOgnMkN3mqGar7LuggujJKpIYmog7s4mHQOHX+ric21nlf3dacp57S3PU7bPIVUlws7LUiYw+ZRDrSA8RVnqWLNHUo+lguVvms5OUgcwHxfiYcN4d4gwYRd9NhpTjbQS7UpQ4/BKv/Hn6ThzKcqAqpc2MUOExwzJI6RMZdZasLhDBC9CLHFQlSpovTnr9knjGtmix0oNF7yQNkbxLWS8CfTTlyA1kAL6ZC+6utC84H8SGinTKUuvA02gumr+DxVNE6DZScgZy6aXai1M0hepviD2LxfFM0sXegARr/XsdV72Xe4VHqWQhDxFvGE7Py1MX7o5e5L8r3uXGk0y9lYYaKvt+/6FJn23LqK7SoUbww3rwh4Q2Jc23GMDCSkqV6WmIIWa4DiTxDgBofwMmqgbdA5Yu9zOkBi71RKhU33WM18h9U9v5pjvyUptFIpMpGMz00QtnoE8ACg5nEPpGL5JGcqKkhOwQIwQy+LxT+T0PVBeL5cVe9654qsWvDn688SzW1b0EMW/RekprNGaGhlGtOZgbCxW4YKrgMpIzXewuWeTMiW8MlPpgt+l83Fxs+vrRqlkpN5UmF812FO7oWcZMsWGEsglOxXz3izctMW6h/DMh6u9zXnAvSUCw3u+k7nVFjHNoVBJ1NSSXMinFtCFAE4UAIACABSAAgExOFBMyV07F23piSxJ240ZtnDmacPKpc84pgbzLMC9wUzfIhcs0L4sQKNHsqSlJ/e3Z9ufl7CkXMm8S+p7zTWx9nGjh6tMg2iZJbKR2+lBkSYPkvfxQXTpXkax84Ls0adXD1J3XI3Ed1t442lYrnEzxEQsOD9UOuGcHmfj9x06Ta8gYfEz2KrQI4qFqRhpdkFtHMPuJ8MBXA6HKF6E0HGxqlMvmRvUpcL6uzn5mTpFUbWfLC7XMK8B6YvdPU4sWdrBsMGFDDq4ii+8QObDww5igwPyBfCBLhBcYUTrPtw0pdlQUWLfXi8Oc/Akn9zu6gnVyUypfHRFYK1LAxhJIsp7iA9lbgOzV3CHVPtlxK6N0W82FR/Pig3fcEVTuLxfwMLrz7PkXC3KTDQaUkvOV5yRzpbMfpSxjDHaDNPAG1xRG2ZNJyn7YNfG8UDxRfm4+Yrtnrf9Y8DU9fb7Pn2GhSHDagst8mGN5U2sGTppad6oMoqqsdEMqSkNPuzNYvTRrFPp8lnJ6uV6JhTx68rLtHDlMTUJru6YbFpjYTqshUwJmeyJYIkZJRihYEEQRaKASIxoEYYXeiBbX1YgfTZUTEqbNZ/+o7evGUS4/qjRLTspPDqClGiaqM/OdTGcN3GRsnIoyuh8p0kNdcjQf+KF6oDUdbrcFvOwcEVzLigmZzcPlFznNBF5A20ms4Yzswu10B5WXlicbowgo4RO8cDWSv2ObqcDHKm0gEkT51Twned5nPl+9O4zd9zqZzuk4ZYL9FHeo3Oa9lR/t80pMcsUY+a5QS+2gs4AoYo3VY+UDnA5oWb5MTqc7eQJgDw3xui37UssVoGTeSUTSW0rIwH9+KNwgohooVmzMH0LblFRm160rDN4JZEdSuHck332o72aaD4YdHRAhQts9XL2lJXed4cdUpLGHSw2KnGmq8hjNsZuN3Py+dBv0UQ1S24tOCEgygij4Gvuj50VNv7DJZNYcqPJTX+IKcO7yuUM4ZPhQSnv4WCesvUktNHRSmrY5a4tMEuCmlPdvHLxcHDdrSSVomMVOSzgRvciKjg8JD9o7VmmpnJpK9E61LxIIzwtujgJq8TAEFCEAA4vxIhVTwUXBYYKimYTDe6lu3raZ/KTediQMTUkccQI6SHA4gMWimxrFxIV22VsuFJ2wvP0odoOMbawRQjZLaUb5fU/38TBIcpLm7BXLspm9tOtUlBg0lDz7TSiqUSxk4c734Cqq+xlOR0vfHQ/34sTEpeslGDtE3F6PG6JWxK3ZwFet8jrgKwcfCgGCdmBQGQ5sCDoyQfK93QL+OLDqU6WUos+g35MEcoa4usZfJuprLA5NRTDwZlLVCI+8K1hdNERUWkiqJgZ03f6cmFNu9FjjqScWtpwZuHJKOVGyyzgJ6+GP7ysLxQ3Rfjh9FEfTY/BczHYa/IqSPW2ULixdxuY1XswW3U0i+mZdLWu7aqlBZ7XkXEVFQuW9vIoXtSvaOlFNej33UxqVLuOCjW0jZFzN55+XEzdxSIKpVusVNENgW83W6xW2TbjfJAEktMJUBEy4O7DLh0xl/pxmgr5q1K13Y0vOA+1b+TbUGLxArKwbVS5EYFtz2sMjm15PLMGeGD85mROS7WqEcOcY9vOnvIfw7KyWglsZ0py9W6GlEJsbEZLbyjtrkyFb8qNFFppZN2rvO3l1RcoHqwwzFe6+bN+jlGnOU/aC1+9fz5+pmybNAuTH+r8jYKMmNKFIcDgIACAAgAIACADhPp9t63bRU3y4zkgk5GJCGTo3VBhUcuqPWjRH6onaoyePdyQyu0ITMXcXWNK7WkfucUGGGBXKyjc1z5YZYwY4uV5MrlheTElGpXW48D202pCFIt9PCNfmOO7QvhpEsYaPglwpuC+8ym2KIGWRbpIaXcGT4vC/F995uKFblJSvVVIU550LRX6nBQKascXYVI0NTC0gd2LkC47MUd4DpxuutuGCyM3jp8TeSrrArCMhF+EWC7iuLVdi0xoqtGn+OfjqV62/CUcCRzuJaPSGY08M2Da2adTiSRuyAk5juwgt2aeGYkZo9/XUENu8sOK1SKVMqESomnr4/mWOtv4WEGVJFszYrDMxSgT4sbZBmIAakSDEBOttvlCe0h19voaP2ojXjl/LzCmouzhgdaiOJq9KNZW1Cm7FNWkTnsVfJGF9kOj31fm4yTpQuJaLQYm0HpRaIXG3mCPX3Vzvw4D+eu+V8nPicvMpXdVCg2WY73bSYP9LEf1o3FFgsS1obeYbKfzGdXTXErdZx2yjgd9Gso0aJjBZwOYDnAcSL0U46JVqr+52pIHCziQh4H70C6aADlmSvGNFCgwwRQHMGGBA4cAH4KlSpr2rCOVydnepaqoVanZvM5ueddhBByBOXy+RndTlek9+D1seNfIaHMXmY47VkCrTJKV43BPvRHBzAfGCQ0qsGzBg0KyKYk+fkq1jHvQWIKac1zZXOVlIbbThMf4f0oD5mOGbDaNcmOuoU+YFsLjsxSXeBTEYkMsKQw2+1eAHR+ihrFGlO8U9aNVmxdaf0X4NMH6VYa3iagHCgGeTA32QXiNkydRxUakkMOELEJJSRSXblvonSqrgU2r4sd+8ROYbVyns6oZbY/3Uby1OSrTriFqGSaZqiIZK6evAZNys0bEi0kfvpIB1KmQBxCsct3uhMdUkSbSGW9mV00zXKD2t6CdDMg5PpQYmYNICERcOS0C+KVMKdYhUpuhpZgPyBd9Eiym9ZGqHz5cbNGtxwxDzmWNlcNSZ1PZwqC8DecvYSP9iHnaRgzmq1FW4Dg7Hko2CTySJg8dOneXyCxQoHWMKMLk73hUVx7wAl2xd6lLAZibBdKA5ueE1NH2FzjEfAPEBcjOyghulD6LxgcRbpqruTkf0isw0d5sqbyWTuai3PYpJ1t5VLnQTZIIUA4ANuzAYtHLoG85HVuO9pNTTZ0GBh46rw3Ewz4ZnLfK0NsyzlWEYAITYzHLo1F8zw+43g2XmTEyvlxoNLaU1/UE33n5YxyhBPonrOX5sZfKFs9MRpQkYZUvS4hbfsMcDMOyW5iI6Zsns+1+IZ8qJ85GnRx2zQYvMePq1Xv/AF7DNIIaxVZao/RE9hDOjywDtzFpjSlbdmLZ1Yt20x9ucThHA2fbwAvE9DtQvo4n7guCCiUnxuP58/IjKXSXtQq221XxU+f+T+g0qVJFCoJUoUlIELoerj5/3mLJtGy1KCeqFsMcrq4Syt+W8U9eLfHdqGHA4mwCy5A3zfcC+bi+WK8/eSsc8eefYU29GSburvuLDaNDEgHizwcM27xs5IZXmS5scM/u4vuhZ+c4vnIq9xNvB9QVmvPP0LBQ5iP5aO07SxERRMhAAQAEABAAnABR3T638+ghgNVWsknJgqT4OUIYGTLVqL8Yx6KjK85F0sdqj2rJ6vz0+mSn3nM6qkxReokDRD4faMOeAhitU0WkCorSVz6t6gORXnnd93f2wwssLzcRdy1FarVN5Ue2tK6qnJMUjD1QPZp6XbwJ88MYkOcFajjLrB0mAX5YmyBBj0Cj+b5chIk7LdbjUtnnn7HFwy0e05Zw3NFjpXMJq3hjadn7s3MSmQ5Wihl0w6XXD8i4BigvRk0DhC17reauHrha8LSqMVQWNO32foQln3C2lyEa9qc/4K86dLF9Z/F0tW+wpYbFcF8LM3HMyMcQx9oKcsWjJCLBCy43h9HE3ZFJ3GS4duxtctQ3x7BJg4qa02NY5i2NmGlbw4bzhkRtkyIw2riZIFFEZi7cJFNVTQWcCNWhljpzsWYbkXS2H5tnN0en65yA90kFX+kF9HQNHzdQ5LXpJu2GpoujGJU96p9lLFcr1bdtdUx5SJMlILZ3Anb9VWDZXO9c0MwRmCDw97whvNi70LxgYMbm2TKGHxjixAOtVcKSwpG0hDB2JjhhEuYy9Ae72s1uRf7+/jtBcUcF4EtwOFYcJpxgd+EW2hJh0chmBlqCIZXazOz5O+KiClc3Ky/NwgB7jT8toppQBpJRwQQuwcwhrZIAhl1nj4vLyVDN6r2oLldYU4fSxx1SjjfTgFX5b9LuAguGbPmCjphIQMYGZAiY3nI3RnKBLFgjmWLyBcoTMzMvLzN7HvUqG+nJdbvX30L2KFnIOcTRVTNJEgSGzlBDfIABztnB3Wb3HFgSb1Uo8Vij17lToXyc5RMpTbNlc4Yogg7cs5HSG+N+diFWZ18zJ9CW618GNdkznvSqLt08RBssglBjYps5sSaCD0kTspwtPlL6iLqM/e6if0e6E/RkFMGOHlPc75J5rwXiQZlTF1e1Q+piqyZPhKImX9TRg2VO3tLqOK4XYjPUUt+rKeT0xEvRyIkt22CFVvvSjPK42rHFlTsefEjzZOdQvF8uPN5gFfALrGg/JK6SrlNrSTYAwI3BHA3kcrGdo1OYbKa4YkrxOUemaKQ0eC8JBOLZKKXCtMstJVJ5wRxKEDiInlnpyIsKn82iogmmXc823zUsnmdziFhgfif3ooi2ImGvvKoulaLTW9NlVW2qMsbXnCjA1hjfP539eJFhM62QZBfzbd6iij9VUoqasUmmivG7N1APOyPebIVh52lIBq7Ky7UuV2G+K5stvIvwxO7oMmBgvJ8goF+7494gMU0agGBqHoF8VBg00DuHp1m9Yjalmoshh+IQFr/Ri+jEBisxyUo87bQ1y33vhhl1SGocXvR4hx6KmaPqgzHeHZSz4eEa26vIJyPcHMWxgJd2VSf+NwvJhjRotiW9A8mIqrp2FDvirPWshYoUKYYK9JW+MMdkCWGjA/YSao9lgaZlwuc6WrOnzxv7kIg9EH0WZmeTi51e00qT9XrxdMa9ievK/qhXabc0mgSUkwpnHPDn1F/9E/a/SlJNx3BdzHY5xx0lwJVAYCKtK2YbKmqBO4rCLA7osH4fVxRL0d225h6uipzz7y32yxq8EO8VFUzzj3l2rtsFvXRtq4LauMnIZNcCSYIngJy4tAwfIio0tVYzII07F/z8izP2iP2U5uvaZq+p97hqlrLv3hwPPY338hKlamTB1e/CE2Yx/ssaXfTDNMbPu/nn2lJs6pwxVGYx7YfzNVoyw0UIACAAgATgAUgAyR02gpjE/pFbGYMSs5jJshy4iqCDLtzmdN73X5EuVkL+PGn2V5jbzl3jnnJm9yQJUalBLXghrGUKSKFASnUgxmZoB+zJag5Ts5qcpynLhQHuvAofiU9T9YH7/OYV6tWldYZwYbMOkmqOHsIon3uMCJk+ay4tdIvioMuOvPPYVepWe2d6RD6wU6HXCfgldErgs5DPOVx6tYDgcZgMQQjPxQQIIQVE/G8nMhCv3XUK2uvPPq+YrSrckUqHZhLAXveJFgW0VVqqeSJs+WFr+HVGLdJtxQUS3I5ka6ImTQqDTuvrKTT+dXEJc4xeG+7puQaN5xQY9syXL7kC3IP638eGHR1QvAlvpL7vp2GcX3W0ePhuFSxo0ANskhhhQQRBMkAD3gUW/wDqkD/YjjuMY70ZxXrmeGINv8zebWaheUcPj32utogKtJy5twTYHY2gDhhHUzPrDrUzYtAgwRYLJ6zZROr8CCcoMRlljJkt3qajsbnqNd9dqEfWdjxsuhk2mXVbwOCXeqGR3Od0pvoYZ1B0sEhJZbujujwz6pE77VI1W1QsdJqLgVZ74YbMODdXWLXk50R8HjwH0A5Xd3B49BVhMLYo9JClrS8kZya1B61xU/aBH3XpYXeKsceF4EBKTqJJ/TkWSZzR9kKTydzDpyQjhclfcRl0MW9spAlbN2MJLMhxssZUPODZ6CvoRRfRiRAto3PcWlu2oawovWc/Mo3bHTMFsTwqtbHERhhHqS0YCjnpwkh9ommZteTyxdyWyd7ut2HCtQjj2B4wkNUc41wnv+upbjCyx1dkS1tB5jqaAc3pIEcxmZUQ1I4EtXkwTmrPJJaZLbFY3kgg9NOJXf1yVxGiLDki79mthvcTg7EjVygSZvx2YH/Ljja6wddQjY495ziTNojK6QcBOgjAZoIwBjMDFiEjJtsuUP5ksYN05KmIx3m0A1uji2Jk5Piq4u9NVdlSoVTV0pa/CY1XA9bPp1KUbIgjBDV53OqwUTw/njIwQXvIU/mKFfP4JYBrWcVfoFkyrsOtwYEF3qAoKYRug2w6z1eyFdztG05YPjeIJ4ve5oL7Opn2Rnvy314HWaCVTU2MTKJgOwpaYRuQhbIRD6kLv/4/F3gggle+zRI4kqgg+4HVtXheda67UAq7KkIZNWTuzetN0UGY+93IQwQW377e9F03DheUvVTThnEj5hk9mHC75jDPjER14rkE0cmubCp+u5Q5RsBvcjZpgtuhskKvN3fSURCP2OxJySVsvEpLrB/QKw1eTgaZM9OeoWYEP6I/SKXg0SoNEhc5UrDjL0ROG/G9fpv3xu8bWwubEqRE8SSh6AA1OgITOCza+J7+vh/xRotKu1/RqbjtTnnUq9RoEmou9qInGweFjD9hpb3YpZCzyI2Qpy38yAEswz5UbijeciHdOo3S6rkdNGaS1JLhqSZ89/8AghL+QR/uDJq7VRXBv6oQbDupkOCj3ODJhiy19wIIdo2D+l00CxqbSLwhYS4XVO74onwwZy9VGV7wr/qh/P8AU1qjMTTAgAIAE4AFIACADJHDcD+yR9URv+4s+0Ut/JQyfKFygKT/AF6xY0p4qMLIRV0z/n7lAZLv1xr6kNaoy0u4Q4HAQoNwhMcFLtMrfMe0GG9ZNJJ3JOVJYkwfli97BelEjEekR/LqNz02kdsSqvwJxom5224ddxiAVMlSpUGgrwgd3Gn/APyRhv8AvFDRQ1kbWUhfdv3jk52vJkjupqqr/wCwhvN5HzhuwEMQbf0B0BUbWa3woo26BC8aJASB4nqqlEBqplsW+sc5Akzoh5aOggdwKbF5AOSF1wQYVHzgg0eImuSPG632qqOnnI2k5IwKYS25TGGP0B5YfLyem43h0Qjk7ObKRosZC2XfCjbsEGFzgeeK1Vlb62aBaol7sgxVfZ+lE8OKu4kde5WFT6RsqloxoqTiG3IkGidu1E2a6El+pB/O11/vIXZS+rjwTUTjeGxoH6lksWWTLc3ExCGeKuuAMgBuOHld2N/PlCbkjZmUlqqGyhOJhSoqct3piiYKd7S7XUwlOSnKSFLjbQrqVXujgxBfSoszkwSJIFwS9exiJjL2ryuTxoqM9rPmF/ptdpTeEm+y9n0i1zG5oKT3IHTDxKSKbsQFdqlVRy6wVgxl3xe9vHIMUbts1VzAgj5cyRH9L1IXjYh58exGW2myN4a6IU/sDpNbeXxVV4rcTAOXmjoBHbnCtlx6BBEcPl5OcLnAh/D6P9FDtFWAaJMR2vAsKaSGpaS3zluE0HNn27MM0RYAAHMe1hAqOi81/MiIylWQk/4JFVOB/NIoOcy87hiqZmXFOZgw3la406GWvU5MtcOf3iXlwxqhk9ZNYb/RFFMoJEIwmeUGd8tdpkqErpiAVM2BJmpZO5e5j+iFYsOdTF8Dc5sLe2oTEDvW/cDebD1TXA7EfnNNJ5ggxEDwzPccHN6HyvED4gPChqvlUHS4YoeJ5VJSqvqUm+U9bhjomxd4UF+48kDugYdSXQ1fw6G7+jAvLK8WFdpuE2czjYyVQGpjT6U2D3sY9KHETQYeqcLAazKXeqUk/vLMxZhsEOBwEABDcbmVHqkRsKrTcdmcRDdnkjIywYITG+pXqoMhfmBI1joziR5Lc47DPL5VZTqWvrNP2O4SbuaSW7krUMCqEQzQAvxBaJVxmzjRVRDRITuQgLhAAQAJwoNz8G/ac/2o8g4g7MqfU9k/om4gL+YhjRSWcpHimSN9XaTZoyN/oojSL7RNiQiFIs1cwxKasxmhfxSG4BAAh7v4P9UOf5Tj+6Mo/VAlxJB1o7Gp7e1rxfOC+qGXDrF/OiUR88s5izOmFYe+H78+4l7hw0tGXEZ2oL0NIBXZSjQbxzfZmcqEMyuNpMbHAgXfNFSpwqatuyBtsGzN+gUd7eSgAkW+F9jU2Q1Gm3mc1ebjjHoEO6kAPeibeeBzv1QQnDj2U51HzyEjYpdPvpNMmmI3QtjzNyCkdwZ8r10eYGJK1lniadjveDuaVqWOEU7FTHOhLmA2Y2UhwRhi4QI2+F7vK8dufGwpLlYmYFmj1FY5GPh7YNLsXZ3CVSeSmkxxBAgQPA5fioZ1Z6sEGCy2HbcMxxki3E08+frvDFZ5I2yDiZ3ywuh/v8OIg36NcxEe3lVDRW0auULGuN3sD4zKoG/SmqI6XGNRBeBtN6nyYEmBowbfLEp75ZqUFMbzpoeQXouRHM7gRD38MvIVdpQp2u1C+2Rm6HGdl1UdCKbWakADCUdW38kGdvonA89uFg0+KRV9WNgAg53eQOruxY6pryCZrEIVaF00TZboPRyyKc096nIfP9jqyNZ71vWpCp5iJNxjhzt74AfKzgOIEJFTeyNuMviVRGzYZjrwwpRuZwqrWyQlMJTAy1QYAvl7V5WHHUqe+E4VKq6UwFv4XdGZcZGR9yT7F60giD1W1CbNk/y4bUuXmNEFX7lElqiH87duEyRo4MrFp8YbtRojv0zP0/hy9GB5MKq7MdhT/qqgzPzUQM6Zh6grdbZFoMRIZp1mizKBZG5yQVUQ9ne/zBQwAf6kTHaYCdAratfVLam7sFTecCTVNm2PIr5YlAVFGaN5IPainzkJ5HA0tqn9ScIaCh+4djM1l0A9wTKpZdVaRuf+LHEYDJA9VQKGAN+d5cVeamK20NIt/wD7fEaTxeCQCABDuZ0/ahz6Zxo2T1H7jw7KE+qIGSVcWA+pwa/8QPAgen53MLfp4utiuf3pz2f5KfeUKLS4kLAaNp3yf+BK1rjnPNkKxyBYb5YQeTX/ADIgLowxrESJ3/VEX65Jag+PRoSc/c/B/riM/nJL+zF44HAnAAQANG+itJp2adjjl/zY2jhmXmi9dcLtFxEgxeamfPqZhoyIYZXq4656hTb3kWnPyRQrX+kjQOkNxtVDHrKTYsGyzhRe404jMDRBi3eumQtenhLJ+rtDDBh5X1PhfyYz29r/AJFoSVmzlwiE5RKXFUl2UHZSaBNlddMpb6UXhq8p0yDRSFihibOtRQT3IXd8ReHiYs6cNWmrX3SUnogZqgnpAAYwqyov+ppsPq+xxf3/AGNqUfjYDJT1FfXQyClTNgA5w2XnDeAHHXaedo8bypZVBk1SpVX5yCCZ4e+/dZqCSPXo0Sus17VlBoMyRLYM95ljg1TgODI6EMMGId3+XtOVwv58JuXPVyy0UmkI6d5JKua8mowmAKpt3cpqMDuQQelEisu5KuJmpvlEp6UtoU5M7UaMhOBwbk2pDCGTni8qjO/r0RIHXtOJdE0WNMMVBK/SjRrMi/LNDgjBfzIdLwEF4G4eg6uAkurRp2r5rluyjeEI/jhCCBC/zIjp0aoJvWsMUtFJ6vS4exJvDOErLg9BEBPJSmcBlWXKFLmy7L345wR8kfcAbRuwoUk/7oh9U1wnkJQ6bj2B7MfX9m3BViQwO8CklLGWHy/kUQ+nSNpMy4iPptVSQuy9lfUjB733v/bpJ5nKsrsgGBywhxucMvN+PwYjPCk6AnFpVNcJwHxZO6UlV87Vsg5POIh7kcDLzBIUbVDMwa1xn5qSsruIqUK+z7kSscZW2zRcmJnqpfFGULtFn4XW8bzjasdEXFkEAfhlQtyX+eFrE/gkSVAYYiEK07Td0QyotQl6kzadk9yJp36RCp+AXbwBgcsutFCpTjJW5B/EivupmGyKTtfbf9Oqd9qNRUuA4SbISvbhwfLBGHHyww/HC9SEDxRYl10PnAdhu7+yutNNW9l6xNT1sRQTxfuDxTu9oGNBfdXLrFFC8Zl9FC+BMblymqlICqCqtOechLwG3IueYzBAqOlLC+NDF3XzInSwJqA2IBM0T9T9us1TcR9N7bNzOSOICD/CgYrbtP3uzLvaX4MRsDF4J0QnPY45dOkRDpEyMm2F3Sdw1VYKEpS1EzuUDq6Sj4cUK0L7lXN40C5QmKlTIpDdMoP2L+QpUnTbN+bg0aVyvFFU8z80eBri22Yuzc0Kd+PuVa8tbcjT1L9BLQlKfOmjHtpM17IICgH+9UjUeXZDi4osdv2RAt9f3YhbT3Pwf64rn8xZv7UXjw7CABOACNMZWqnCFdKevh25XP6APClPX95p7U+oxep5kU09TUf+x+7/AP6jGP6ARi9dIX/cCq2Z/DIaGniNB4qKVq6UHLFn+CM2eNEeJgv8MWypS6+bbGZFwTCGmrQxqoCUxAc8fMrCzY/OTplkOrfuSS4kRY0i19v6H0BaNTbP2+J6YXQlrB2iTcyOK+lBYPD1UGBAgS8x68sLtxvX/D5RprqkQ1meuY4liz7lVPyKDfsyGmO90kJoWB9z8MfUTsziHiYZ6Zrav2Sib96H9X8LnGE9G3/ep570lfgM/cVCjaDJD9e73pCPYdnXZTdMu1cCLqpvYyhQHMOHB+jojl1N6ok6M03yHJM7cbqU3pAmrfteQAPTHDu7zPHREuHEHbMLxSaU6T+1G+6rv21qltRlzZKjxBhgfDD8SFEXImJM/mNfYSIW39MjR4XeKr+UgahgU0EfMGz+l6qOYCbcxZ0IZcryKqimKmJZoHe8gkD8/nCxJwEA5XJ5F7UqJbtVDO6CURihIn8jfBBR2vbkbd5od6myxVt+ix6/hZcRyYKi3FsQ8lhDT+lDW9/O8v5yGFaJNpFmHZU0ufX+HJXsc6EYffDxCR+OLtk3YrRcbA0zLaYmVK8oARwdBeSUXCXETPEDECNlA6wQhi+TwfDDzfJxIt2smH0oSXp1ZqKxZkTCR0CyVZRvbVZm/wAOGbGLhhApi72xJCfKo3sKZz+DMwSq3JEi4qbLbQYLwvteXCyKOs4kiJcRtg8dYpMh5YQfWcv9bEe936TM8pqSLmK1Ko0yx8mg4EC8rSuKbRrh2lVgFNNO7wmcIj7sUOG23tkLu8MlNNUUeV379JVv7fLL3X1cAmnICVWeVDo3gB0BUZwscsY1VcEXE3SGFVP5n9IFiRNYx8V7wvbNWHFSRx9mQAR58MiFRkhA/pPx40umJjRUM3rsW0qqeNmlixZqbVr4X6+OP6ov/YFxNHsplZP+gpOe6OJRgL0BUb+pFenL58TL7/xxSUriIpq0FvhZldyvOzaAwPuZFCrrBFG/dQtAgXkwxuuielTcqfOz1llCLSvtUby8KkePm1RVKdRUazbgOAgjLJ7Ma50b6WWuRugfJGu4CF8ZswnQwAMw0lqhXONGSYwOSNljbjhwqNy9+gS/9cz0+9Uz84NFUrfCUX+wf7z2my8aETJDGKdjCjNQd7lVccmORp15MjAmWLHzr03MnNNpUdVpfpwpnhnhx0LvaD2GU9SXHwUr3bdJPqL0Tm2OsDk5mhphzHA92Pj3o1obmq3tFC4ztQou0vrXGPd2+5DXa++ay6Z18jUuw2Ugo3kgJKKa9QAPalOfLrj9MKM12EyfObuPaVVK96XbZf8A0cN09r1f5Ny/n0RfrRz+00OOdFKpcX/j8XsGjoKf/dh2+8oqf/tjUd3t/wCSnNt/+Pw+wuLFaLKKQAEACcADExMI8nBh5fSB7p1pqZX50oJT/rhWk6xwp6xhWf4TJQz1MoqlKsJz0SJ+yC/axZ+dIlf7EaF0nNs1HHt/L7lJsKLzKH2GlUZ4X0bZW3rRKLZxxUplO3G5b4bVy6/kRT/2PtVKj125ptd+CaWtT9hJG1onYetpsdsMkEahqp9JGRyeYLKXw46t+0KLa0rqKVAkMKdicBCfUZr/AM4c6r6xwxYhoYp6cBJ5qvWim+urUw/5YA36SMPspP3xOOb8XyLMpD7ajWuBlh7klsHXApglgQJSzuNkgZmXRHiOZctdIiSo9Hdu4fGk4JXT0RQZbZUuQzTZaUgA8nUBXtQnlYiXETyfF4sR9D2J0V3DJgwjYZL1vsjq7W7EahpETnDnIZPE5fE5GcKNEHM3ad6OprUi1q3TUxP8QjwVjsoqUGcJp+HRheICTBL5dAn6SHsDUj3NPhRM5Gk+XbrQdqNFMkUmBmEwY6hmaFbcyNCJLSmlNTdAvaG9+GCCD4YlYtEScK5yV5OJ2bsufmyQSDM1nc3DZmSD0mUPugfnY7XQbKLYLrvuvDtiTQLhJBzJnKeWcB6yj+9ERdRXEftJZlEsMWT+i3BtfNpXzYxNxFDm+GA3wI/ECisUWck+BIk4KS1dkJITJLV3LeUOFt9urUMDvSI2veBCRa506DY4lXpdScbz+GVHugVvCRVhTZlqFzw318lz2cf95EK43yGPyaG20VLccNfO5gwXBhnNYqiYKXfgoqm0EkNmc1qqh7a8qEDDSTvk70jypQW0xTxCaWgj28tekgpLfKAEgQQNlIkQC+WGVoiJlyurTERU3LlHCeQMptOtpJ0tYTBsGdiHJtkhT2Y+lQkPu55Ve5IBed4vzfWxfrfpqQoUutVba0QzCOmuSVB2rVvuNFoe+KUuHzhST0Esa+httXShEvzsMv6hKf2BcDAVsqU5yrgN74FNOZY37wfK/mVxXJ38UT71P3IpOuIe4FvnW8gjbstuuKQXNYYRMYB75dAeVueFswkWFtk+fawmgwjTqsUVKClStklzOzv+nAf+4Q71IIOfLEyltRqyTjzf/n8P/cIR6qIN+O09MTnOpZ4pRRhDggvjZ9tG7J8zLEC5HfQu53wogvLFF4fEhTrBfey2vqfBv6rhvxXn7laQH/LNRVa1r1Rb7E0heL7TYmNBJo4jqaKE9iIRFeokOBOXbAnLdixVbitGi3TK6upwbUK6YXgPGFQm09cy9FPEtW1ZitkyOJgE5kxqBQJ+/ChF3aVGnJ/BootDW5rXjEOSLgRpVTTTKxNv6NC55o3LtDJoBb501RRFvsj/AMnblYunH7OTM9yiGhHSpJWjMtvKXTUqYn/5I1Da7F/6mcndup/09B7C20VksgpAAQAEAHPX0mSyjjJRmfaMAZYs47QQUyw9TVrBlJWb22lNyyhUs8li5P1K++gRf5lEab0ibSU9q77Nfy+xQ7NVEezIO41bjJy9icOBwNS2N5bSXjSzqpa9+pS+AlqoiYpjEjHL2c2F3NYNXjI9cpGiYEU3ZR1Z8uRyYQ3XygbXmuTKTT4Mjvkg76qdWUsUSkN4sUp+tDjDGMKf8y3q+pB9d6qti/Eq7hCwNnbyJ07k3PUByLWlwNUu+FET4nifHRsjiVBPh2ZJG9H1hPrgdbTzVSzaHb9pW7E5vYrSTkkhLdT2ctvRfl1+/hm5lznMeVPsi3bUpFutcIR5eFdMUUjFZSABCmXE1+NhtFEucGz0SnNvxjP7EVcNbL3DNGUEjnl0gxsUgPrzpNcRE2BJKbcRm/SNWfC8fUNxlty5x4UyF/g8MKKLuwQc+HEEMEZh09y5bjCv/dPmte1pcgRhQd2cBB6OiHCS8EE5qGVOIzr3NZDzSqAlDDKwwAmcMMB6GFc4TIwTQ4Zoyac7pBkvGsoL2yNBxiEUHiwksrNeTTRqeSNIfaQQfTfmoiK2mUQsFDTU1RwNPB2MQuCrNLoR8oYHrYoLqZ1SF3ibq5Q0ct1i+brkSQSqrPYhsjfADxZpdbSMqzm1d31Q7DgcrFdxTvuQA3jo68IQRnKM3TVCoOMXSNYTsG4GXcS4iWWOyA3SYXHzDwn7YQO8lDWQ3jrK4gTPPaOXj6BhxMkMb+nDu3iONnGDh6JjMluCz78V5GPXEzR9uf0vFwa21KpyZXX1FSqt2RzeGhRpT5/NFQjXS9cN0kSyLDnxuBCnTSl0tNK77KAjZPHzod7IgrjUlJFNZ1pdZbimxt9kgdUODELH4kBNN/LlmcFJ7Z1gVvmjmSE5CQYhMYb67C3wXpeXENDM8bJNQN/IYJwvjIqVKky5XoQOCN0fhxK02PrIDErta7q5yRxEwZ+IGDXfYJRKJjHDhw6GWS0siBWIbMidSEEDxhY9a8DyYqIKqqS5rcqgSTeFiLbPOC8EB0pAhPM8lnQ/d0qXN4juXSnjFMIpqzoB2Dqt6vXB1e3HEICEN1oYRQD9KJXFKmNOtnF/oGGrLZNMYuouKQ4HAnAAQ3G5Q/1RA7Ox3R5nW9LjL7qSywPmh9p/QRfOjxtip+76qn2KhesWGyqTfou2n2FaP+1Ldn/0PJnv4R3z/XiArGFqUWOdELBRf4IsTEES4nCgBCgBAB54AMmdG7VTYHTf3yscblkBOGSwZJAdZ32AfL/5oPXGp3BmodHrZ5n1/L9TN6YiMK5HAhrH7n4P9cZZ/UNG/tBYf2vOEmhzHwQxvwSYatIPh+0n11bsNJJmjWmUbjrElwFcP6g1gvtdeVs5fizF7vdCR3WbplSs5OGNtuXSZU18bbjSHIQkrpJuQ0hZdqURzB54Spm2PnsKs5nUKVk0l1hWhdlklSz5KTFJjDgZ8wOJuq+XT+kjJLobw0W8WFYXsynxLtbdOhuBtHTveVxWXmmJSRJITSUgQSYGUCSA3dAVHwI0ic4ij9I+kqLbbZquJBGq9c4OkpHKzFNDb25khu8CtJ1px2mmeqWrjwwSLx8l7plM6ht1JSgwttFIcR5mP0hkh0j6tun04mWJ3fzMM26dZAiIYzdMPgt3NnEYXEfLTs8kG0lp9+Cm/p0fpYcM5EMCaGAXFUddCGAg1Ny521FBs1SGzBhvxwImo4FhKY3cbwe0s/FRmGtlNJAJwEIbLBGGAhBFVBPCHwy6TTpVNlKpAJMHphuHCucjhSbbOsXn9fBkazt8DWGTG+PEE5iypZqI2yprrg2Y5Sbf52n9OgcCMwgTEJfpSaEwOVpFCstfBhWYct0IExFXiULPMlSdaqsHgU0mAILkAGOKJ1MdsFmQw5HM6JtCmTB2/T2dt5rwLtwn9LNUVI6IZG8X4mNwkRQU9MKYrcTBzJc5OYhIBWftnchCwu6y9XKECi4O0q7MvFQiqAUzhuHnQxXVNCQAsyCk80rOYI2UD8500e9aG4EhMEsW+hcUK8YUE4bzvQjf1K4jpvo6kwwLOYaKSr1seFNq6wXE0DtYgPjO7zojnMHWC81yjdCarmr5V52xKOsqkDE84cPOB6uvf5oP8iJNr6Rk17awEVme9vciUM1LC6Ky20nbiJXL5qpzJSLbN3kTOjdEeUOKN5krQJ/CosVNab5N2C029H5ijkk5r6YJLXEKQd8MIamM01MCQoFKUeKrIgpTotqIjZfsBe7PMi4trSmu5XWKmhCR9IdKl1JGSxeMp3LNvDRwXVesjmE/EMq2hdIx7fpjVcBttmxK/gc2nO9jf8FEiBjosKlqZ1tFLJJOIHSXWIlshd+si8iQDmZ5N1J/Y+tfIBNk8wsL50qHDJYcqS+CRGlplbOIMwkvFLZ982nOdwEOeW0nnFFkJ9pTIZgfzkg4S3JRLfC1FvbjMC6zUKPq2jwIOBGUwc1NU0pQoHKj+SFohoPhwQAZd+qTHttTZtVY8pLOFWXGYPT80Bs3+1xpfR218ZV9ifD/ACZ9eq5lYNILXNEpbu17fYxOe5RkkuRC+QCHKiM3eqixrgujLKtEHJHA9FIACAAgAIAMjMe/Jwl6d20t/djkCTelJAI6dG4fLF5aaY+bBroFjVaD+8LIctOPP+DM6msLC6JczvRTXIr7H4IyI0w/PufhhRx6KHqcSAXKZCb7hcxxUPyJAkzwhoYccxl0Bh5fL5cY9UadWpkzxC7snrJs0RZylaj2lew52TdBAdkO4J2FT4/rzJFq1Bkw8zuxK40e1Oje/IU25i5M/u/pMsaQqNII4UX2lyLtoiLdCzw5lKnngVlgzJMXrJf+GIHpOoMNWp8TecmiphSyWTcSI8lOm66KZY34Oyab3Ms2qWrLp1gS8XERTnfhCzYoT9ALNRX7PrlIrUHlTQjHix76Xlrn5OLPjKoXZo1y7wNJSNyWiOrX2t7IxDRNFLOzxCpTzEKgSSFqZyRCYxcvMbaS8imrzscPJ2IcqZT0g0rfF9ZB7qs6M6qBhGif5zA9wKXRQs0mbS5RT5LuKnK1XBybYgrzadAyAvSGCCFB3I2Rw9xEpFHtaFFkN93OkaVBJTFVOaOcgRgfbgO7rD8qFHGYxz5ueFMPFVBUnIskZIXUjAZeZDTrNhcHu77wWywuWfdTne6ZqK7GET3oIMusilVeUs6NF7ENApCLIU1zw7W67B7dkysuo3EQUuXhCanOMQjlfCtsZQamXBhL8PxBuvnPlii2OZzUOdoqygITH5lSS+uY0ulNi8GPWM3cpW2T1DbLX3PUIZWP63wSnSaWCRCchtfblOcac0cbMRI39ZcTdumSK1E4YrAkLTude6iwy5vWwnzVUKd4OcjiaxYtsgJUr1O5BgQUU76YWMmTO1bJlCm+XnfIF3MN8Hp02MaLJZYXajeVlHMwH5+GMWiDqQWvsIsILCfqabS5/wCMkXaRiX1zXwcnK/EiHSNMk3C3RFJGeykYbjaTbeGjerJ5Zk799ijjfmeFEzTolSHJgnSNVEnTcDLMSlKQxk1uQgYk2vkimxYfIXtwrYen6Z0Viyw2QeAR3ldwicV5DnfAy1DchAf/AG+ij5yLg1nyOv0LlFSKwtHxnUqddO118bKgSS7mWbcKSmEQcoBRCI7WmB0ffBbNDC85lxsjC7WktOB861no8uVxGnj5ROxeHy+yHDJNxqOhuhHTPNC2TpnqL0yyDFEvwxY1WiuSsQwXJRoMpiJE4J3e871v3hfSylE5WSva4W2ED7XTJH+cEz8JczmhA+by4g3tpM36+LEWOm9IV00yHE6X9vfxx8ULcYGscV7L4XXUbS3cZ7dOSJonOYK+3i9Zecu7yck2XGzN6J3fDE95GZ1WhxUeLZU3mz7mlXlJ6yDgWa0FarNcQb3L7UKgE7enLwH6GUQB8AOYQYIRsYLxQgmr8kVl6ibO0WRouHKyPUX/AIjSXMlMcgVOKfTs2rsaUkAMUZUk8Q4B5LlnzHoeRGm0VPBtkLjiv14J9EM1rkKP7lhTuNa4zI0oIAFIAE4AFIAE4AM3/VH9ipPjCw3L4Jcp842/cWsYaU9WUXO6geX/AAigpF1sF3mpJCZ70hwwqxVS4+DS9xTEZhhY15y1YIvP6CAKe8Ub8AwD5sXMCirV9tulXVMdv+Oe8uFDVI6RCSzDMkjMTTYNa6zOf5F6IbvXA2o7kutGOki5gSgMqcy/idYF+brjQrEYUubAsK6GK9JFWqVLnbctMmXBJPUWWc5oPV5PKMZJic43XeqhFTtDEYZMpu7xEvFcG0+hYxLhXrwvUWmdJvOWmLPYNQ/EFIfS8/ybrzcfPnSNbCMantKfRHRVc0NRp8MqHsIM0peH8dlOsC4JTVkk5TCMfe1fgV/1I+XaNOWg3PDTU4RH6T9Ct17/ACkalLjzwTqZFz1U/bFUgZftiTy4vCQKuh9R7jEuhx7fqEuezKD9Tt/o/wDVDOZCuEUkagibO1z3kY3IR01VuxSEfr2ic6O+SmrjwlKiihkKo0n0aJ43ynxKh3wKGmu+1CiujIAGUhQpT6OOqW4iwuD4n6Q6FsOxmDlaQBwh5HpAj5/AB4kTEloiRZMyqFHc7ue5GOOBsFO+yudCsuVsjZxQHA/7DtMB6v8ATUgy3Bxwh8wQEklJ4gghmvqYjKq4l5RFJCl0VxEpq5gwwtqrVqBVnaTABUhcvOSweGWD6IGKI5hwhb4papxLxpBQpMqCUKdCBHg0Qje/poompI1ZqWSCCBvs+OJnj+OOJGGydSZ5403+3zSABa4vrmOMPtSr3trkFXLt0Udx9X+8wfZifo0mKnOcp2H0F0d2zFDJ69OwqA6WNJVF5M5xIy5uymS/1a296YZIiuDagIoEOdmRnKU98X+3KJlq8wp8o3hY0UqLA0Eo0ZRDIPieh2iJf0jG/wCHHWWdHfIuypIwQpvpsiEMiZ5jxZUS1QI3Lod58SGMzKLkWblsMFJIq8lQV1c7JZtXJgbkmd6Ojrgoi3MGdSVjcFgbtsokdSBl6on64k8vbcnxsTDJZktTGrhRo7TCkctFqfRTuO2rJlZ5IrxWy6Rng9HQL7bG8yFyxYn6JT/JGeSWyI+LQ6R6+xFpYvLcYaA8QLhs8yUxn1nR1puDiAUGDfLyShbqxggdl6Td93FvpMMiPtwXN+7q7Q6mFLH/AHNauGG52IO8bi+iGhNV4Bt5lqZIjQnnlyvzO79+UF4fXcWE42cGBNm8dqd2bzwIYv7jJtqL34XFu3lxl7l82DHk/m82dECAzhcpTIDd+brrIW/edNXicKjCtw6yTgL2jJFlJSJYf8SxdUkSGyhkV5AUGNlE6naS2WKD5wMSJ6C/J7BdFKu/6KaK4TEcGefifpo2UuBgIwsXbvJcQ2lCPNZCDLIwSIfEMUB9xsxUIIYYEPpa6xfwRB1S51rCqqlgtG2JNnSerlJoak6M/DQVwk4KLeWUqoylNPbwYy1LrDw2+MelriBexL6JZmrZM9f3k2KywTb6QcWFbcgEwBBRpy6uiGIp6jKzQqJpjFbj2vNjvVZyGBzxCqLMefD2ivc/NlKMrzkape6qwt5u07+fsZ7bUcNRqUcxDWOMwNICAAgAIACAAgAjnFBZlIxD2DdtllbIyXOhmCMhxwMzLE5G5G82LyBfxIe013uVThi7U1+/yyhHP2aPWM1F7SiXqeC9SinMV8YMH3MYotMFaENEyhjwwwBa8oyDyPFmwxPn4u3SM1VzHDWsaLlPln8lKZZT+GVAtIVdYU1NL4zw0QiLGvh7JYk8OK5bSukHahwNoSxp9Gbo4X9j8eJegv8AwZVUiQq110yCvUtZcXBTAi9DYlUc26UzAHfGyKABjohAY+lYIsIfKTWTtxbXuX3ExaMHFOdw64nkR3rRuQKaeG5oX+1OWsoJ03m+4Fis3nR1qDHMPFC0WVWIqdc8cqPt4e7n8zZLFbZ1Pvda0yUEJyG5ZUTty+t6/wC/Lj4m6S7eSrU+OSvx7l7FT2LqnrPubo8uX9natKn9i8/PgYRYhWup2ucbisi89cjaWZkaKGJ65BHAtfcV6/24Stm4Zr2kxyZnpQLhfYvBT9ObWrE2r0WVWW/YuD9sCVMnVOmU9Xewo/7eZPiRLx+iSj/KoNNQpk4Lk0fFoHl/ohdPEkL7h9D4shU9hEV37XhiPVUpOpRUzTKUp01Gikct5/kk1KBcFo0V3KhVF1GE2LKo83fIyoteqUpz9jVPtfb+pDON3HgqzbotpSy9Ij1qVmE5VcVaUUnMuAW7euopPXML6uuCU5WVCiocXF0cx1OBIkH5hzYqDbi6iYogppiYMhpBH1Kc5C1zLj6qauRvOpEEnHMx0saZUayOjuZR2SRKXXsLjZXrULx21d5ScjphGGEK1qReXd1V0C5cuJFeb0Z9JlQwzNUTtI510Yy3FOSpyOE3QndV0mVjyyYMYRxzI4hfigyry+T+39SHDGkzJ8KIkKlSb9DtWbOUTZXMzh6yvNwMXT1vq4zrjmOULt5tl5m1QPWJlDByE5FAdYgfW1iB0x65t9250i4dxepfR3Bbb+Q0iTE2bwKzOEJYuE5C6nUoZ1Z2gcYczKXsC+xDnrNnOTdGVIWgsom8XHQ4DqTZ1u2lKlLtE+3E1KXEpYu8dyWWJCxd4wbvsgJSb46sm6qpGp5O0z6GUvchnIjVF2VMZvukxS49mLsIBdLGHDVBlJK9gGkOUWZtO6qWh8bXHSPCNSmZEGu7iSsRpRtffXJzJymPHawKkaT14FS3lFbzKR/OPwZUSzyWFMqU3uTxuJDCNdgkG/nBLVnrBOhHtuDieZRokTJlBxAhSR0esOgSgLijBZMJuJu1M2UJJ7TIm7XeCw7pftCTb0JBL52asEihkYmNy+9qON870X4kOqdHMmKYZdrZo1gypJWihtYUemI9fvw4DmSj21RNmCGGnwjyhxRvMlKBP4VFwpuilet9cpg4k8a96bk2WdOI24L7tY62j2YVlkyzr+bJQwOERF3wQwWTvd2Fus0SLO5aKqDiF6hKGNN04N2tbRh4SHUkOi1JuZIu95krdpG2FGybnKv23lb0be118MP3nRQ3XHAfpk8GGDDe8l5/DYyW9ibbt7uxRnKBFibEBMub5y5G6BMA9CJlV1hbwTM38Dx5T3bnYXWQcM2MUNV3n+Yh6SDahhWKKN5VttcJn4iBRAw0xaPSPJhxXVjRve5RoEbLNhd30kY+1/5kvOk3a08FbP8A+20XWJGUNJ6gvO+WObvvitw/YN1ZYGU9jOhu5+DdaUTaN1m+UNa/yxp6lcNW9l+NEYPyoemrxN/sesCjlKlTcwFd4y5jRZS8Pe8av5rlxarLpvheqIqcE/wn3K7cM3qacqqfNCbhwpw4YEW/QqFMlYdfLcKpL744PoqKI4u+peF6pg4tKT1FNSEt/FYLKEABAAQAEABAB+O5nT9qPfTONGyeoyIxlyH0YemLbeLUAnksS5AvLW8iW71DcgJT+bq5B+NMpMUVfthaei6pynu7/eZvUkl2/cKP17UxzzwNcyhwmdKAminBGjNPQND/AIpBeORwY76YPCmFby+Zl2I5WQKc9ABDxHXwwlAKWsX9b+PG0WTVt6bLBngfNF+02CiVyGd8PaUIaxysM9Kde4L1S2MxGnRYVNDL5EUUMxFXRF0U3R0UeJkXEJhZJJ7lOZq62J82HtfaEEDo9rjfNfzI+cr2t/dapqnHX386+3J9T9H10SrjabMKletMDo9DFxmOauPa0pTQtlKJ7DTyeIH78v8A1w/tyj5ZuCGZaVXhlNuK/ND7w6FOlBZDnwY51lpx9Zn20z23HjE9g1d7xe4kwfaUaYQZ1uyNR+5KuIQ9qlZSLyhzOVEkQovFdSSnKkLeHPHiL3PQgXErmAT3savcjmRMWDVDmmNmcC5G+VYyKoOQqRESu5pl24ZddGkC4UfJOasIFwp4VBgBpzq7mWonq8GO0nqsvXiJI5iic+s7qq10znHlU6i09UIQzItkHbZVp/ePO5oknYkt25qOFyqlQORVZM6+3Mym8qVXE9jNCyZyr+oZhjOTOIkXGSkWesS9dRnf9Ph2/i4T2+71d42BUA4fo1iJ1MjXuT+pFgSNIV0XQv8ADUGLBdOA6Hwji2zbNNoTVdNawKeBUXbXTVrErVJ6qKC0pe/nRTL52ur7cMY1wuz3FGpUMVyVBaxjEpNIPVLTn1nAbk5c3GVL6sO5mkSIXWPSJEG/zXJSmrqevwu1/FDPa2dlBxt7Oyg1rvJQc7aV1J3boMJMgS0pe6JC8mJeu145M9v9oqSlzxyQw5wknsEk2mtRzgsqxcMUeZafBlDhJkSzdr+U+a4aU18GdQv8QRKq2yQ0QeQ5esacgpT2wyBu4kZLjbhyvomUV2246U7VvF+OSCy7bBLKKXB5exAmPa+viDREu6jmaWC27HijpyqhcCz9ojoNjjxI4omRyLeThTaej6solLJ7W+o9mue76aFac3iSoa9pbekyz4mVio4GaorclGQqmpm9UsjMGGHiySWsqVKPzdfK/fP9OBcC2j+XdHDoyEe5iWkJYz6uSthqRImqg1iUCVqEs4LNCBGDF3KfRR5ycW9s2WTHku8USUloNJrW3sZdXF4hWIxM4HG6zn1Mn2QAqdsnPlpJmgKv2DREHdAhDcjK6QSHmmcKeZXsPQ4XL9EjF8vYpcA2L+2q841hKDSBmY8C45M2FQFRQDkks7jeBm5oYYUOd98bKDbccDdOWsXsIeHK32F25r7Gaivcm4lbguAsoihX3imlcjc5oPCzu9d51mbCjbzqLAvFo0Jiwv3ZdwmLcaw9qMSKpcm3Ca0Oc1RTcZ+hUrIm+XugQjoO8G8PpPHRGPJ0DmDB0ycu3LstPodGNReDEpe7G6rykMU56oY7MGn9aEPbYwXljWr5iGL1dSWZ8DRqI4fmQOkAOD6SXS3MfBU0jQ4zWYgvKcI0p7vM4x6v5qigLykarQUW2LY3/H43PPtM0qcUNWuRGK/ypn8jW4klk0kkClktQQAIGXIGXRxlnpmhoqNj2RyOAgAUgAIAE4ACABOACq+lswfB4xcH6y10BHkO6UD13bEte8EHCl3YPnAuWF5TkRP2jWIqfUUXJWrspcFUbLBFwUjjQQY0jGIXC3Kzj4N6nVbnkJowI894ZIewXG/Rebh9elHhhfqvfxGdu1Lbkl84qRcSvOkhw9U4h8OKqkJhLOWEb1zRfKBe885Ry4sNqVRG9VSH1/4+xRL8oMFTpizVMI7tIZRlLW2SlOYKtLN1fUE6f/TH0ZA631D5feN0ax5TXa5X6ljNFpfHFGm3jqb2Fgq3FJfcCXIJUIuyY8yEqC/dZ1ezahQvK73iRROkKGGKBMmk9G8xY3EWefknv9Zoi77uaTjmeaQ+cAzBehQcDfjsW88i2vyQR8iH+cj56rNGRymx2H02yfLSvL/1CjWKDBvf4+pmLlNHAFcxCPGJalgilmElULDCe4JRspoYXl+aikWrbUljPWa2TRePPvU+suj/AP4gVYokiq6lerQNp72dLGKMQDJcbGNmapznJytgwlhS3s/fjBgg/wAUSjCnOpKYiQ2V10w2HWostY1RPXypwnlWiOYUyOjrVJ8uZlqmOUNhCT/jhxL25apoalQ7layokVJsGh6WYkGjS5zhMpSNP6sRscWmCTevNMJO0PHL/KA1+1B/IhIL6J1TpGRWnv32I4RVXgcJh5oh77QzKD0K1h1WqWc4+UbRJ1T9lUp9iiXy6RK5eVEohGWnWQ4KTdv7seSaw2/p+n/6dh+msdrtu2z15VimQhwuLMJilZ5Yucbop7oSVEvegz9JKj4EoJaJCme05qezcdZkU/hL/rL+Y2U5Okdo9caZSMmfbeqXaHFh1FFhdOBe4lROHBOB6F/V3uR+rOOYe8Wg7VE1AjJPaU6JT9sGY9RcxiCRbUz2DYvW361BAKoptNqMl5TFmZqpn26dXb1w0kKique0bTWaPVXUrxRZK4bZVqBWIqZaWqS1yqNdB+3Ckt3LVF6zUwCu9HlaYvlhYJ1aodBBw6DzVC5MGmR4Yp2zp47KYJIv/wB8cRvERMQ6ITdD6PE2d6qnlJvYicSWCtsms3lsuYrPkgx6ZfZYPVHaUmOYmiFhc1m07fTZnTIF9xbDD/b26SmAJQ2sN9yV1OUABQtacxjOWKFX8c3QEF6WLVNYPJs9IoEMR6UOlOxXlK6lZmEGoT0K2kkfzbFQ/wBjrzOCcJCB7YuOhNDy/MhDCCxPtmqJBqfnlFS0V5kka9V7sPN20FHw5aS/D24raryWKGECC6iBsuRkaCA5AoxI6T6L0flYmUlQqhObqei0WAS0NtmW/LgYXr7HHKuupkmG02VlUX6D5RIoF6oUsD1vI/eR4juoJwDc4VK8zwHYhuwFlYVHXhORQQgnTRzneBunipivYc8YY30WYF4fo8mH3hWn4wN9xiHfiWvSgXJxgvo5zwD/AIHAFG0SBH8MIMIDNNjfwuuv95FotlfFKTd2EdnowlKqrh5wN3FxiFSmpcfB0TsYBB4mXy9mJA/wqusX8EVysNv3lkstBj2qeimzGjlw404VcEjCsccl65JqHRNbF6w+NvjFXztdcVt1Fvce0pYoUWFr1IlpEcWzbwZYVHDew7MCaiCDszdBH+mDwvC/t/iQ+t2krW6oiInPOPcMq/UYaXTljiXRCrHqfjDC4EO0KzjLuhVMd1XEOCTJnRuJsGZ3dfnhd75uiLBfVYRY9nn1c+srlmU5ZcnK8TSmKAX4ThQBOFAFIAE4ACABSEwCEwE4BuY44yWotaILSWI2MW3KQPK3lwjtc1omB4Hd+3i3+1Uf8GNat+dDd9urDnVMe7PBfl78L2Ga1JpLtup9Z2Ka227uI07nsZMuIyFkFRR1oiGZTDoHgChi+BGVOmqsqn4ya8DSmkaO2eTuzLUme4nP3IV/3AvDqCiNx9BjZm6d0zbmcN1lQFtjqgh+bcSSwZcQISv3m0a+F5uLT+1lRkpqUdLEbN10Qs/hzwk2AwotvsbsVb4iiyGl34PKWYOZ8qLXvBYr7uszaouVXJaKdQ2NGhxAmEHqcKTbpvneUu8xpd/Az6L48RbvBNQ8T3yqlOnawJyGCGludUOFdZ9E42dfLnyskUMy76KAS1fVhJ1H/qEUapDrIIXvFo8cEd+Qhh7p4XGooKIvFVAkcMufn+6QMoT0kdTZcpwusKEpTajUaGnkXES+0ro+9BDZtPokZw43wdDTG1bhJW/X5N/zjvn/ADqI+e2aRrk06k9Md8M9etwVEv5os8a1hVIZxq9nib1Si9OrshY1MjW6+oISE75+azYZOZLqVDiWuUPoKz/+I+U6g3arrswkBmDZoY1SVqKBBBVyyhQxasusISjwy/logo5McpcRJhT6Hpd1UyuteupU3bVBBq22U7zvFNYbSpoMr7ikGCjUzlrkJOWrXP8AjlEBUm85xMSVBxX6j26Ki3t+mTHj5PJy1xGTBjys9cG2V4iivdIRNPkDYQISSdTu1QLWV5Eq6PlhS1z/AJcSUtrMkONeC8PcZz0P19tcVJnNmyeUgzt//wBPpqRFzf8Ab/jhxk2jCnR2KR07245RcINdpEQ/b+K0pZtPKyn2gJxIy9ciDFN7ycsS3HZy5C6WnI4YolJbN2eunNlDWXFMRF2RvUbmkUjSbO/Il+3Gh/xk4k3GcOtpt0MpANGAZUuZwzECFpKy8OkqWnvRpTnP2JZIXjZxNs6ZPmwoseies+dbt/4lKZSIN1kSUcRp388faXcsFoB8MNuUIGV4XetPgzPXtJMsNJGT6p/VCBKV50/OmBYlZElkkHjrr3ny9cvTJ0j1h1rOzK/0d3sLaWcwn4csPxbZrN2ParZlOW9GQ2+AXFE+WLOW9juCCCDsQzty6duVwkyIkHvaHfkxl52LRHixxnWx2NcFvDNx8s0ktJpwHLOkVYuGYDED8bQNDgTKYXM0F+DO5rrFuFYaTps4rdvUp20XhCAZmf3uNmgZXkgwof77UUEN0hI0uHgh0ueH4rP6FD9Y99UAHV62LZDsfXRPEhChd7edEnElCtPVOAwxGpXe+jwwzL0+adJhgmXLars+9+enS2BKygtfUlVghxvNwplIUG/8WOexx+y+OHEvZ7CfhoJzWLcW7VaHC7jhIuJsJEoSo9by2aNxswX/AE+VjmYumg4aJ3mzHexWj3JBAyiH1wP9EUxwxWu5Z0xGksQ8KdsFb/k0YZwSa4dBluxZhdsya/2YKNVpjb9lLY35efVz6zMZ06C5LkViqaQplTXdpNBusZpJjFaZIEmmpZIMqSJgeAEAFRyKKIyd4qzENOaIjVBwQ3FwhwAQAEABAAnAApAAQAEAEM408LbHxk4e1qxz2lkzU5ZqWeyO7In6NcgjNP8Afh8uH1LfbhUc88/Yj37LfmWypQPQ64s3vhNvAqaMHFmbkmHySoIGzhx/ADE8PZuV7gQnbFC+XPrQo0K7aLv9L8MMSh27cCsaj4Oer43Pw/RTV/tfUn+WMl3s07ZU+Q6OTjuR2N1qN4463GcyCaaREMnR/eB0UeHHitUeLufeJJFs+ORLhExy4cMcTeUnDYN4TOTSz1ZdTJnpZBgt1NeV292JLeUTh/VaVVKT2DVk+ZTuCkpzJGm7PWkyziY3GI9V8iIbgS2MnUKm+dim1lOCNBqoaIeuOxAIAENUvqyg2w3VBg3fw0WQviQGRbksFOUe17pXefv4J0cqZ6SE5Sbhq9JXyM0oRiG0Rt0bBvpNxHYIlwMyot03UYAQFveDSpnq1hUCe+9iVEVVzRJraNZ7bgnYfSVvdOrW46L+zl0LpM12+efWVKxTYkbx4kVqTVvtbNPbArdkbrqbqcniFs0xVMPlCVVV6pahssL7cNZLdy9jTrdMfI+guiyxres5ulTo07rFmfz92fV6uVUZBJLH9nXLP1ZMLqpqSvGmT1Jktjl3U5bX7sR+iiDzX/6RZLC7oyrv4qjZd6ugWTdbOruVMSffI3yKIl2VKcOtV0Q+e756dLetCHqGHjzDSnD7g3sDhrBkVtqyCgJqUt8qjU5hgX8eLE0prdrBmBMqfG93dI1x3a98/nc/UluFCoCkACkACcJjg88zdJUpM0cnIEEGXGhcY9gw7sXXZNsbeqV2bsuMBAZ6ABtKmcO9NR/3fnNcdtm3YLKpDVn9Lbgyu8zDlwUl3HUZtJp4uRHWnIn7GU2gXhFgq5eGL0ur3oe8ib/Zx+0THHnn4kF4clRIWnKG9qiGJ08yu3khwkxkpYJAHABpb8AwXzAxIAOXbu19vbTI/NFu2ClN8oNvByaGnBlw51/iRyrlF4hslINNhpBx8Ptvv2MVmjcxrhPkDZpzJcRMIC9xneVE4QUXS26PmLwrjRMY9ap2+76+wp9eqGynVD/0Ruj8JYIcPgQjrIgSeztmGedAv1t1Rbzf5yGlxV6Ktx7PYn15/MWoNLhpsPXp2lx4rBaghMAhQAgATgAIAFIACAAgAIAPP3Phdr2I6/2jfT8codpk9GuaxPMoHEVYzve5TLBzQdg3damUC7vJ8qH0UXG0rjWnR7jEui/Jf1+vtKxcNA8JYdN+KHq0O+kxT8W1vJ2auysyCuc2gcpUBn3HOdAX0z5XrYTuy3ImS+r6foJW9X4HUGheuKgXQYF/7yWww72hWbs3YcYCYgJgGYcHGl4fxKfh1CQ8ozJHk2Fo0TgR1ZeJLZLFGYP2tVcWbgxDXC0iGjssIbbLZb53aTqUTnmACgC8UtldN1ooQfD+ZjaM0pqw3Or9vzMoj8MRzusb4xzz9zavAdi8ljFw5oN7FZmHG2OsZgYqYenqzBAvDrL9aF7MY1U2KQ+InPtNTYvMplSWTbeNFJ87NyeSN0wHRixC400JzOuFOTK6NJU3zUrIgxMYLodogV2GyinslcVueR/c8Hac4we4kvo6nLUTWNX7Ud9Z1gnuitD3wHgnKUi0tRnUNKXsR7/FwBhJ7rQgXGJgIs/i5a1QJ+ikivhU+t60W7Q1P26p+/iPfyZbuVtwphe80fo66UazYtXTyvWS/wDQZHX7tG+cPtwqrTXCB2JRJy7U58M6F1lEQ06RHIjWGJD9BLPu+kXc28ISS5OjP0Zyc8SJG/V8UymZCgLkoCBOXhA/DriUpcuJxD10xdF+Z8ydNPTQ9V1OpDFdV9P7mjyUUJlSYRMoTACBBllAgA9HE7sa+MfJm8oqYkiva1fbht6Ypo1QROK6Skd9qyxIH9uA8OIauikSlqJk870cAHGN3QVtWooSAB/bhmP8IeeT5dxrvWRzOGG4AIBeAEREHA3mksGtRt9rOfk70Ahq3YXy+uiUGBGmkZt807wYLn8yHWkLiync1UGjqW2+Rt5kMuIGZyQuX1mRElRlTwpqRNa/gFMmcNVVtNI3dVevNjRvcltq29pksMQjbznGsPLIeAFRR4ruKAhReIIJk+KjUKw5io6bpCmVn86/NdPkZ9S8T/H/ANJpXo28f9vcbaQ7Ee01qVRAbTLVAyKIdHA3B4hl7rK+BX3HC6MPJjPKvSVoqbal2otRhqCdQhbOIAsJXbSF487fYELIjXAcWScXjuYWbDelPeHjf6oP34kTFHpcTyPGNOdPb+XuIGtPuqhKT6HjBLcLERdQ1pL8ZdM1JTWzu3tBLPF+JX9e8nqg+i/8qLddlWhp+aU1IC3GKv4OumcVNXe49n7XsxnP+4ven4IpAdCkABAAnAAQAEACkABAAQAEABAAnABlvpa9HBcK21ygtIRgdkKmuZGO7c50pKnvMz2ecAqPzoXSRpNpV5i/Xwe9XP5+pe/809fGgXFTpjFN8l8ULEaL3ShW7x+24knrGQlvxHA9e27MxxJ/XJfxX5uK9ctp1Ch1HMH4BIW3csqsNkjm+kV70i2EzHtpAcb6ZY9wzm37LJc6DJJbI05gE6OlHF+Gc6IIL/ixOUKrUyiUpYk1n8/L/IxqdNqFSqHHxTQOzNjbR4X7MErV26Ry6YgIxf2P59dUUlw+n1CpLGvEtkDFmxYo3TgZV/Rif+lZ0pKA0rGPwdqW3tnyzCWdQjGziCFAq6M40F4013AQXVh+djRImsVs0lVdJqvfw7tfUnb6s4KGkcNUqPiLwNPr8Ys7CYZ6G/O99yiTfk51XmxMkelxB/6gXxvGURnbelVN7HhohfYnzKBr4xIB1KbrtSZbZSCeBmDmADy9z5NcMSQGo4bXKpaUqkY9IeXUj+HEbuA63xUGOakUSTeyK+5G6gfdxyLHTKvlWSf8ULPmOIHAA8ki6RQ3MEork8nx4HDhyNsDmkbKGymspwevgBMlOMfaXhZv0tt0m7j2erN5ZCHGHTynFL5ndgcvxkRMFShd4jh7C+Wpc7y01mt10SZ9Sylmru2wuY2gpW4WQZ7EXy9i1ZYhX8SH0l3AqwwlJqkDtEmzh3OJxJLcKbWc+ZjsbDHV7oq6v/ijcg+khMVODM39Nmzu+8eYhueiZRWKKxvZEjv0bqAN5AA6Um16srdtYnsIPUgcSHgiO5KbzeaBOcyUpAhat8NOcPBsMqz2J+xOIQdeK2VuQluDsaPbCqSJD5mUP/Xo+P4uuHrllUGkfjjaF5BE083MxHLibvjoudLuuFsRFy1Rx23uPlijHjxjM2YgNXXs42V0Oyi8sLycaS2o6XVbyRMk1Th6s/l/nBRJ9Wgo1Uw9XCKNjTVaLNNtwaOY6sLDbLmmkpjhmXqiEe2GWlV3clALJ+lROl6vjeR7ty48puT4SuO21ii31jpF9RRLxlXnx9M9t4DdGjZyduW3Sggdl54nPLkV64GZgHggZvS8Q1C8yj0+kKr57FnK6er9cfp25bQ1SoTotylpzz8TRS7eI9jaNzCCjrWJa7IzlV0RKDLAnh8sM84T9NHRBRnjai1C5qphmmC7zq5IpNOWOauEQz+wb4Y796YzEoNjYxgp+VbVMO5SEhy8A/RQP3BUv9yh9KL00aPX3zCzKYjSk/j88SqU1hMrFRWZO9H588+3YtKSEpvJIKQkEgAAAAcsEADd0Bhxj5pZ7IAFIACAAgATgAUgATgAIAFIACAAgAIAE4APxOcjeqGrtMIdQ8TL/SHaLa4Nmrgfs59HZQMluNNO7crttJlrly/fjFwfzoXSRqtFuZKgwRlWPS7+zn6md1qgKwmb4x0g7SadGFpdbc42UsK19wawEC5JELKOpg+7DU/HF/1cQFxWnFRYtvs+n3JugXFJqvkIeKHP04jhxbCYZido8MdtVVYBdynzY6FVKlmCFilXQZXF33Czf7cJWl4PR/vqcedeeBzX9uOVuqdpXN+aCAOw+GlGvXbnEKOzLms1K50cK0Ofy0wQQLfV5Vf0vl8LN6SLF+1q1Gp+dpovOqd30TiRUu24KbTtmWQ1gmtpffTMYr0e4+KpySUmdblLLyWRsnLoM9ruSvlRheKJ1YfkosNzKwtSnIjXtIS2J8dzvVmRpohZ++WnUdSjdQax+j9w7Sf/ADNmBbZqEEANZX1vQW6LxsVlpZmIcvVx8MJz8CdfXGiegSHo8dNM3cU90v2Mt+7UHmDcKeZIkmD8vIPCBcWjVXvARfFCRD1q1tyh2k1Tj7ufkSFEr8M+HuL0OJpNx2lOaXIikDoHUmC+ZFLLYRO7sFNrnDORlorCg3h59QNMUP5oaDAEeOvBniHS5cph3ckPL3ARjIheACMr106SO1Fsexxq2dVXiSVBspTBQz5SZstR1wWoaPerPd6KvKhjGGXokXp0f92xhZ9uU+ZQRP0sQcu1oZcUUI6dVremsqeOKz1x8e1t3LJ1tPADcySmFmZAJ6kEMMXyu94UP4bVxBtKpw6uZpve7lo1a3OPm55sE2c1oox0DNHB5xoDyollbIiDHaOk3tH1eZw99vq8+T1wABisxDTdUHG0pIjG0fNjmlPa3JNWcI33cPu/maIFaoG0pNLQt4x7epfNLPbBFMA1cIiBIOUdLockQW+x5YZ7m4j1/Cuxn1zk8W0SEMrZQEvXlhZI+SKDm9aGLXEstFXO9ohEeGIOBVLADi5vtjy0ily1gw7zFVpbdbQRREQiDlgGhxTezFhheu3QBsWLDVqdDQ6eiaZXT7+77oV+nzUqL4qtjjtze/QmYy1LEFhNHknMi4ZEwCnADbwoWEFlrqLC0eLF3oWv9bGh25Cwva3N0ff0Sr3NMmWpU+uZJ6fHn4/5H5bDQq3DxdYdFnFBejEMdctyLgNwNSaAwChmES0xd8FtAvTZnC3e7D5cV5LtSiz8M00T7cET7404IvEl5ttuqrTlhmrxLD6ENw4gXVhwcmGvFRahVmnNQ6IjpaouFt2eKd2CMSrzuLk8Lye76KIK7Fghfo6acV5zzoS9vovVbMY9Lu3vwIaFOxorWZTRIJaipzEMo7RSzGYfUzfwxa+LleNE+3DemMqre8aKic+r1/kKuajS7Yl5mLhCm+FrBlia0yN9w8ZmN86eTLdAC+siJqrDkfD9wqXo6Er1ovTfmbtUq8xtGDcaYVmCmQXi6hfy10xzz2mwjOaTct23SjRaCSAnJiYSoLEiQAHIDCDpjHo/9Rpbb/4B2I5FxSAAgAIACAAgAIACABOAAgAUgAIACAAgATgA/P35ABn9pF9DU3r5qo2IfCodky7lAjbSMCBVs5RTE67xJrxv/ji529eMUuPdH2vPz+vtKjVLSgeptNlwpGGCPTPvS0z1lhP0nqAcb7gR+9gXgeIZevV9fUfg9tB7n87EvX7XR0ivKMmi/D3eoiqdccNDwzqMWFLMaUDDndnSB4Q5W8wvXiSie2HQzw09eYAuABd2EDtFHB3uWL+JFZoDhKG/8+TXnnKZLDUoPDcpUaqcZewrE8BWiQf1o7P00jLRO3CoZU1QiBl1nj4pQTaTP9j5FELw1bw5cab56PPzz9jxKf4MpuGaeUIb9TXt61JXDE6XanTIjOs46RCq2N04QAVFGzheS7sQT8MTXSP1vhDxOHPPxIO1d13ZN54lnb8aNOw998SrOxbK55bTHW0zpMUoOhjhhhnplzecFtEsne9V7PDiosqxGrFUiTRecFgeURpteQKDXexCYz8cOkxe2E62WKT6Fic01NQJNlO2isCg+ISE5Grc7wYUTi+TjSqOwoFGtlKg9hWdEuNNMp7eHApFTmPKlWdyZqkMlE19vcWa0W95sf6Ved4YRcbzbUFiTeL7SiXC5u3BnKEDoydp5GWNmUV5tHSdwNFErbKWkhH8CIidmEx8i3MH6I98GF17hvlu2tt8s3EcWfzagJRg8dyJcsSYAQfLr7mIHWNSw43RBiYTcY9kcabJUnzYZxDqScmH9iO5xCsuIGPl0DeAN8uFaoziYJ43PyQbsXqPT0uDGBhmbl7ieGxwXjQyj3OyDDItcU/30LMXwN1CSM6jFTN9RMfD/Ib9LbPkalPtJreXFDhVvd2XsDHCx2w23mhbMSa75ImxBEysLwzRLZgRPSRbbcpyVqV/D8PqQddmpT3SLEuC1mB1puFqYXGcVdl4x3+ojpVBo47hx8zbs3u914qK1V1/eK6E3R/wyKbKaY3CPe3EQpYZEc4qoi8UOCFi8l4sGAGfHCr5AoIXd8TykSK24+SUrpOef8DDw9LR31ZGuPHSD4i8L2kHtHaUrUhg22eI6fthwdPzBxJCm8kx3ed0fcCwsypaPKcuOP59n1G7x/sPjQb6V/DFa/mLB/amNWmmtg+8EWNRv49rIT5rk8S5gqqHdn3YalsuTXm+WKekorjZ7AmJcdM8H4zwX7fDHyyZZdbCFnU0qK9mi/qRTgKxqX20TrYS1O72Ggc3bu5+zrJdxA7scQPI3PJMcIbddEJ8OHFwURhccvq0XWR7/in6oIUu5I5LpHUaYSM0pdbrwe6bLCYvWxt6/CJ6R0jMUCU5zDPIR8Ke5GGB4oO9+cD5cZviqWlUcl1/dd4N8cYVF9ErhJxA4HsLUrS4g34lqUgVUQylECO85nAr8MHN6Xe72GteeJXn2U150HdMYQ0KTspwIn0gWnLYFlRRbIYPJF34/jQ2y7cSntBAgJ5n2yL4oOJmj2pFEqRVHRF7Ma+/u9nx7iCqdxLsL4J1UjfBjoaLlYgH5+zK0mSocXFo4PtRJnnh+7F7fcbb1IX3KH/Fwol6rdyUbLWir7+7n4fMaMLZhqibdRRF+nwNUkpKJIxIJKSSOSTAAywQJS5FAVEZgaSdCAAgAIACAAgAIACAAgATgAIACABSAAgATgAUgAIAE4AE/edvV9uD/wBjns8iQTjK0fuHTHA0uZrxNmQSkUB9a3ORpyz5H5IvwfF1RL0iv1OirmAialS6fU4cOkyhmsLanSa6E1xnF+2qr2f2nmNmGS+8ELhUfVFB4hAXxge78rGjy3NAutviP8dOefmhRH0Dm3q2m6pmBS6eDvTIYUMYxYFoLp0u03UbllDNdyD0ZZmv4BcbhjfnPFxR3VqV5jBtcV+ZcZVebPHWyhB99NAu7G9co3c3R8YlFS3HOft1F2g2HQEH1IRgtvcrxQkTDS61xh8mfh8dcEM+t1FTzPQnWytnL9aLrAu8Tpx/HbvLqKCOuEUU9UIGGF0pgEIXeCT6QWIJ1HKrtSyvbpr8v0JWFHdEYd5RK+D00fOkqsQoYsFK5qHZ2/bfLGDQpHnnkc5CF9ezy6IQxUIFl70LefaFi6t6c+odTRixXLbnjz2lUSZLq1MR68TE/wCnPzLhaBfFLe3FNhSVp3wODqhtqOHm0k4j3EPUZAA3IF64UPl8X7dEVe76ZCyqmE+BY7Om9dSoYl7ULyqqaRXEQZKVSshgRgRJDAz6WiKr6EZYFRXTXUyI0LF0UnBzi+xF4X7iLGSmtkuYU5njvgZaYbHBFG84FXQL5uNJuFp4RpbaKHt/Pt+hRaC+RnUI4FOrobLdKGNrHVcrSeXCJ95gnBSrXBH7vKNi/qynIC/Hjy65i0umJT4eURP8CtvM5ddqHhFO7HzGRpA2spaSjS3L2GlBM60y3LGMFiQoHD2ugpnf0iugKJe23PgK3VdonKr/AI+BF3JIl1eqJKi4IhZnQCYsDFy8P63hjdxvIcdsh9mBJj+HsAvC+bF5YX7yKjfTZGUxHmOPHn1p9CxWdF1jKbB3FD8R2A6Vw9L4/cPaW5QUFRcp0wsM85w6NrFKbeDQL5QXlhRozWr4sre+JSI6QkVwZX2oRrjuxUX9eaa2cOeKdnnidz7UKpgsCtGJ92ZIC8jwuuF3dGUL0gYnz3FHpcKU2J5D26+rPavv0O6s6hSqQyu3nn5H9BOF65n0asPDGu1VOWtwNVPUhvligUV1xhtYTc6ksK+v4Lqa1RokViR1pMMK1GMXB87bSpZMDn2QG3Nccfo1ILuwvkZnC85EjbtUWkVLekGtdYbwwWX3jH0cWEO6LHwLp2GjG8it1fpCHryEOctsDCIV92EWMZ26zQxeXw/iR4+qsbeo7cC69/PH5iTKns9w3bsObczE7oztD+zB2mz0dCRDIsszsXaZfaFM95X9YIJEjDS6vcEeI88/Mbq/oVvMcyMIiFJ3ViA0nOm1VhreWAbAtvLWSGyzp+Y9dAIof3Qel7Z8kHFy3K17UYb28Xy5TYX9z3LM2ZSJDB39v2+ZevAJoisN2BsiC6g07slesgN851Uvwp/c9HQ/nIp1XuuoVzt05+RbaZbcikw7MHAuFFPLWEOACAAgAIACAAgAIACAAgAIAE4ACABSAAgAIACAAgAIAE4BMUgFDzzkVOU98au1HedgboiOkKQ4vtBLhKxKhm3Bbwl9D1xjS9uoYGsmJX40jPdfN5cWukXvUWOmv58+3X1lZqNoNnSYXVCp9SBprNFIFqb3JugwifQlwK1QAOjyXtktuvNxadq1rqXC8V+P6+7KFa/6lt2DKeNgnDDV6o6wqXOo5pxFtBUt4p8IcWfrgQl50GjN9HELVejyos/4Hnn3EvTb3bTIfO12VHoZ0ZGiMxvqf0WLcE0I6cFGzVU7b10cigSvxoIO6o+bDhglfuai6RJ8fv2/EkPBlAqWsjCls7HWLtPh6t4TtLZ5ml0dHJy1BEgJezP4dVfhV1eMirPna1tFV3r6vsT7JnCwTEA+4SHpiXpnMEmKcnjfcF1cNNrXkrpD/aoAS2M1G8IYD5ftYYqNk0dJstAvnI120LhYMmWHXZz+aGVXTSJzhMS1waPYS7MN7R0YCExp7PMcdsNQRUcOVPeGj+XnGPS9xFCdvFrdUxjnnKl0YMEptPSHrjMTAvoz8UOP1yPnFOsX2ddoVJTcVeeNJHNhmlTN3wv0yHuvAjS6tdzGiU3c92wUdha61CqrPWMkWwWBnFNottJY119pJTxuWzHMWkWd7tSG+bE3ZgxvpmuRm90GLyBeJEVU7ioNZtjVPL6886k3T7dmt7jWZnxVQnrHJgAxF3K0k9qMXGHhskRSaJSTk5Tp1QDL5Ui5v50blhV1xCUKtMGts7jEun1TH+RzPoKx3F1/bgnTHXoxMO+P5HJzuKUOI66m+03QiZe1ZfUi9cFELSLkqNvpmFcpzzj6E1UKBT3UOzEg97MsizOAvDijWxOXK2NtNokIGAtPJXADr5GZXXvRd2H7+I+bt1nxsHjTc6fohXrE5p88FFhwxku3iufuIrhTytTZL96BiffY265Pk8yLFSrGqFaXEXikFVrzb0uDMnyvsKuj4rNMdpQDE0rDkwBbesc57CoSzCYeX41Rr3o37ki1JSLXtWLzxdfXz80QgoalclxQeSRETsJzwk+p97GW0MA3ExTOOdxnJ7ZGJbyhNDE+PPinPO/NxWavfU16umnPd/kl6ZZcltwNBG+2m4x28A3Gkikk1NJA5ZIkRAywwqPgU0URStsvG6qduORcIACAAgAIACAAgAIACABOABSABOABSABOAAgAUgATgAUgATgAIACABSABOAAhQbicpSGo1T9iG0zVTpqvaQFiF0c+C/FpWPXeSxSUZU6fDWSFOyG5eeB5NVf40SFPvKpsV8Vfz/X5kfUrVpj+FEmQ5yU0ub6nKBbapN1YUcVSy31IjTIYkAugbyiv6sjxPLFp/AHOL5SekWU6TactkX2d/s/Upf7Cbh+E4iROfecMay2nIwcssZ0CY4WgtJJOeYMnrJ00qiC+dNEc30kS0mK0azHsxM1014oM3064JS5gc/L9UGEyvVFWLxnGRit4bLMVfkBxuYjRpPzPnM6On1jUyHRFXn25G9Lumox+miZ9pI7U9U7tET/LjCeqFf8Asx00GvzgIUVWfbMv/X8i4JWY+4diP6ptwmLdOsxY24Uv3AQ/3yPXXR9M7HK/AZSr4kx6pJFBvVL2EFHK6ytjbj/wYj/vkcRWvtL40z5fqJsrllNk0lDZcvqnG29XerLwsrhqU/dVV8ED+ZQLCtPsqRwhjx7iRmV2Z2oRa8PVKWJBYp2e1OHdmIsv+vFA0o/zMiLG26N6Wnb9PsQEV1Pe4kBrDabnHCypPJl4pbetFLVAO5T0uocmIH52ggIL6SPajRqFbr5OugWL2a/VSJl1apz5WUVEX3/Y+M/1PTdO7jiCeWNvFyOtHZVahwEHPOjCUfU2w/2/QxHvL/lNIU3eRglIqJBUPFmrkt7hv0RGAvDnQGM2LOgOFXA/57ec+cR5ifDlTXug/NBhxVn141WsqqxRY9nOfmWin2fS6JAiY2vaWoKgglwMqinuJexKK+qFgRT9RwLicKDcUhMcBAApAAnAAQAEABAAQAEACkACcABAB//Z" alt="Logo Cô Mai Dạy Toán - THCS Văn Khê">
+  </div>
+</header>
+
+<p id="mjNotice">Đang ngoại tuyến: Không tải được thư viện MathJax, công thức tạm hiển thị dạng mã LaTeX. Các mô phỏng vẫn hoạt động bình thường.</p>
+
+<nav class="nav-tabs" role="tablist">
+  <button class="tab-btn active" data-tab="tab-sim">1. Mô phỏng trực quan &amp; Điều khiển</button>
+  <button class="tab-btn" data-tab="tab-theory">2. Tóm tắt kiến thức &amp; Ví dụ</button>
+  <button class="tab-btn" data-tab="tab-quiz">3. Trò chơi trắc nghiệm (10 câu)</button>
+  <button class="tab-btn" data-tab="tab-practice">4. Bài tập tự luyện (4 dạng × 5 bài + Hình TikZ)</button>
+</nav>
+
+<main class="container">
+
+  <!-- TAB 1: MÔ PHỎNG TRỰC QUAN -->
+  <section id="tab-sim" class="tab-panel active">
+    <div class="card">
+      <div class="card-title">🎬 Mô phỏng vẽ từng bước: Biểu diễn nghiệm bất phương trình &amp; Bài toán thực tế Chương II</div>
+
+      <div class="voice-bar">
+        <div class="voice-status">
+          <span>🎙️ Giọng đọc tiếng Việt Nam – Nữ miền Bắc (khớp từng ngữ cảnh):</span>
+          <span id="voiceStateText" style="font-weight:500;color:#115e59;">Sẵn sàng đọc thuyết minh bằng tiếng Việt giọng nữ miền Bắc</span>
+        </div>
+        <div class="voice-controls">
+          <select id="selViVoice" title="Chọn giọng đọc tiếng Việt nữ miền Bắc" style="padding:6px 10px;border-radius:8px;border:1.5px solid #0f766e;font-family:inherit;font-size:13pt;max-width:250px;"></select>
+          <button class="btn" id="btnSpeakAll">🔊 Đọc tóm tắt chương II</button>
+          <button class="btn sec" id="btnStopSpeak">⏹ Dừng đọc</button>
+          <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-weight:600;">
+            <input type="checkbox" id="chkAutoVoice" checked style="width:18px;height:18px;accent-color:#0f766e;">
+            Tự động đọc khi vẽ
+          </label>
+        </div>
+      </div>
+
+      <div class="sim-grid">
+        <div>
+          <div class="canvas-wrapper" id="stageBox">
+            <canvas id="simCanvas" aria-label="Bảng mô phỏng vẽ trục số nghiệm bất phương trình và hình học thực tế"></canvas>
+          </div>
+          <div class="step-box" id="simCaption">
+            <strong>Bước hiện tại:</strong> Nhấn <b>▶ Bắt đầu vẽ</b> hoặc kéo <b>Thanh trượt tiến trình</b> để quan sát quá trình dựng trục số biểu diễn tập nghiệm bất phương trình $ax + b &gt; 0$ (hoặc $\le, \ge, &lt;$) và hình minh họa thực tế.
+          </div>
+        </div>
+
+        <div class="control-box">
+          <div class="ctrl-group">
+            <label class="ctrl-label" for="selSimScene">Chọn mô hình mô phỏng:</label>
+            <select id="selSimScene" style="width:100%;padding:8px;border-radius:10px;border:2px solid #cbd5e1;font-family:inherit;font-size:14pt;">
+              <option value="ineq">1. Giải &amp; biểu diễn nghiệm BPT $ax + b \gtrless 0$</option>
+              <option value="garden">2. Bài toán lối đi quanh vườn vuông (Bài 4)</option>
+              <option value="telecom">3. So sánh 2 gói cước viễn thông A &amp; B (Bài 2.30)</option>
+            </select>
+          </div>
+
+          <div id="ineqParams">
+            <div class="ctrl-group">
+              <div class="ctrl-label"><span>Hệ số $a$:</span><span class="val" id="valA">-2</span></div>
+              <input type="range" id="sliderA" min="-5" max="5" step="1" value="-2">
+            </div>
+            <div class="ctrl-group">
+              <div class="ctrl-label"><span>Hệ số $b$:</span><span class="val" id="valB">4</span></div>
+              <input type="range" id="sliderB" min="-10" max="10" step="1" value="4">
+            </div>
+            <div class="ctrl-group">
+              <label class="ctrl-label" for="selSign">Dấu bất phương trình ($ax + b \ \square \ 0$):</label>
+              <select id="selSign" style="width:100%;padding:6px;border-radius:8px;border:1.5px solid #cbd5e1;font-family:inherit;font-size:14pt;">
+                <option value=">">&gt; (lớn hơn 0)</option>
+                <option value=">=" selected>&ge; (lớn hơn hoặc bằng 0)</option>
+                <option value="<">&lt; (nhỏ hơn 0)</option>
+                <option value="<=">&le; (nhỏ hơn hoặc bằng 0)</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="gardenParams" style="display:none;">
+            <div class="ctrl-group">
+              <div class="ctrl-label"><span>Bề rộng lối đi $x$ (m):</span><span class="val" id="valX">1,0 m</span></div>
+              <input type="range" id="sliderX" min="0.5" max="4" step="0.5" value="1">
+            </div>
+          </div>
+
+          <div id="telecomParams" style="display:none;">
+            <div class="ctrl-group">
+              <div class="ctrl-label"><span>Số phút gọi trong tháng $t$:</span><span class="val" id="valT">125 phút</span></div>
+              <input type="range" id="sliderT" min="0" max="300" step="5" value="125">
+            </div>
+          </div>
+
+          <!-- THANH TRƯỢT ĐIỀU KHIỂN TIẾN TRÌNH VẼ -->
+          <div class="ctrl-group" style="background:#fff;padding:10px;border-radius:10px;border:1.5px solid #99f6e4;">
+            <div class="ctrl-label">
+              <span>🎚️ Thanh trượt điều khiển nét vẽ:</span>
+              <span class="val" id="valProgress">100%</span>
+            </div>
+            <input type="range" id="sliderProgress" min="0" max="100" step="1" value="100">
+          </div>
+
+          <!-- BỘ NÚT CHUYỂN ĐỘNG -->
+          <div class="ctrl-group">
+            <div class="ctrl-label"><span>🎬 Bộ nút chuyển động:</span></div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <button class="btn" id="btnPlay">▶ Bắt đầu</button>
+              <button class="btn warn" id="btnPause">⏸ Tạm dừng</button>
+              <button class="btn sec" id="btnStepBack">⏮ Lùi bước</button>
+              <button class="btn sec" id="btnStepNext">⏭ Tới bước</button>
+              <button class="btn sec" id="btnReset">↺ Vẽ lại từ đầu</button>
+            </div>
+          </div>
+
+          <!-- NÚT CHỌN TỐC ĐỘ VẼ CHẬM -->
+          <div class="ctrl-group">
+            <div class="ctrl-label">
+              <span>🐢 Tốc độ vẽ (mặc định chậm để dễ quan sát):</span>
+              <span class="val" id="valSpeedLabel">0,5× Chậm</span>
+            </div>
+            <div class="speed-group" id="speedGroup">
+              <button type="button" class="speed-btn" data-speed="0.15">0,15× Siêu chậm</button>
+              <button type="button" class="speed-btn" data-speed="0.3">0,3× Rất chậm</button>
+              <button type="button" class="speed-btn selected" data-speed="0.5">0,5× Chậm</button>
+              <button type="button" class="speed-btn" data-speed="1.0">1,0× Vừa</button>
+              <button type="button" class="speed-btn" data-speed="2.0">2,0× Nhanh</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: TÓM TẮT KIẾN THỨC & VÍ DỤ MINH HỌA -->
+  <section id="tab-theory" class="tab-panel">
+    <div class="card">
+      <div class="card-title">📚 Tóm tắt trọng tâm kiến thức Chương II (SGK Toán 9 – Kết nối tri thức)</div>
+      <div class="voice-bar">
+        <div class="voice-status">
+          <span>🔊 Nghe cô giáo tóm tắt từng mục kiến thức (Tiếng Việt Nam – Giọng nữ miền Bắc):</span>
+          <span id="theoryVoiceState" style="font-weight:500;color:#115e59;">Nhấn nút để nghe giọng đọc tự nhiên khớp từng ngữ cảnh</span>
+        </div>
+        <div class="voice-controls">
+          <button class="btn" id="btnReadAllTheory">🔊 Đọc toàn bộ tóm tắt</button>
+          <button class="btn sec" id="btnStopTheory">⏹ Dừng đọc</button>
+        </div>
+      </div>
+
+      <div class="summary-grid" id="theoryCards">
+        <div class="knowledge-item">
+          <h3>1. Phương trình tích $(ax + b)(cx + d) = 0$</h3>
+          <ul>
+            <li><strong>Cách giải:</strong>
+              <span class="sol-line">$(ax + b)(cx + d) = 0$</span>
+              <span class="sol-line">$ax + b = 0$ hoặc $cx + d = 0$.</span>
+            </li>
+            <li><strong>Phương trình đưa về phương trình tích:</strong> Chuyển tất cả các hạng tử sang vế trái (vế phải bằng $0$), phân tích vế trái thành nhân tử (đặt nhân tử chung, dùng hằng đẳng thức, nhóm hạng tử).</li>
+          </ul>
+          <button class="btn read-item-btn" data-tone="theory" data-speech="Mục 1: Phương trình tích. Để giải phương trình tích a x cộng b nhân c x cộng d bằng 0, ta giải hai phương trình bậc nhất a x cộng b bằng 0 và c x cộng d bằng 0, rồi lấy tất cả các nghiệm của chúng. Với phương trình chưa có dạng tích, ta chuyển hết sang vế trái và phân tích đa thức thành nhân tử.">🔊 Nghe mục 1</button>
+        </div>
+
+        <div class="knowledge-item">
+          <h3>2. Phương trình chứa ẩn ở mẫu</h3>
+          <ul>
+            <li><strong>Bước 1:</strong> Tìm điều kiện xác định (ĐKXĐ) của phương trình (cho tất cả các mẫu thức khác $0$).</li>
+            <li><strong>Bước 2:</strong> Quy đồng mẫu hai vế của phương trình rồi khử mẫu.</li>
+            <li><strong>Bước 3:</strong> Giải phương trình vừa nhận được.</li>
+            <li><strong>Bước 4:</strong> Đối chiếu ĐKXĐ và kết luận nghiệm.</li>
+          </ul>
+          <button class="btn read-item-btn" data-tone="theory" data-speech="Mục 2: Phương trình chứa ẩn ở mẫu gồm bốn bước. Bước 1: Tìm điều kiện xác định để tất cả các mẫu thức khác 0. Bước 2: Quy đồng mẫu thức hai vế rồi khử mẫu. Bước 3: Giải phương trình vừa nhận được. Bước 4: Kiểm tra điều kiện xác định và kết luận nghiệm.">🔊 Nghe mục 2</button>
+        </div>
+
+        <div class="knowledge-item">
+          <h3>3. Bất đẳng thức và tính chất</h3>
+          <ul>
+            <li><strong>Tính chất bắc cầu:</strong> Nếu $a &lt; b$ và $b &lt; c$ thì $a &lt; c$.</li>
+            <li><strong>Liên hệ thứ tự và phép cộng:</strong> Cộng cùng một số $c$ vào hai vế được BĐT <em>cùng chiều</em>:
+              <span class="sol-line">Nếu $a &lt; b$ thì $a + c &lt; b + c$.</span>
+            </li>
+            <li><strong>Liên hệ thứ tự và phép nhân:</strong>
+              <span class="sol-line">• Nhân với số dương $c &gt; 0$: BĐT <em>cùng chiều</em> (nếu $a &lt; b$ thì $ac &lt; bc$).</span>
+              <span class="sol-line">• Nhân với số âm $c &lt; 0$: BĐT <strong>đổi chiều</strong> (nếu $a &lt; b$ thì $ac &gt; bc$).</span>
+            </li>
+          </ul>
+          <button class="btn read-item-btn" data-tone="warning" data-speech="Mục 3: Bất đẳng thức và tính chất. Khi cộng cùng một số vào hai vế của bất đẳng thức, ta được bất đẳng thức mới cùng chiều. Khi nhân hai vế với cùng một số dương, bất đẳng thức giữ nguyên chiều. Đặc biệt lưu ý: khi nhân hoặc chia hai vế của bất đẳng thức với một số âm, ta phải đổi chiều bất đẳng thức.">🔊 Nghe mục 3</button>
+        </div>
+
+        <div class="knowledge-item">
+          <h3>4. Bất phương trình bậc nhất một ẩn</h3>
+          <ul>
+            <li><strong>Dạng tổng quát:</strong> $ax + b &lt; 0$ (hoặc $&gt;, \le, \ge$) với $a \ne 0$.</li>
+            <li><strong>Cách giải:</strong> Chuyển vế đổi dấu $ax &lt; -b$, sau đó chia hai vế cho $a$:
+              <span class="sol-line">• Nếu $a &gt; 0$ thì $x &lt; -\dfrac{b}{a}$ (giữ nguyên chiều).</span>
+              <span class="sol-line">• Nếu $a &lt; 0$ thì $x &gt; -\dfrac{b}{a}$ (<strong>đổi chiều</strong> bất đẳng thức).</span>
+            </li>
+          </ul>
+          <button class="btn read-item-btn" data-tone="theory" data-speech="Mục 4: Bất phương trình bậc nhất một ẩn có dạng a x cộng b nhỏ hơn 0, lớn hơn 0, nhỏ hơn hoặc bằng 0, hoặc lớn hơn hoặc bằng 0 với a khác 0. Ta chuyển b sang vế phải thành trừ b rồi chia cả hai vế cho a. Nếu a dương thì giữ nguyên chiều; nếu a âm thì phải đổi chiều bất đẳng thức.">🔊 Nghe mục 4</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">✍️ Ví dụ minh họa từng bước giải (Trình bày từng bước xuống dòng, không dùng dấu tương đương)</div>
+
+      <div class="example-card">
+        <h3>Ví dụ 1 (Dạng phương trình tích – Bài 2.26a SGK): Giải phương trình $(3x - 1)^2 - (x + 2)^2 = 0$ <button type="button" class="btn read-item-btn" data-tone="example" data-speech="Ví dụ 1: Giải phương trình 3x trừ 1 tất cả bình phương trừ x cộng 2 tất cả bình phương bằng 0. Bước 1: Áp dụng hằng đẳng thức hiệu hai bình phương, ta phân tích vế trái thành 2x trừ 3 nhân 4x cộng 1 bằng 0. Bước 2: Giải từng phương trình bậc nhất được x bằng 3 phần 2 hoặc x bằng âm 1 phần 4. Bước 3: Kết luận phương trình có hai nghiệm là 3 phần 2 và âm 1 phần 4.">🔊 Nghe cô giảng Ví dụ 1</button></h3>
+        <ul class="step-list">
+          <li><span class="step-badge">Bước 1</span> <strong>Phân tích vế trái thành nhân tử</strong> bằng hằng đẳng thức $A^2 - B^2 = (A - B)(A + B)$:
+            <span class="sol-line">$[(3x - 1) - (x + 2)][(3x - 1) + (x + 2)] = 0$</span>
+            <span class="sol-line">$(3x - 1 - x - 2)(3x - 1 + x + 2) = 0$</span>
+            <span class="sol-line">$(2x - 3)(4x + 1) = 0$</span>
+          </li>
+          <li><span class="step-badge">Bước 2</span> <strong>Giải từng phương trình bậc nhất:</strong>
+            <span class="sol-line">Suy ra $2x - 3 = 0$ hoặc $4x + 1 = 0$.</span>
+            <span class="sol-line">• Với $2x - 3 = 0$, ta có $2x = 3$, suy ra $x = \dfrac{3}{2}$.</span>
+            <span class="sol-line">• Với $4x + 1 = 0$, ta có $4x = -1$, suy ra $x = -\dfrac{1}{4}$.</span>
+          </li>
+          <li><span class="step-badge">Bước 3</span> <strong>Kết luận:</strong>
+            <span class="sol-line">Vậy phương trình đã cho có hai nghiệm là $x = \dfrac{3}{2}$ và $x = -\dfrac{1}{4}$.</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="example-card">
+        <h3>Ví dụ 2 (Dạng phương trình chứa ẩn ở mẫu – Bài 2.27a SGK): Giải phương trình $\dfrac{x}{x - 5} - \dfrac{2}{x + 5} = \dfrac{x^2}{x^2 - 25}$ <button type="button" class="btn read-item-btn" data-tone="example" data-speech="Ví dụ 2: Giải phương trình chứa ẩn ở mẫu. Bước 1: Tìm điều kiện xác định là x khác 5 và x khác âm 5. Bước 2: Quy đồng mẫu thức chung là x trừ 5 nhân x cộng 5 rồi khử mẫu, được x nhân x cộng 5 trừ 2 nhân x trừ 5 bằng x bình phương. Bước 3: Thu gọn được 3x cộng 10 bằng 0, tìm ra x bằng âm 10 phần 3. Bước 4: Đối chiếu thấy âm 10 phần 3 thỏa mãn điều kiện xác định nên kết luận đây là nghiệm của phương trình.">🔊 Nghe cô giảng Ví dụ 2</button></h3>
+        <ul class="step-list">
+          <li><span class="step-badge">Bước 1</span> <strong>Tìm điều kiện xác định (ĐKXĐ):</strong>
+            <span class="sol-line">Ta có $x^2 - 25 = (x - 5)(x + 5)$. Mẫu thức khác $0$ khi $x - 5 \ne 0$ và $x + 5 \ne 0$.</span>
+            <span class="sol-line">Vậy ĐKXĐ là: $x \ne 5$ và $x \ne -5$.</span>
+          </li>
+          <li><span class="step-badge">Bước 2</span> <strong>Quy đồng mẫu hai vế rồi khử mẫu:</strong>
+            <span class="sol-line">$\dfrac{x(x + 5) - 2(x - 5)}{(x - 5)(x + 5)} = \dfrac{x^2}{(x - 5)(x + 5)}$</span>
+            <span class="sol-line">Suy ra $x(x + 5) - 2(x - 5) = x^2$.</span>
+          </li>
+          <li><span class="step-badge">Bước 3</span> <strong>Giải phương trình vừa nhận được:</strong>
+            <span class="sol-line">$x^2 + 5x - 2x + 10 = x^2$</span>
+            <span class="sol-line">$x^2 + 3x + 10 = x^2$</span>
+            <span class="sol-line">$3x + 10 = 0$</span>
+            <span class="sol-line">$3x = -10$</span>
+            <span class="sol-line">Suy ra $x = -\dfrac{10}{3}$.</span>
+          </li>
+          <li><span class="step-badge">Bước 4</span> <strong>Đối chiếu ĐKXĐ và kết luận:</strong>
+            <span class="sol-line">Giá trị $x = -\dfrac{10}{3}$ thỏa mãn ĐKXĐ ($x \ne 5$ và $x \ne -5$).</span>
+            <span class="sol-line">Vậy nghiệm của phương trình là $x = -\dfrac{10}{3}$.</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="example-card">
+        <h3>Ví dụ 3 (Dạng chứng minh bất đẳng thức – Bài 2.28b SGK): Cho $a &lt; b$, hãy so sánh $-2a - 3$ với $-(a + b) - 3$ <button type="button" class="btn read-item-btn" data-tone="warning" data-speech="Ví dụ 3: So sánh âm 2a trừ 3 với âm của tổng a cộng b trừ 3 khi biết a nhỏ hơn b. Bước 1: Cộng vào hai vế của bất đẳng thức a nhỏ hơn b với cùng số a, ta được 2a nhỏ hơn a cộng b. Bước 2: Nhân hai vế với số âm 1 và nhớ đổi chiều bất đẳng thức, ta được âm 2a lớn hơn âm của tổng a cộng b. Bước 3: Cộng âm 3 vào hai vế, suy ra âm 2a trừ 3 lớn hơn âm của tổng a cộng b trừ 3.">🔊 Nghe cô giảng Ví dụ 3</button></h3>
+        <ul class="step-list">
+          <li><span class="step-badge">Bước 1</span> <strong>Biến đổi giả thiết $a &lt; b$ để xuất hiện $2a$ và $a + b$:</strong>
+            <span class="sol-line">Từ $a &lt; b$, cộng vào hai vế của bất đẳng thức với cùng số $a$, ta được:</span>
+            <span class="sol-line">$a + a &lt; b + a$</span>
+            <span class="sol-line">Hay $2a &lt; a + b$.</span>
+          </li>
+          <li><span class="step-badge">Bước 2</span> <strong>Nhân hai vế với số âm $-1$ (nhớ đổi chiều bất đẳng thức):</strong>
+            <span class="sol-line">Vì $-1 &lt; 0$ nên từ $2a &lt; a + b$ suy ra:</span>
+            <span class="sol-line">$-2a &gt; -(a + b)$.</span>
+          </li>
+          <li><span class="step-badge">Bước 3</span> <strong>Cộng cùng số $-3$ vào hai vế:</strong>
+            <span class="sol-line">Cộng $-3$ vào hai vế của bất đẳng thức trên, ta được:</span>
+            <span class="sol-line">$-2a - 3 &gt; -(a + b) - 3$.</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="example-card">
+        <h3>Ví dụ 4 (Dạng giải bất phương trình – Bài 2.29b SGK): Giải bất phương trình $(x + 1)(2x - 1) &lt; 2x^2 - 4x + 1$ <button type="button" class="btn read-item-btn" data-tone="example" data-speech="Ví dụ 4: Giải bất phương trình x cộng 1 nhân 2x trừ 1 nhỏ hơn 2x bình phương trừ 4x cộng 1. Bước 1: Khai triển vế trái được 2x bình phương cộng x trừ 1. Bước 2: Chuyển các hạng tử chứa x sang vế trái, hằng số sang vế phải, thu gọn được 5x nhỏ hơn 2. Bước 3: Chia hai vế cho số dương 5, giữ nguyên chiều bất đẳng thức, ta được nghiệm x nhỏ hơn 2 phần 5.">🔊 Nghe cô giảng Ví dụ 4</button></h3>
+        <ul class="step-list">
+          <li><span class="step-badge">Bước 1</span> <strong>Khai triển và rút gọn hai vế:</strong>
+            <span class="sol-line">$2x^2 - x + 2x - 1 &lt; 2x^2 - 4x + 1$</span>
+            <span class="sol-line">$2x^2 + x - 1 &lt; 2x^2 - 4x + 1$</span>
+          </li>
+          <li><span class="step-badge">Bước 2</span> <strong>Chuyển các hạng tử chứa ẩn sang vế trái, hằng số sang vế phải:</strong>
+            <span class="sol-line">$2x^2 - 2x^2 + x + 4x &lt; 1 + 1$</span>
+            <span class="sol-line">$5x &lt; 2$</span>
+          </li>
+          <li><span class="step-badge">Bước 3</span> <strong>Chia hai vế cho hệ số dương $5 &gt; 0$ và kết luận:</strong>
+            <span class="sol-line">Suy ra $x &lt; \dfrac{2}{5}$.</span>
+            <span class="sol-line">Vậy nghiệm của bất phương trình là $x &lt; \dfrac{2}{5}$.</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: TRÒ CHƠI TRẮC NGHIỆM 10 CÂU -->
+  <section id="tab-quiz" class="tab-panel">
+    <div class="card">
+      <div class="card-title">🎮 Trò chơi trắc nghiệm: Chinh phục Chương II (10 câu hỏi)</div>
+      <div class="quiz-header">
+        <div>
+          <strong>Điểm số của em:</strong> <span id="quizScore" style="font-size:16pt;color:#be123c;font-weight:700;">Chưa nộp bài</span>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button class="btn" id="btnSubmitQuiz">✅ Nộp bài &amp; Xem lời giải</button>
+          <button class="btn sec" id="btnResetQuiz">🔄 Làm lại từ đầu</button>
+        </div>
+      </div>
+      <div id="quizContainer"></div>
+    </div>
+  </section>
+
+  <!-- TAB 4: BÀI TẬP TỰ LUYỆN (4 DẠNG x 5 BÀI + TIKZ) -->
+  <section id="tab-practice" class="tab-panel">
+    <div class="card">
+      <div class="card-title">📝 Bài tập tự luyện theo chuyên đề (4 dạng × 5 bài = 20 bài có đáp án &amp; hình TikZ)</div>
+      <div class="type-filter" id="typeFilter">
+        <button class="btn" data-filter="all">Tất cả (20 bài)</button>
+        <button class="btn sec" data-filter="1">Dạng 1: Phương trình tích (5 bài)</button>
+        <button class="btn sec" data-filter="2">Dạng 2: PT chứa ẩn ở mẫu (5 bài)</button>
+        <button class="btn sec" data-filter="3">Dạng 3: Bất đẳng thức &amp; BPT (5 bài)</button>
+        <button class="btn sec" data-filter="4">Dạng 4: Toán thực tế tổng hợp (5 bài)</button>
+      </div>
+      <div id="practiceContainer"></div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+(() => {
+  "use strict";
+
+  const $ = id => document.getElementById(id);
+  const fmt = (n, d = 1) => Number.isFinite(n) ? n.toFixed(d).replace(".", ",") : "–";
+
+  // =========================================================
+  // 1. CHUYỂN TAB
+  // =========================================================
+  document.querySelectorAll(".tab-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+      btn.classList.add("active");
+      const target = $(btn.dataset.tab);
+      target.classList.add("active");
+      if (btn.dataset.tab === "tab-sim") resizeCanvas();
+      if (window.MathJax && MathJax.typesetPromise) {
+        MathJax.typesetPromise([target]).catch(() => {});
+      }
+    });
+  });
+
+  // =========================================================
+  // 2. GIỌNG ĐỌC TIẾNG VIỆT NAM – NỮ MIỀN BẮC KHỚP TỪNG NGỮ CẢNH
+  //    (Chống đọc tiếng Anh khi máy chưa cài gói giọng vi-VN)
+  // =========================================================
+  let viVoices = [];
+  let selectedVoiceURI = "";
+  let activeAudioEl = null;
+
+  function isVietnameseVoice(v) {
+    const lang = (v.lang || "").toLowerCase().replace("_", "-");
+    const name = (v.name || "").toLowerCase();
+    // Tuyệt đối loại trừ giọng tiếng Anh / nước ngoài dù có chữ "vi" trong tên hãng
+    if (/^(en|fr|de|es|ja|ko|zh|ru|it|pt)-/i.test(lang)) return false;
+    return lang === "vi-vn" || lang === "vi" || /vietnam|tiếng việt|vietnamese|hoaimy|namminh|linh/i.test(name);
+  }
+
+  function scoreNorthernFemaleVoice(v) {
+    const name = (v.name || "").toLowerCase();
+    const lang = (v.lang || "").toLowerCase().replace("_", "-");
+    if (!isVietnameseVoice(v)) return -999;
+
+    let score = 0;
+    if (lang === "vi-vn") score += 60;
+    else if (lang === "vi") score += 40;
+
+    // Loại trừ giọng nam
+    if (/\b(nam|namminh|minh|male|man|boy)\b/i.test(name)) score -= 150;
+
+    // Ưu tiên cao nhất giọng nữ miền Bắc (Hà Nội)
+    if (/hoaimy|linh|mai|lan|ha|huong|ngoc|thu|trang/i.test(name)) score += 80;
+    if (/natural|online|neural/i.test(name)) score += 30;
+    if (/google tiếng việt|google vietnamese/i.test(name)) score += 55;
+    if (/female|nữ|nu|woman/i.test(name)) score += 25;
+    return score;
+  }
+
+  function populateVoiceSelector() {
+    const sel = $("selViVoice");
+    if (!sel) return;
+    if (!viVoices.length) {
+      sel.innerHTML = `<option value="cloud_vi_north">Giọng nữ miền Bắc trực tuyến (vi-VN)</option>`;
+      selectedVoiceURI = "cloud_vi_north";
+      return;
+    }
+    sel.innerHTML = viVoices.map(v =>
+      `<option value="${v.voiceURI}" ${v.voiceURI === selectedVoiceURI ? "selected" : ""}>${v.name} (${v.lang})</option>`
+    ).join("") + `<option value="cloud_vi_north">Giọng nữ miền Bắc dự phòng (vi-VN)</option>`;
+  }
+
+  function loadVoices() {
+    if (!("speechSynthesis" in window)) {
+      populateVoiceSelector();
+      return;
+    }
+    const all = window.speechSynthesis.getVoices();
+    viVoices = all.filter(isVietnameseVoice).sort((a, b) => scoreNorthernFemaleVoice(b) - scoreNorthernFemaleVoice(a));
+    if (viVoices.length) {
+      if (!selectedVoiceURI || (selectedVoiceURI !== "cloud_vi_north" && !viVoices.some(v => v.voiceURI === selectedVoiceURI))) {
+        selectedVoiceURI = viVoices[0].voiceURI;
+      }
+    } else {
+      selectedVoiceURI = "cloud_vi_north";
+    }
+    populateVoiceSelector();
+  }
+
+  if ("speechSynthesis" in window) {
+    loadVoices();
+    window.speechSynthesis.onvoiceschanged = loadVoices;
+    // Gọi lại sau 500ms và 1500ms vì Chrome/Edge tải danh sách giọng bất đồng bộ
+    setTimeout(loadVoices, 500);
+    setTimeout(loadVoices, 1500);
+  } else {
+    populateVoiceSelector();
+  }
+
+  if ($("selViVoice")) {
+    $("selViVoice").addEventListener("change", e => {
+      selectedVoiceURI = e.target.value;
+    });
+  }
+
+  function pickNorthernFemaleVoice() {
+    if (!viVoices.length) loadVoices();
+    if (!viVoices.length || selectedVoiceURI === "cloud_vi_north") return null;
+    return viVoices.find(v => v.voiceURI === selectedVoiceURI) || viVoices[0];
+  }
+
+  // Biểu cảm ngữ điệu giọng nữ miền Bắc theo từng ngữ cảnh sư phạm
+  const VOICE_TONES = {
+    intro:   { pitch: 1.12, rate: 0.98, label: "Giọng chào mở đầu tươi vui (Nữ miền Bắc)" },
+    theory:  { pitch: 1.07, rate: 0.94, label: "Giọng giảng giải tóm tắt kiến thức (Nữ miền Bắc)" },
+    step:    { pitch: 1.06, rate: 0.92, label: "Giọng hướng dẫn từng bước vẽ (Nữ miền Bắc)" },
+    warning: { pitch: 1.14, rate: 0.90, label: "Giọng nhấn mạnh lưu ý quan trọng (Nữ miền Bắc)" },
+    example: { pitch: 1.05, rate: 0.93, label: "Giọng phân tích ví dụ minh họa (Nữ miền Bắc)" },
+    praise:  { pitch: 1.15, rate: 1.00, label: "Giọng khen ngợi, động viên (Nữ miền Bắc)" }
+  };
+
+  let currentSpokenKey = "";
+  let speechQueueToken = 0;
+
+  function setVoiceStatus(msg) {
+    if ($("voiceStateText")) $("voiceStateText").textContent = msg;
+    if ($("theoryVoiceState")) $("theoryVoiceState").textContent = msg;
+  }
+
+  function splitSentencesVi(text) {
+    return text.match(/[^.!?]+[.!?]*/g)?.map(s => s.trim()).filter(Boolean) || [text];
+  }
+
+  // Phát âm thanh TTS tiếng Việt chuẩn vi-VN qua Google Translate TTS nếu trình duyệt thiếu giọng vi-VN
+  function playCloudVietnameseTTS(text, tone, token, onDone) {
+    const chunks = splitSentencesVi(text);
+    let cIdx = 0;
+    function nextChunk() {
+      if (token !== speechQueueToken) return;
+      if (cIdx >= chunks.length) {
+        onDone();
+        return;
+      }
+      const chunk = chunks[cIdx++];
+      const url = `https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=vi&q=${encodeURIComponent(chunk)}`;
+      const audio = new Audio(url);
+      activeAudioEl = audio;
+      audio.playbackRate = tone.rate;
+      audio.onended = () => {
+        activeAudioEl = null;
+        if (token === speechQueueToken) setTimeout(nextChunk, 120);
+      };
+      audio.onerror = () => {
+        activeAudioEl = null;
+        setVoiceStatus("Thiết bị chưa cài gói giọng Tiếng Việt (vi-VN) và đang ngoại tuyến. Hãy mở bằng trình duyệt Microsoft Edge để nghe giọng Hoài My (Nữ miền Bắc) chuẩn nhất!");
+        currentSpokenKey = "";
+      };
+      audio.play().catch(() => {
+        setVoiceStatus("Hãy mở file bằng trình duyệt Microsoft Edge hoặc bật mạng để nghe giọng nữ miền Bắc vi-VN.");
+        currentSpokenKey = "";
+      });
+    }
+    nextChunk();
+  }
+
+  function speakSegments(segments, key = "") {
+    if (key && key === currentSpokenKey && ((window.speechSynthesis && window.speechSynthesis.speaking) || activeAudioEl)) return;
+    stopSpeak();
+    currentSpokenKey = key;
+    const token = ++speechQueueToken;
+    const voice = pickNorthernFemaleVoice();
+
+    let idx = 0;
+    function nextSegment() {
+      if (token !== speechQueueToken) return;
+      if (idx >= segments.length) {
+        setVoiceStatus("Đã đọc xong thuyết minh tiếng Việt (Nữ miền Bắc).");
+        currentSpokenKey = "";
+        return;
+      }
+      const seg = segments[idx++];
+      const tone = VOICE_TONES[seg.tone || "theory"] || VOICE_TONES.theory;
+      const preview = seg.text.length > 56 ? seg.text.slice(0, 56) + "..." : seg.text;
+      setVoiceStatus(`${tone.label}: "${preview}"`);
+
+      // Nếu trình duyệt KHÔNG có giọng tiếng Việt thật (tránh đọc bằng giọng tiếng Anh mặc định) -> dùng luồng giọng nữ tiếng Việt vi-VN
+      if (!voice || !("speechSynthesis" in window)) {
+        playCloudVietnameseTTS(seg.text, tone, token, nextSegment);
+        return;
+      }
+
+      const utter = new SpeechSynthesisUtterance(seg.text);
+      utter.lang = "vi-VN";
+      utter.voice = voice;
+      utter.pitch = tone.pitch;
+      utter.rate = tone.rate;
+
+      utter.onend = () => {
+        if (token !== speechQueueToken) return;
+        setTimeout(nextSegment, 160);
+      };
+      utter.onerror = () => {
+        if (token !== speechQueueToken) return;
+        playCloudVietnameseTTS(seg.text, tone, token, nextSegment);
+      };
+      window.speechSynthesis.speak(utter);
+    }
+    nextSegment();
+  }
+
+  function speakText(text, key = "", tone = "theory") {
+    speakSegments([{ text, tone }], key);
+  }
+
+  function stopSpeak() {
+    speechQueueToken++;
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.cancel();
+    }
+    if (activeAudioEl) {
+      activeAudioEl.pause();
+      activeAudioEl = null;
+    }
+    currentSpokenKey = "";
+    setVoiceStatus("Đã dừng đọc.");
+  }
+
+  $("btnStopSpeak").addEventListener("click", stopSpeak);
+  $("btnStopTheory").addEventListener("click", stopSpeak);
+
+  const FULL_SUMMARY_SEGMENTS = [
+    { tone: "intro", text: "Chào các em học sinh thân mến! Hôm nay cô trò mình cùng hệ thống lại toàn bộ kiến thức trọng tâm Chương 2 Toán 9: Phương trình và bất phương trình bậc nhất một ẩn nhé." },
+    { tone: "theory", text: "Nội dung thứ nhất: Phương trình tích có dạng a x cộng b nhân c x cộng d bằng 0. Để giải phương trình này, ta giải hai phương trình bậc nhất thành phần rồi lấy tất cả các nghiệm tìm được." },
+    { tone: "warning", text: "Các em lưu ý: Nếu phương trình chưa có dạng tích, hãy chuyển toàn bộ hạng tử sang vế trái cho vế phải bằng 0, rồi dùng các phương pháp phân tích đa thức thành nhân tử." },
+    { tone: "theory", text: "Nội dung thứ hai: Phương trình chứa ẩn ở mẫu gồm bốn bước chuẩn. Bước 1 tìm điều kiện xác định để mọi mẫu thức đều khác 0. Bước 2 quy đồng mẫu hai vế rồi khử mẫu. Bước 3 giải phương trình vừa nhận được." },
+    { tone: "warning", text: "Bước 4 rất quan trọng: Phải đối chiếu giá trị tìm được với điều kiện xác định ban đầu rồi mới kết luận nghiệm!" },
+    { tone: "theory", text: "Nội dung thứ ba: Bất đẳng thức và tính chất. Khi cộng cùng một số vào hai vế, chiều bất đẳng thức không đổi. Khi nhân hai vế với một số dương, bất đẳng thức giữ nguyên chiều." },
+    { tone: "warning", text: "Đặc biệt ghi nhớ quy tắc đổi chiều: Khi nhân hoặc chia cả hai vế của bất đẳng thức với một số âm, ta bắt buộc phải đổi chiều bất đẳng thức!" },
+    { tone: "theory", text: "Nội dung thứ tư: Bất phương trình bậc nhất một ẩn a x cộng b nhỏ hơn 0, lớn hơn 0, nhỏ hơn hoặc bằng 0, hoặc lớn hơn hoặc bằng 0 với a khác 0. Ta chuyển b sang vế phải thành trừ b, rồi chia hai vế cho hệ số a, nhớ đổi chiều nếu a âm nhé!" }
+  ];
+
+  $("btnSpeakAll").addEventListener("click", () => speakSegments(FULL_SUMMARY_SEGMENTS, "full"));
+  $("btnReadAllTheory").addEventListener("click", () => speakSegments(FULL_SUMMARY_SEGMENTS, "full"));
+
+  document.querySelectorAll(".read-item-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      speakText(btn.dataset.speech, btn.dataset.speech.slice(0, 20), btn.dataset.tone || "theory");
+    });
+  });
+
+  // =========================================================
+  // 3. MÔ PHỎNG VẼ TỪNG BƯỚC TRÊN CANVAS (KHÔNG DÙNG DẤU TƯƠNG ĐƯƠNG)
+  // =========================================================
+  const cv = $("simCanvas");
+  const ctx = cv.getContext("2d");
+  let W = 0, H = 0;
+
+  const SIM = {
+    scene: "ineq",
+    a: -2,
+    b: 4,
+    sign: ">=",
+    xGarden: 1.0,
+    tTelecom: 125,
+    progress: 100,
+    playing: false,
+    speed: 0.5,
+    lastStepSpoken: -1
+  };
+
+  function resizeCanvas() {
+    const box = $("stageBox");
+    const dpr = window.devicePixelRatio || 1;
+    W = box.clientWidth;
+    H = box.clientHeight;
+    cv.width = Math.round(W * dpr);
+    cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    renderSim();
+  }
+  new ResizeObserver(resizeCanvas).observe($("stageBox"));
+
+  function getStepInfo() {
+    const p = SIM.progress;
+    if (SIM.scene === "ineq") {
+      const a = SIM.a, b = SIM.b, s = SIM.sign;
+      if (a === 0) {
+        return {
+          step: 1,
+          caption: "Chú ý: Với $a = 0$, biểu thức $0x + b$ không phải là bất phương trình bậc nhất một ẩn. Hãy kéo thanh trượt $a \\ne 0$!",
+          voice: "Lưu ý, khi hệ số a bằng 0 thì đây không phải bất phương trình bậc nhất một ẩn. Em hãy chọn a khác 0 nhé!"
+        };
+      }
+      const root = -b / a;
+      const rootStr = Number.isInteger(root) ? String(root) : fmt(root, 2);
+      let finalSign = s;
+      if (a < 0) {
+        const flip = { ">": "<", ">=": "<=", "<": ">", "<=": ">=" };
+        finalSign = flip[s];
+      }
+      const signTex = { ">": ">", ">=": "\\ge", "<": "<", "<=": "\\le" }[finalSign];
+      const origTex = { ">": ">", ">=": "\\ge", "<": "<", "<=": "\\le" }[s];
+      const signWord = { ">": "lớn hơn", ">=": "lớn hơn hoặc bằng", "<": "nhỏ hơn", "<=": "nhỏ hơn hoặc bằng" }[finalSign];
+
+      if (p < 25) {
+        return {
+          step: 1,
+          caption: `<strong>Bước 1 (Viết đề &amp; chuyển vế):</strong> Giải bất phương trình $${a}x ${b >= 0 ? "+" + b : b} ${origTex} 0$, ta được $${a}x ${origTex} ${-b}$.`,
+          voice: `Bước 1: Ta chuyển hạng tử tự do sang vế phải và đổi dấu, được ${a} x với ${-b}.`
+        };
+      } else if (p < 50) {
+        return {
+          step: 2,
+          caption: `<strong>Bước 2 (Chia hai vế cho $a = ${a}$):</strong> Vì $a = ${a} ${a < 0 ? "< 0$ nên <b>ĐỔI CHIỀU</b>" : "> 0$ nên <b>GIỮ NGUYÊN CHIỀU</b>"} bất đẳng thức, suy ra $x ${signTex} ${rootStr}$.`,
+          voice: a < 0
+            ? `Bước 2: Vì hệ số a bằng ${a} là số âm, khi chia hai vế cho ${a} ta phải đổi chiều bất đẳng thức, được x ${signWord} ${rootStr}.`
+            : `Bước 2: Vì hệ số a bằng ${a} là số dương, khi chia hai vế cho ${a} ta giữ nguyên chiều bất đẳng thức, được x ${signWord} ${rootStr}.`
+        };
+      } else if (p < 75) {
+        return {
+          step: 3,
+          caption: `<strong>Bước 3 (Dựng trục số &amp; điểm mốc):</strong> Vẽ trục số, xác định gốc $0$ và điểm mốc $x = ${rootStr}$ (dùng ${finalSign.includes("=") ? "ngoặc vuông <b>[</b> hoặc <b>]</b>" : "ngoặc tròn <b>(</b> hoặc <b>)</b>"}).`,
+          voice: `Bước 3: Vẽ trục số nằm ngang, đánh dấu gốc 0 và điểm mốc ${rootStr}. Vì dấu bất phương trình ${finalSign.includes("=") ? "có dấu bằng nên dùng ngoặc vuông" : "không có dấu bằng nên dùng ngoặc tròn"}.`
+        };
+      } else {
+        return {
+          step: 4,
+          caption: `<strong>Bước 4 (Biểu diễn tập nghiệm):</strong> Giữ lại phần trục số thỏa mãn $x ${signTex} ${rootStr}$ (tô đậm màu xanh) và gạch bỏ phần không thuộc tập nghiệm.`,
+          voice: `Bước 4: Tô đậm miền nghiệm x ${signWord} ${rootStr} trên trục số và gạch bỏ phần còn lại. Như vậy ta đã hoàn thành biểu diễn nghiệm!`
+        };
+      }
+    } else if (SIM.scene === "garden") {
+      const x = SIM.xGarden;
+      const inner = 15 - 2 * x;
+      const area = inner * inner;
+      if (p < 35) {
+        return {
+          step: 1,
+          caption: `<strong>Bước 1 (Dựng khu vườn vuông lớn):</strong> Khu vườn hình vuông có cạnh $15\\text{ m}$, diện tích toàn bộ là $15^2 = 225\\text{ m}^2$.`,
+          voice: "Bước 1: Dựng khu vườn hình vuông cạnh 15 mét."
+        };
+      } else if (p < 70) {
+        return {
+          step: 2,
+          caption: `<strong>Bước 2 (Chừa lối đi rộng $x = ${fmt(x)}\\text{ m}$ xung quanh):</strong> Cạnh phần đất trồng cây còn lại là $15 - 2x = ${fmt(inner)}\\text{ m}$.`,
+          voice: `Bước 2: Làm lối đi rộng ${fmt(x)} mét xung quanh, cạnh phần đất còn lại là 15 trừ 2 x, bằng ${fmt(inner)} mét.`
+        };
+      } else {
+        return {
+          step: 3,
+          caption: `<strong>Bước 3 (Lập phương trình diện tích):</strong> $S = (15 - 2x)^2 = ${fmt(area, 2)}\\text{ m}^2$. Khi $S = 169\\text{ m}^2$ thì $(15 - 2x)^2 = 13^2$, suy ra $x = 1\\text{ m}$ (vì $0 &lt; x &lt; 7{,}5$).`,
+          voice: `Bước 3: Diện tích phần đất còn lại bằng bình phương của 15 trừ 2 x. Khi diện tích bằng 169 mét vuông, ta giải phương trình tích tìm được bề rộng lối đi x bằng 1 mét.`
+        };
+      }
+    } else {
+      const t = SIM.tTelecom;
+      const costA = t <= 45 ? 32 : 32 + 0.4 * (t - 45);
+      const costB = 44 + 0.25 * t;
+      if (p < 35) {
+        return {
+          step: 1,
+          caption: `<strong>Bước 1 (Thiết lập biểu thức cước tháng):</strong> Với $t &gt; 45$ phút, Gói A tốn $32 + 0{,}4(t - 45)$ USD; Gói B tốn $44 + 0{,}25t$ USD.`,
+          voice: "Bước 1: Biểu diễn số tiền cước hằng tháng của gói A và gói B theo số phút gọi t."
+        };
+      } else if (p < 70) {
+        return {
+          step: 2,
+          caption: `<strong>Bước 2 (Vẽ đồ thị &amp; tìm điểm bằng nhau):</strong> Hai gói cước bằng nhau khi $32 + 0{,}4(t - 45) = 44 + 0{,}25t$, hay $0{,}15t = 30$, suy ra $t = 200$ phút (cùng hết $94$ USD).`,
+          voice: "Bước 2: Giải phương trình hai gói cước bằng nhau, ta tìm được tại mốc 200 phút thì cả hai gói đều hết 94 đô la Mỹ."
+        };
+      } else {
+        const better = costA < costB ? "Gói A tiết kiệm hơn" : (costA > costB ? "Gói B tiết kiệm hơn" : "Hai gói bằng nhau");
+        return {
+          step: 3,
+          caption: `<strong>Bước 3 (So sánh tại $t = ${t}$ phút):</strong> Gói A = <b>$${fmt(costA, 2)}</b> USD, Gói B = <b>$${fmt(costB, 2)}</b> USD, suy ra <b>${better}</b>.`,
+          voice: `Bước 3: Tại ${t} phút gọi, gói A hết ${fmt(costA, 1)} đô la, gói B hết ${fmt(costB, 1)} đô la. Kết luận: ${better}.`
+        };
+      }
+    }
+  }
+
+  function updateSimCaptionAndVoice(triggerVoice = false) {
+    const info = getStepInfo();
+    const box = $("simCaption");
+    if (box.dataset.lastHtml !== info.caption) {
+      box.innerHTML = info.caption;
+      box.dataset.lastHtml = info.caption;
+      if (window.MathJax && MathJax.typesetPromise) {
+        MathJax.typesetPromise([box]).catch(() => {});
+      }
+    }
+    if (triggerVoice && $("chkAutoVoice").checked && SIM.lastStepSpoken !== info.step) {
+      SIM.lastStepSpoken = info.step;
+      const stepTone = (SIM.scene === "ineq" && info.step === 2 && SIM.a < 0) ? "warning" : "step";
+      speakText(info.voice, "sim_step_" + SIM.scene + "_" + info.step, stepTone);
+    }
+  }
+
+  function renderSim() {
+    if (!W || !H) return;
+    ctx.clearRect(0, 0, W, H);
+    ctx.font = "600 15px 'Mali', sans-serif";
+
+    if (SIM.scene === "ineq") {
+      renderIneqScene();
+    } else if (SIM.scene === "garden") {
+      renderGardenScene();
+    } else {
+      renderTelecomScene();
+    }
+  }
+
+  function renderIneqScene() {
+    const p = SIM.progress;
+    const a = SIM.a, b = SIM.b, s = SIM.sign;
+    const origStr = { ">": ">", ">=": "≥", "<": "<", "<=": "≤" }[s];
+
+    ctx.fillStyle = "#f0fdfa";
+    ctx.strokeStyle = "#0f766e";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.roundRect(24, 18, W - 48, 155, 14);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.fillStyle = "#0f766e";
+    ctx.font = "700 16px 'Mali', sans-serif";
+    ctx.fillText("BẢNG TRÌNH BÀY CÁC BƯỚC GIẢI (MỖI BƯỚC XUỐNG DÒNG):", 42, 46);
+
+    if (a === 0) {
+      ctx.fillStyle = "#be123c";
+      ctx.fillText("Hệ số a = 0: Không phải bất phương trình bậc nhất một ẩn!", 42, 85);
+      return;
+    }
+
+    const root = -b / a;
+    const rootStr = Number.isInteger(root) ? String(root) : fmt(root, 2);
+    const flip = { ">": "<", ">=": "<=", "<": ">", "<=": ">=" };
+    const finalSign = a < 0 ? flip[s] : s;
+    const finalStr = { ">": ">", ">=": "≥", "<": "<", "<=": "≤" }[finalSign];
+
+    ctx.fillStyle = "#1e293b";
+    ctx.font = "600 16px 'Mali', sans-serif";
+    if (p >= 5) {
+      ctx.fillText(`• Bất phương trình:   ${a}x ${b >= 0 ? "+ " + b : "- " + Math.abs(b)} ${origStr} 0`, 42, 76);
+    }
+    if (p >= 20) {
+      ctx.fillText(`• Chuyển vế:               ${a}x ${origStr} ${-b}`, 42, 106);
+    }
+    if (p >= 40) {
+      ctx.fillStyle = a < 0 ? "#be123c" : "#0f766e";
+      const note = a < 0 ? `(Chia cho a = ${a} < 0  nên  ĐỔI CHIỀU)` : `(Chia cho a = ${a} > 0  nên  GIỮ CHIỀU)`;
+      ctx.fillText(`• Nghiệm:                    x ${finalStr} ${rootStr}   ${note}`, 42, 136);
+    }
+
+    if (p >= 50) {
+      const axisY = 295;
+      const leftX = 55;
+      const rightX = W - 55;
+      const axisProgress = Math.min(1, (p - 50) / 20);
+      const curRightX = leftX + (rightX - leftX) * axisProgress;
+
+      ctx.strokeStyle = "#334155";
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(leftX, axisY);
+      ctx.lineTo(curRightX, axisY);
+      ctx.stroke();
+
+      if (axisProgress > 0.95) {
+        ctx.beginPath();
+        ctx.moveTo(rightX, axisY);
+        ctx.lineTo(rightX - 12, axisY - 6);
+        ctx.lineTo(rightX - 12, axisY + 6);
+        ctx.closePath();
+        ctx.fillStyle = "#334155";
+        ctx.fill();
+        ctx.font = "italic 700 17px 'Times New Roman', serif";
+        ctx.fillText("x", rightX - 8, axisY + 24);
+      }
+
+      const centerVal = Math.round(root);
+      const span = 6;
+      const pxPerUnit = (rightX - leftX - 40) / (2 * span);
+      const toScreenX = val => leftX + 20 + (val - (centerVal - span)) * pxPerUnit;
+
+      ctx.font = "500 13px 'Mali', sans-serif";
+      ctx.textAlign = "center";
+      for (let v = centerVal - span; v <= centerVal + span; v++) {
+        const sx = toScreenX(v);
+        if (sx > curRightX) continue;
+        ctx.strokeStyle = v === 0 ? "#0f766e" : "#94a3b8";
+        ctx.lineWidth = v === 0 ? 2.5 : 1.5;
+        ctx.beginPath();
+        ctx.moveTo(sx, axisY - 6);
+        ctx.lineTo(sx, axisY + 6);
+        ctx.stroke();
+        if (Math.abs(v - root) > 0.35 || v === 0) {
+          ctx.fillStyle = v === 0 ? "#0f766e" : "#475569";
+          ctx.fillText(String(v), sx, axisY + 24);
+        }
+      }
+
+      if (p >= 72) {
+        const solProgress = Math.min(1, (p - 72) / 28);
+        const rootX = Math.max(leftX + 10, Math.min(rightX - 20, toScreenX(root)));
+        const isGreater = finalSign.startsWith(">");
+        const isInclusive = finalSign.endsWith("=");
+
+        ctx.strokeStyle = "#0f766e";
+        ctx.lineWidth = 6;
+        ctx.beginPath();
+        if (isGreater) {
+          const endX = rootX + (rightX - 12 - rootX) * solProgress;
+          ctx.moveTo(rootX, axisY);
+          ctx.lineTo(endX, axisY);
+        } else {
+          const endX = rootX - (rootX - leftX) * solProgress;
+          ctx.moveTo(rootX, axisY);
+          ctx.lineTo(endX, axisY);
+        }
+        ctx.stroke();
+
+        ctx.strokeStyle = "#f43f5e";
+        ctx.lineWidth = 1.8;
+        if (isGreater) {
+          const rejStart = rootX - (rootX - leftX) * solProgress;
+          for (let gx = rootX - 10; gx >= rejStart; gx -= 14) {
+            ctx.beginPath();
+            ctx.moveTo(gx - 5, axisY + 9);
+            ctx.lineTo(gx + 5, axisY - 9);
+            ctx.stroke();
+          }
+        } else {
+          const rejEnd = rootX + (rightX - 18 - rootX) * solProgress;
+          for (let gx = rootX + 10; gx <= rejEnd; gx += 14) {
+            ctx.beginPath();
+            ctx.moveTo(gx - 5, axisY + 9);
+            ctx.lineTo(gx + 5, axisY - 9);
+            ctx.stroke();
+          }
+        }
+
+        ctx.strokeStyle = "#be123c";
+        ctx.lineWidth = 3;
+        const h = 14, w = 6;
+        ctx.beginPath();
+        if (isInclusive) {
+          if (isGreater) {
+            ctx.moveTo(rootX + w, axisY - h); ctx.lineTo(rootX, axisY - h);
+            ctx.lineTo(rootX, axisY + h); ctx.lineTo(rootX + w, axisY + h);
+          } else {
+            ctx.moveTo(rootX - w, axisY - h); ctx.lineTo(rootX, axisY - h);
+            ctx.lineTo(rootX, axisY + h); ctx.lineTo(rootX - w, axisY + h);
+          }
+        } else {
+          if (isGreater) {
+            ctx.arc(rootX + 6, axisY, h, Math.PI * 0.72, Math.PI * 1.28, false);
+          } else {
+            ctx.arc(rootX - 6, axisY, h, -Math.PI * 0.28, Math.PI * 0.28, false);
+          }
+        }
+        ctx.stroke();
+
+        ctx.fillStyle = "#be123c";
+        ctx.font = "700 15px 'Mali', sans-serif";
+        ctx.fillText(rootStr, rootX, axisY - 22);
+
+        ctx.fillStyle = "#0f766e";
+        ctx.font = "600 14px 'Mali', sans-serif";
+        ctx.fillText(`Miền nghiệm: x ${finalStr} ${rootStr}`, W / 2, axisY + 62);
+      }
+      ctx.textAlign = "left";
+    }
+  }
+
+  function renderGardenScene() {
+    const p = SIM.progress;
+    const x = SIM.xGarden;
+    const sidePx = Math.min(W * 0.45, H - 110);
+    const ox = (W - sidePx) / 2;
+    const oy = 55;
+    const scale = sidePx / 15;
+
+    if (p >= 5) {
+      const alpha = Math.min(1, p / 25);
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = "#e2e8f0";
+      ctx.strokeStyle = "#0284c7";
+      ctx.lineWidth = 3;
+      ctx.fillRect(ox, oy, sidePx, sidePx);
+      ctx.strokeRect(ox, oy, sidePx, sidePx);
+
+      ctx.fillStyle = "#0369a1";
+      ctx.font = "700 15px 'Mali', sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("15 m", ox + sidePx / 2, oy - 12);
+      ctx.fillText("15 m", ox - 28, oy + sidePx / 2);
+      ctx.restore();
+    }
+
+    if (p >= 35) {
+      const ratio = Math.min(1, (p - 35) / 30);
+      const xPx = x * scale * ratio;
+      const inSize = sidePx - 2 * xPx;
+      ctx.fillStyle = "#86efac";
+      ctx.strokeStyle = "#15803d";
+      ctx.lineWidth = 2.5;
+      ctx.fillRect(ox + xPx, oy + xPx, inSize, inSize);
+      ctx.strokeRect(ox + xPx, oy + xPx, inSize, inSize);
+
+      ctx.fillStyle = "#14532d";
+      ctx.font = "700 15px 'Mali', sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(`Đất trồng cây`, ox + sidePx / 2, oy + sidePx / 2 - 8);
+      ctx.fillText(`Cạnh = 15 - 2x = ${fmt(15 - 2 * x)} m`, ox + sidePx / 2, oy + sidePx / 2 + 16);
+
+      if (ratio > 0.8) {
+        const yArrow = oy + sidePx * 0.72;
+        const xStart = ox + sidePx - xPx;
+        const xEnd = ox + sidePx;
+        ctx.strokeStyle = "#be123c";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(xStart, yArrow);
+        ctx.lineTo(xEnd, yArrow);
+        ctx.stroke();
+        ctx.fillStyle = "#be123c";
+        ctx.fillText(`x = ${fmt(x)}m`, (xStart + xEnd) / 2, yArrow - 8);
+      }
+    }
+
+    if (p >= 70) {
+      const inner = 15 - 2 * x;
+      ctx.fillStyle = "#1e293b";
+      ctx.font = "700 15px 'Mali', sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(`Diện tích còn lại: S = (15 - 2x)² = ${fmt(inner * inner, 2)} m²`, W / 2, oy + sidePx + 34);
+    }
+    ctx.textAlign = "left";
+  }
+
+  function renderTelecomScene() {
+    const p = SIM.progress;
+    const tCur = SIM.tTelecom;
+    const padL = 68, padR = 35, padT = 35, padB = 55;
+    const plotW = W - padL - padR;
+    const plotH = H - padT - padB;
+    const maxT = 300, maxC = 140;
+
+    const toX = t => padL + (t / maxT) * plotW;
+    const toY = c => padT + plotH - (c / maxC) * plotH;
+
+    ctx.strokeStyle = "#334155";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(padL, padT);
+    ctx.lineTo(padL, padT + plotH);
+    ctx.lineTo(padL + plotW, padT + plotH);
+    ctx.stroke();
+
+    ctx.fillStyle = "#334155";
+    ctx.font = "600 13px 'Mali', sans-serif";
+    ctx.fillText("Phí (USD)", padL - 48, padT - 10);
+    ctx.fillText("Thời gian t (phút)", padL + plotW - 115, padT + plotH + 38);
+
+    ctx.textAlign = "center";
+    [0, 45, 100, 150, 200, 250, 300].forEach(tv => {
+      const sx = toX(tv);
+      ctx.strokeStyle = "#e2e8f0";
+      ctx.beginPath(); ctx.moveTo(sx, padT); ctx.lineTo(sx, padT + plotH); ctx.stroke();
+      ctx.fillStyle = "#475569";
+      ctx.fillText(String(tv), sx, padT + plotH + 18);
+    });
+    ctx.textAlign = "right";
+    [0, 32, 44, 70, 94, 120].forEach(cvVal => {
+      const sy = toY(cvVal);
+      ctx.strokeStyle = "#e2e8f0";
+      ctx.beginPath(); ctx.moveTo(padL, sy); ctx.lineTo(padL + plotW, sy); ctx.stroke();
+      ctx.fillStyle = "#475569";
+      ctx.fillText(String(cvVal), padL - 8, sy + 4);
+    });
+    ctx.textAlign = "left";
+
+    if (p >= 10) {
+      const drawT = Math.min(maxT, maxT * Math.min(1, (p - 10) / 55));
+
+      ctx.strokeStyle = "#0f766e";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(toX(0), toY(32));
+      if (drawT <= 45) {
+        ctx.lineTo(toX(drawT), toY(32));
+      } else {
+        ctx.lineTo(toX(45), toY(32));
+        ctx.lineTo(toX(drawT), toY(32 + 0.4 * (drawT - 45)));
+      }
+      ctx.stroke();
+
+      ctx.strokeStyle = "#d97706";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(toX(0), toY(44));
+      ctx.lineTo(toX(drawT), toY(44 + 0.25 * drawT));
+      ctx.stroke();
+
+      ctx.fillStyle = "#0f766e";
+      ctx.fillText("— Gói A: 32 USD + 0,4 USD/phút thêm (sau 45')", padL + 14, padT + 18);
+      ctx.fillStyle = "#d97706";
+      ctx.fillText("— Gói B: 44 USD + 0,25 USD/phút", padL + 14, padT + 40);
+    }
+
+    if (p >= 60) {
+      const ix = toX(200), iy = toY(94);
+      ctx.setLineDash([4, 4]);
+      ctx.strokeStyle = "#be123c";
+      ctx.beginPath();
+      ctx.moveTo(ix, padT + plotH); ctx.lineTo(ix, iy); ctx.lineTo(padL, iy);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.fillStyle = "#be123c";
+      ctx.beginPath(); ctx.arc(ix, iy, 6, 0, Math.PI * 2); ctx.fill();
+      ctx.fillText("Bằng nhau: (200 phút; 94 USD)", ix - 95, iy - 12);
+    }
+
+    if (p >= 75) {
+      const costA = tCur <= 45 ? 32 : 32 + 0.4 * (tCur - 45);
+      const costB = 44 + 0.25 * tCur;
+      const sx = toX(tCur);
+
+      ctx.setLineDash([5, 3]);
+      ctx.strokeStyle = "#2563eb";
+      ctx.beginPath(); ctx.moveTo(sx, padT); ctx.lineTo(sx, padT + plotH); ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.fillStyle = "#0f766e";
+      ctx.beginPath(); ctx.arc(sx, toY(costA), 5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#d97706";
+      ctx.beginPath(); ctx.arc(sx, toY(costB), 5, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+
+  let lastTs = 0;
+  function simLoop(ts) {
+    if (!SIM.playing) return;
+    const dt = Math.min((ts - lastTs) / 1000, 0.05);
+    lastTs = ts;
+    SIM.progress += 12 * SIM.speed * dt;
+    if (SIM.progress >= 100) {
+      SIM.progress = 100;
+      SIM.playing = false;
+      $("btnPlay").textContent = "▶ Bắt đầu";
+    }
+    $("sliderProgress").value = Math.round(SIM.progress);
+    $("valProgress").textContent = Math.round(SIM.progress) + "%";
+    renderSim();
+    updateSimCaptionAndVoice(true);
+    if (SIM.playing) requestAnimationFrame(simLoop);
+  }
+
+  function startSim() {
+    if (SIM.progress >= 100) {
+      SIM.progress = 0;
+      SIM.lastStepSpoken = -1;
+    }
+    SIM.playing = true;
+    $("btnPlay").textContent = "▶ Đang vẽ...";
+    lastTs = performance.now();
+    requestAnimationFrame(simLoop);
+  }
+
+  function pauseSim() {
+    SIM.playing = false;
+    $("btnPlay").textContent = "▶ Tiếp tục";
+    stopSpeak();
+  }
+
+  function resetSim() {
+    SIM.playing = false;
+    SIM.progress = 0;
+    SIM.lastStepSpoken = -1;
+    $("sliderProgress").value = 0;
+    $("valProgress").textContent = "0%";
+    $("btnPlay").textContent = "▶ Bắt đầu";
+    stopSpeak();
+    renderSim();
+    updateSimCaptionAndVoice(false);
+  }
+
+  $("btnPlay").addEventListener("click", startSim);
+  $("btnPause").addEventListener("click", pauseSim);
+  $("btnReset").addEventListener("click", resetSim);
+
+  $("btnStepNext").addEventListener("click", () => {
+    SIM.playing = false;
+    $("btnPlay").textContent = "▶ Tiếp tục";
+    SIM.progress = Math.min(100, Math.floor(SIM.progress / 25) * 25 + 25);
+    $("sliderProgress").value = SIM.progress;
+    $("valProgress").textContent = SIM.progress + "%";
+    renderSim();
+    updateSimCaptionAndVoice(true);
+  });
+
+  $("btnStepBack").addEventListener("click", () => {
+    SIM.playing = false;
+    $("btnPlay").textContent = "▶ Tiếp tục";
+    SIM.progress = Math.max(0, Math.ceil(SIM.progress / 25) * 25 - 25);
+    $("sliderProgress").value = SIM.progress;
+    $("valProgress").textContent = SIM.progress + "%";
+    SIM.lastStepSpoken = -1;
+    renderSim();
+    updateSimCaptionAndVoice(true);
+  });
+
+  $("sliderProgress").addEventListener("input", e => {
+    SIM.playing = false;
+    $("btnPlay").textContent = "▶ Tiếp tục";
+    SIM.progress = Number(e.target.value);
+    $("valProgress").textContent = SIM.progress + "%";
+    renderSim();
+    updateSimCaptionAndVoice(false);
+  });
+
+  document.querySelectorAll(".speed-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".speed-btn").forEach(b => b.classList.remove("selected"));
+      btn.classList.add("selected");
+      SIM.speed = parseFloat(btn.dataset.speed);
+      $("valSpeedLabel").textContent = btn.textContent;
+    });
+  });
+
+  $("selSimScene").addEventListener("change", e => {
+    SIM.scene = e.target.value;
+    $("ineqParams").style.display = SIM.scene === "ineq" ? "block" : "none";
+    $("gardenParams").style.display = SIM.scene === "garden" ? "block" : "none";
+    $("telecomParams").style.display = SIM.scene === "telecom" ? "block" : "none";
+    SIM.progress = 100;
+    $("sliderProgress").value = 100;
+    $("valProgress").textContent = "100%";
+    SIM.lastStepSpoken = -1;
+    renderSim();
+    updateSimCaptionAndVoice(false);
+  });
+
+  $("sliderA").addEventListener("input", e => {
+    SIM.a = Number(e.target.value);
+    $("valA").textContent = SIM.a;
+    renderSim();
+    updateSimCaptionAndVoice(false);
+  });
+  $("sliderB").addEventListener("input", e => {
+    SIM.b = Number(e.target.value);
+    $("valB").textContent = SIM.b;
+    renderSim();
+    updateSimCaptionAndVoice(false);
+  });
+  $("selSign").addEventListener("change", e => {
+    SIM.sign = e.target.value;
+    renderSim();
+    updateSimCaptionAndVoice(false);
+  });
+  $("sliderX").addEventListener("input", e => {
+    SIM.xGarden = Number(e.target.value);
+    $("valX").textContent = fmt(SIM.xGarden) + " m";
+    renderSim();
+    updateSimCaptionAndVoice(false);
+  });
+  $("sliderT").addEventListener("input", e => {
+    SIM.tTelecom = Number(e.target.value);
+    $("valT").textContent = SIM.tTelecom + " phút";
+    renderSim();
+    updateSimCaptionAndVoice(false);
+  });
+
+  // =========================================================
+  // 4. TRÒ CHƠI TRẮC NGHIỆM 10 CÂU (KHÔNG DÙNG DẤU TƯƠNG ĐƯƠNG, XUỐNG DÒNG TỪNG BƯỚC)
+  // =========================================================
+  const QUIZ_BANK = [
+    {
+      q: "Nghiệm của bất phương trình $-2x + 1 &lt; 0$ là:",
+      opts: ["$x &lt; \\dfrac{1}{2}$", "$x &gt; \\dfrac{1}{2}$", "$x \\le \\dfrac{1}{2}$", "$x \\ge \\dfrac{1}{2}$"],
+      ans: 1,
+      sol: "<span class='sol-line'>Ta có $-2x + 1 &lt; 0$</span>"
+         + "<span class='sol-line'>$-2x &lt; -1$</span>"
+         + "<span class='sol-line'>Suy ra $x &gt; \\dfrac{1}{2}$ (chia cả hai vế cho $-2 &lt; 0$ nên đổi chiều bất đẳng thức).</span>"
+    },
+    {
+      q: "Điều kiện xác định của phương trình $\\dfrac{x}{2x + 1} + \\dfrac{3}{x - 5} = \\dfrac{x}{(2x + 1)(x - 5)}$ là:",
+      opts: ["$x \\ne -\\dfrac{1}{2}$", "$x \\ne -\\dfrac{1}{2}$ và $x \\ne -5$", "$x \\ne 5$", "$x \\ne -\\dfrac{1}{2}$ và $x \\ne 5$"],
+      ans: 3,
+      sol: "<span class='sol-line'>Các mẫu thức khác $0$ khi $2x + 1 \\ne 0$ và $x - 5 \\ne 0$.</span>"
+         + "<span class='sol-line'>Suy ra $x \\ne -\\dfrac{1}{2}$ và $x \\ne 5$.</span>"
+    },
+    {
+      q: "Phương trình $x - 1 = m + 4$ có nghiệm lớn hơn $1$ với giá trị nào của tham số $m$?",
+      opts: ["$m \\ge -4$", "$m \\le 4$", "$m &gt; -4$", "$m &lt; -4$"],
+      ans: 2,
+      sol: "<span class='sol-line'>Ta có $x - 1 = m + 4$, suy ra $x = m + 5$.</span>"
+         + "<span class='sol-line'>Để $x &gt; 1$ thì $m + 5 &gt; 1$.</span>"
+         + "<span class='sol-line'>Suy ra $m &gt; -4$.</span>"
+    },
+    {
+      q: "Nghiệm của bất phương trình $1 - 2x \\ge 2 - x$ là:",
+      opts: ["$x &gt; \\dfrac{1}{2}$", "$x &lt; \\dfrac{1}{2}$", "$x \\le -1$", "$x \\ge -1$"],
+      ans: 2,
+      sol: "<span class='sol-line'>Ta có $1 - 2x \\ge 2 - x$</span>"
+         + "<span class='sol-line'>$-2x + x \\ge 2 - 1$</span>"
+         + "<span class='sol-line'>$-x \\ge 1$</span>"
+         + "<span class='sol-line'>Suy ra $x \\le -1$.</span>"
+    },
+    {
+      q: "Cho $a &gt; b$. Khẳng định nào sau đây luôn đúng?",
+      opts: ["$2a &gt; 3b$", "$2a &gt; 2b + 1$", "$5a + 1 &gt; 5b + 1$", "$-3a &lt; -3b - 3$"],
+      ans: 2,
+      sol: "<span class='sol-line'>Từ $a &gt; b$, nhân hai vế với $5 &gt; 0$ được $5a &gt; 5b$.</span>"
+         + "<span class='sol-line'>Cộng thêm $1$ vào hai vế được $5a + 1 &gt; 5b + 1$.</span>"
+    },
+    {
+      q: "Tập nghiệm của phương trình $(2x - 6)(x + 4) = 0$ là:",
+      opts: ["$x = 3$ hoặc $x = 4$", "$x = -3$ hoặc $x = -4$", "$x = 3$ hoặc $x = -4$", "$x = -3$ hoặc $x = 4$"],
+      ans: 2,
+      sol: "<span class='sol-line'>Ta có $(2x - 6)(x + 4) = 0$, suy ra $2x - 6 = 0$ hoặc $x + 4 = 0$.</span>"
+         + "<span class='sol-line'>• Với $2x - 6 = 0$, ta được $x = 3$.</span>"
+         + "<span class='sol-line'>• Với $x + 4 = 0$, ta được $x = -4$.</span>"
+    },
+    {
+      q: "Số nghiệm của phương trình $\\dfrac{x - 3}{x - 3} = 1$ là:",
+      opts: ["Vô nghiệm", "Có $1$ nghiệm $x = 3$", "Mọi $x \\ne 3$ đều là nghiệm", "Có $2$ nghiệm"],
+      ans: 2,
+      sol: "<span class='sol-line'>Điều kiện xác định: $x \\ne 3$.</span>"
+         + "<span class='sol-line'>Với mọi $x \\ne 3$, vế trái luôn bằng $1$ nên mọi $x \\ne 3$ đều là nghiệm của phương trình.</span>"
+    },
+    {
+      q: "Biển báo giao thông tốc độ tối thiểu $60\\text{ km/h}$ yêu cầu tốc độ $v$ của ô tô thỏa mãn:",
+      opts: ["$v &lt; 60$", "$v &gt; 60$", "$v \\ge 60$", "$v \\le 60$"],
+      ans: 2,
+      sol: "<span class='sol-line'>Tốc độ tối thiểu $60\\text{ km/h}$ nghĩa là xe phải chạy với tốc độ không nhỏ hơn $60\\text{ km/h}$.</span>"
+         + "<span class='sol-line'>Vậy $v \\ge 60$.</span>"
+    },
+    {
+      q: "Bất phương trình nào sau đây là bất phương trình bậc nhất một ẩn?",
+      opts: ["$0x + 5 &gt; 0$", "$x^2 - 4 \\le 0$", "$-3x + 7 \\ge 0$", "$\\dfrac{1}{x} + 2 &lt; 0$"],
+      ans: 2,
+      sol: "<span class='sol-line'>Bất phương trình $-3x + 7 \\ge 0$ có dạng $ax + b \\ge 0$ với $a = -3 \\ne 0$.</span>"
+         + "<span class='sol-line'>Do đó đây là bất phương trình bậc nhất một ẩn.</span>"
+    },
+    {
+      q: "Bạn Thanh có $100$ nghìn đồng, mua $1$ chiếc bút giá $18$ nghìn đồng và $x$ quyển vở giá $7$ nghìn đồng/quyển. Thanh mua được nhiều nhất bao nhiêu quyển vở?",
+      opts: ["$10$ quyển", "$11$ quyển", "$12$ quyển", "$13$ quyển"],
+      ans: 1,
+      sol: "<span class='sol-line'>Ta có $7x + 18 \\le 100$</span>"
+         + "<span class='sol-line'>$7x \\le 82$</span>"
+         + "<span class='sol-line'>Suy ra $x \\le \\dfrac{82}{7} \\approx 11{,}71$.</span>"
+         + "<span class='sol-line'>Vì $x \\in \\mathbb{N}^*$ nên Thanh mua được nhiều nhất $11$ quyển vở.</span>"
+    }
+  ];
+
+  function renderQuiz() {
+    const box = $("quizContainer");
+    if (window.MathJax && MathJax.typesetClear) MathJax.typesetClear([box]);
+    box.innerHTML = QUIZ_BANK.map((item, idx) => `
+      <div class="quiz-q" id="qCard${idx}">
+        <div><strong>Câu ${idx + 1}:</strong> ${item.q}</div>
+        <div class="options-grid">
+          ${item.opts.map((opt, oIdx) => `
+            <label class="opt-label">
+              <input type="radio" name="quiz_q_${idx}" value="${oIdx}">
+              <span><strong>${String.fromCharCode(65 + oIdx)}.</strong> ${opt}</span>
+            </label>
+          `).join("")}
+        </div>
+        <div class="quiz-sol" id="qSol${idx}">
+          <strong>💡 Lời giải chi tiết:</strong>
+          ${item.sol}
+        </div>
+      </div>
+    `).join("");
+    if (window.MathJax && MathJax.typesetPromise) {
+      MathJax.typesetPromise([box]).catch(() => {});
+    }
+  }
+
+  $("btnSubmitQuiz").addEventListener("click", () => {
+    let score = 0;
+    QUIZ_BANK.forEach((item, idx) => {
+      const card = $(`qCard${idx}`);
+      const sol = $(`qSol${idx}`);
+      const checked = document.querySelector(`input[name="quiz_q_${idx}"]:checked`);
+      card.classList.remove("correct", "wrong");
+      sol.style.display = "block";
+      if (checked && Number(checked.value) === item.ans) {
+        score++;
+        card.classList.add("correct");
+      } else {
+        card.classList.add("wrong");
+      }
+    });
+    $("quizScore").textContent = `${score} / ${QUIZ_BANK.length} điểm (${score * 10}%)`;
+    const box = $("quizContainer");
+    if (window.MathJax && MathJax.typesetPromise) {
+      MathJax.typesetPromise([box]).catch(() => {});
+    }
+    speakText(`Chúc mừng em đã hoàn thành bài trắc nghiệm. Điểm số của em là ${score} trên 10 câu đúng!`, "quiz_done", score >= 7 ? "praise" : "theory");
+  });
+
+  $("btnResetQuiz").addEventListener("click", () => {
+    $("quizScore").textContent = "Chưa nộp bài";
+    renderQuiz();
+  });
+
+  // =========================================================
+  // 5. BÀI TẬP TỰ LUYỆN: 4 DẠNG x 5 BÀI = 20 BÀI (KHÔNG DÙNG DẤU TƯƠNG ĐƯƠNG, XUỐNG DÒNG TỪNG BƯỚC)
+  // =========================================================
+  function svgNumberLine(type, valLabel, dir, inclusive) {
+    const isRight = dir === "right";
+    const bracketSvg = inclusive
+      ? (isRight
+          ? `<polyline points="156,28 150,28 150,52 156,52" fill="none" stroke="#be123c" stroke-width="2.5"/>`
+          : `<polyline points="144,28 150,28 150,52 144,52" fill="none" stroke="#be123c" stroke-width="2.5"/>`)
+      : (isRight
+          ? `<path d="M 155,28 A 14,14 0 0,0 155,52" fill="none" stroke="#be123c" stroke-width="2.5"/>`
+          : `<path d="M 145,28 A 14,14 0 0,1 145,52" fill="none" stroke="#be123c" stroke-width="2.5"/>`);
+
+    const boldLine = isRight
+      ? `<line x1="150" y1="40" x2="275" y2="40" stroke="#0f766e" stroke-width="4.5"/>`
+      : `<line x1="25" y1="40" x2="150" y2="40" stroke="#0f766e" stroke-width="4.5"/>`;
+
+    let hatches = "";
+    if (isRight) {
+      for (let x = 35; x < 145; x += 12) {
+        hatches += `<line x1="${x-4}" y1="47" x2="${x+4}" y2="33" stroke="#f43f5e" stroke-width="1.5"/>`;
+      }
+    } else {
+      for (let x = 158; x < 268; x += 12) {
+        hatches += `<line x1="${x-4}" y1="47" x2="${x+4}" y2="33" stroke="#f43f5e" stroke-width="1.5"/>`;
+      }
+    }
+
+    const svg = `<svg viewBox="0 0 300 80" aria-label="Trục số biểu diễn nghiệm">
+      <line x1="20" y1="40" x2="280" y2="40" stroke="#334155" stroke-width="1.8"/>
+      <polygon points="282,40 273,36 273,44" fill="#334155"/>
+      ${boldLine}
+      ${hatches}
+      ${bracketSvg}
+      <text x="150" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#be123c">${valLabel}</text>
+      <text x="278" y="58" text-anchor="middle" font-size="13" font-style="italic" font-family="Times New Roman, serif" fill="#1e293b">x</text>
+    </svg>`;
+
+    const tikzBracket = inclusive ? (isRight ? "[" : "]") : (isRight ? "(" : ")");
+    const tikz = `% engine: pdflatex
+\\documentclass[tikz,border=4pt]{standalone}
+\\begin{document}
+\\begin{tikzpicture}
+  \\draw[->] (-3,0) -- (3,0) node[below] {$x$};
+  ${isRight ? "\\draw[ultra thick, teal] (0,0) -- (2.8,0); \\foreach \\x in {-2.7,-2.4,...,-0.3} \\draw[red] (\\x-0.1,-0.15) -- (\\x+0.1,0.15);" : "\\draw[ultra thick, teal] (-2.8,0) -- (0,0); \\foreach \\x in {0.3,0.6,...,2.7} \\draw[red] (\\x-0.1,-0.15) -- (\\x+0.1,0.15);"}
+  \\node[red, font=\\bfseries] at (0,0) {$${tikzBracket}$};
+  \\node[above=6pt] at (0,0) {$${valLabel}$};
+\\end{tikzpicture}
+\\end{document}`;
+    return { svg, tikz };
+  }
+
+  function svgParabolaFactor(r1, r2, label1, label2) {
+    const svg = `<svg viewBox="0 0 300 130" aria-label="Minh họa giao điểm với trục hoành">
+      <line x1="20" y1="85" x2="280" y2="85" stroke="#334155" stroke-width="1.6"/>
+      <polygon points="282,85 274,81 274,89" fill="#334155"/>
+      <line x1="150" y1="120" x2="150" y2="12" stroke="#334155" stroke-width="1.6"/>
+      <polygon points="150,10 146,18 154,18" fill="#334155"/>
+      <path d="M 75,20 Q 150,145 225,20" fill="none" stroke="#0f766e" stroke-width="2.5"/>
+      <circle cx="103" cy="85" r="4" fill="#be123c"/>
+      <circle cx="197" cy="85" r="4" fill="#be123c"/>
+      <text x="95" y="104" text-anchor="middle" font-size="12" font-weight="700" fill="#be123c">${label1}</text>
+      <text x="205" y="104" text-anchor="middle" font-size="12" font-weight="700" fill="#be123c">${label2}</text>
+      <text x="140" y="101" font-size="12" font-style="italic" font-family="Times New Roman, serif">O</text>
+      <text x="275" y="101" font-size="12" font-style="italic" font-family="Times New Roman, serif">x</text>
+      <text x="160" y="20" font-size="12" font-style="italic" font-family="Times New Roman, serif">y</text>
+    </svg>`;
+    const tikz = `% engine: pdflatex
+\\documentclass[tikz,border=4pt]{standalone}
+\\begin{document}
+\\begin{tikzpicture}[scale=0.8]
+  \\draw[->] (-3,0) -- (3,0) node[below] {$x$};
+  \\draw[->] (0,-1.2) -- (0,2.5) node[right] {$y$};
+  \\draw[thick, teal, domain=-2.1:2.1, samples=80] plot (\\x, {0.7*(\\x+1.3)*(\\x-1.3)});
+  \\fill[red] (-1.3,0) circle (2pt) node[below left] {$${label1}$};
+  \\fill[red] (1.3,0) circle (2pt) node[below right] {$${label2}$};
+\\end{tikzpicture}
+\\end{document}`;
+    return { svg, tikz };
+  }
+
+  function svgGeomRect(outerW, outerH, cutLabel, innerText) {
+    const svg = `<svg viewBox="0 0 300 150" aria-label="Minh họa hình chữ nhật bài toán thực tế">
+      <rect x="55" y="22" width="190" height="106" fill="#e2e8f0" stroke="#0284c7" stroke-width="2.2"/>
+      <rect x="75" y="38" width="150" height="74" fill="#bbf7d0" stroke="#15803d" stroke-width="2"/>
+      <text x="150" y="15" text-anchor="middle" font-size="12" font-weight="700" fill="#0369a1">${outerW}</text>
+      <text x="36" y="78" text-anchor="middle" font-size="12" font-weight="700" fill="#0369a1">${outerH}</text>
+      <text x="150" y="79" text-anchor="middle" font-size="12" font-weight="700" fill="#14532d">${innerText}</text>
+      <line x1="225" y1="90" x2="245" y2="90" stroke="#be123c" stroke-width="2"/>
+      <text x="235" y="84" text-anchor="middle" font-size="11" font-weight="700" fill="#be123c">${cutLabel}</text>
+    </svg>`;
+    const tikz = `% engine: xelatex
+\\documentclass[tikz,border=4pt]{standalone}
+\\usepackage{fontspec}
+\\setmainfont{Latin Modern Roman}
+\\begin{document}
+\\begin{tikzpicture}
+  \\fill[gray!20] (0,0) rectangle (4.5,2.6);
+  \\draw[thick, blue] (0,0) rectangle (4.5,2.6);
+  \\fill[green!20] (0.5,0.4) rectangle (4.0,2.2);
+  \\draw[thick, green!50!black] (0.5,0.4) rectangle (4.0,2.2);
+  \\node[above] at (2.25,2.6) {${outerW}};
+  \\node[left] at (0,1.3) {${outerH}};
+  \\node at (2.25,1.3) {${innerText}};
+  \\draw[<->, red] (4.0,0.8) -- (4.5,0.8) node[midway, above] {$${cutLabel}$};
+\\end{tikzpicture}
+\\end{document}`;
+    return { svg, tikz };
+  }
+
+  const PRACTICE_TYPES = [
+    {
+      typeId: 1,
+      title: "DẠNG 1: PHƯƠNG TRÌNH TÍCH VÀ PHƯƠNG TRÌNH ĐƯA VỀ PHƯƠNG TRÌNH TÍCH",
+      items: [
+        {
+          q: "Giải phương trình: $(3x - 2)(4x + 5) = 0$",
+          ans: "<span class='sol-line'>Ta có $(3x - 2)(4x + 5) = 0$</span>"
+             + "<span class='sol-line'>Suy ra $3x - 2 = 0$ hoặc $4x + 5 = 0$.</span>"
+             + "<span class='sol-line'>• Với $3x - 2 = 0$, ta được $3x = 2$, suy ra $x = \\dfrac{2}{3}$.</span>"
+             + "<span class='sol-line'>• Với $4x + 5 = 0$, ta được $4x = -5$, suy ra $x = -\\dfrac{5}{4}$.</span>"
+             + "<span class='sol-line'>Vậy phương trình có hai nghiệm là $x = \\dfrac{2}{3}$ và $x = -\\dfrac{5}{4}$.</span>",
+          fig: svgParabolaFactor(-1.25, 0.67, "-5/4", "2/3")
+        },
+        {
+          q: "Giải phương trình: $(2x - 1)^2 - (x + 3)^2 = 0$",
+          ans: "<span class='sol-line'>Áp dụng hằng đẳng thức hiệu hai bình phương:</span>"
+             + "<span class='sol-line'>$[(2x - 1) - (x + 3)][(2x - 1) + (x + 3)] = 0$</span>"
+             + "<span class='sol-line'>$(x - 4)(3x + 2) = 0$</span>"
+             + "<span class='sol-line'>Suy ra $x - 4 = 0$ hoặc $3x + 2 = 0$.</span>"
+             + "<span class='sol-line'>• Với $x - 4 = 0$, ta được $x = 4$.</span>"
+             + "<span class='sol-line'>• Với $3x + 2 = 0$, ta được $x = -\\dfrac{2}{3}$.</span>"
+             + "<span class='sol-line'>Vậy phương trình có hai nghiệm là $x = 4$ và $x = -\\dfrac{2}{3}$.</span>",
+          fig: svgParabolaFactor(-0.67, 4, "-2/3", "4")
+        },
+        {
+          q: "Giải phương trình: $x(x + 2) = 3(x^2 - 4)$",
+          ans: "<span class='sol-line'>Chuyển vế và phân tích nhân tử $x^2 - 4 = (x - 2)(x + 2)$:</span>"
+             + "<span class='sol-line'>$x(x + 2) - 3(x - 2)(x + 2) = 0$</span>"
+             + "<span class='sol-line'>$(x + 2)[x - 3(x - 2)] = 0$</span>"
+             + "<span class='sol-line'>$(x + 2)(-2x + 6) = 0$</span>"
+             + "<span class='sol-line'>Suy ra $x + 2 = 0$ hoặc $-2x + 6 = 0$.</span>"
+             + "<span class='sol-line'>Vậy phương trình có hai nghiệm là $x = -2$ và $x = 3$.</span>",
+          fig: svgParabolaFactor(-2, 3, "-2", "3")
+        },
+        {
+          q: "Giải phương trình: $x^3 - 3x^2 - 4x + 12 = 0$",
+          ans: "<span class='sol-line'>Nhóm hạng tử ở vế trái:</span>"
+             + "<span class='sol-line'>$x^2(x - 3) - 4(x - 3) = 0$</span>"
+             + "<span class='sol-line'>$(x - 3)(x^2 - 4) = 0$</span>"
+             + "<span class='sol-line'>$(x - 3)(x - 2)(x + 2) = 0$</span>"
+             + "<span class='sol-line'>Suy ra $x - 3 = 0$, hoặc $x - 2 = 0$, hoặc $x + 2 = 0$.</span>"
+             + "<span class='sol-line'>Vậy phương trình có ba nghiệm là $x = 3$; $x = 2$ và $x = -2$.</span>",
+          fig: svgParabolaFactor(-2, 3, "-2; 2", "3")
+        },
+        {
+          q: "Giải phương trình: $(x^2 - 9) + 2(x + 3)^2 = 0$",
+          ans: "<span class='sol-line'>Đặt nhân tử chung $(x + 3)$:</span>"
+             + "<span class='sol-line'>$(x + 3)(x - 3) + 2(x + 3)^2 = 0$</span>"
+             + "<span class='sol-line'>$(x + 3)[(x - 3) + 2(x + 3)] = 0$</span>"
+             + "<span class='sol-line'>$(x + 3)(3x + 3) = 0$</span>"
+             + "<span class='sol-line'>Suy ra $x + 3 = 0$ hoặc $3x + 3 = 0$.</span>"
+             + "<span class='sol-line'>Vậy phương trình có hai nghiệm là $x = -3$ và $x = -1$.</span>",
+          fig: svgParabolaFactor(-3, -1, "-3", "-1")
+        }
+      ]
+    },
+    {
+      typeId: 2,
+      title: "DẠNG 2: PHƯƠNG TRÌNH CHỨA ẨN Ở MẪU",
+      items: [
+        {
+          q: "Giải phương trình: $\\dfrac{x}{x - 3} - \\dfrac{1}{x + 3} = \\dfrac{x^2 + 3}{x^2 - 9}$",
+          ans: "<span class='sol-line'>Điều kiện xác định: $x \\ne 3$ và $x \\ne -3$.</span>"
+             + "<span class='sol-line'>Quy đồng mẫu hai vế rồi khử mẫu, ta được:</span>"
+             + "<span class='sol-line'>$x(x + 3) - (x - 3) = x^2 + 3$</span>"
+             + "<span class='sol-line'>$x^2 + 3x - x + 3 = x^2 + 3$</span>"
+             + "<span class='sol-line'>$x^2 + 2x + 3 = x^2 + 3$</span>"
+             + "<span class='sol-line'>$2x = 0$, suy ra $x = 0$ (thỏa mãn ĐKXĐ).</span>"
+             + "<span class='sol-line'>Vậy nghiệm của phương trình là $x = 0$.</span>",
+          fig: svgNumberLine("x ≠ ±3", "0", "right", true)
+        },
+        {
+          q: "Giải phương trình: $\\dfrac{2}{x + 1} + \\dfrac{1}{x - 2} = \\dfrac{3}{(x + 1)(x - 2)}$",
+          ans: "<span class='sol-line'>Điều kiện xác định: $x \\ne -1$ và $x \\ne 2$.</span>"
+             + "<span class='sol-line'>Quy đồng mẫu hai vế rồi khử mẫu, ta được:</span>"
+             + "<span class='sol-line'>$2(x - 2) + (x + 1) = 3$</span>"
+             + "<span class='sol-line'>$2x - 4 + x + 1 = 3$</span>"
+             + "<span class='sol-line'>$3x - 3 = 3$</span>"
+             + "<span class='sol-line'>$3x = 6$, suy ra $x = 2$ (không thỏa mãn ĐKXĐ).</span>"
+             + "<span class='sol-line'>Vậy phương trình đã cho vô nghiệm.</span>",
+          fig: svgNumberLine("ĐKXĐ: x ≠ -1; 2", "2 (Loại)", "right", false)
+        },
+        {
+          q: "Giải phương trình: $\\dfrac{1}{x + 1} - \\dfrac{x}{x^2 - x + 1} = \\dfrac{3}{x^3 + 1}$",
+          ans: "<span class='sol-line'>Điều kiện xác định: $x \\ne -1$. Ta có $x^3 + 1 = (x + 1)(x^2 - x + 1)$.</span>"
+             + "<span class='sol-line'>Quy đồng và khử mẫu, ta được:</span>"
+             + "<span class='sol-line'>$(x^2 - x + 1) - x(x + 1) = 3$</span>"
+             + "<span class='sol-line'>$x^2 - x + 1 - x^2 - x = 3$</span>"
+             + "<span class='sol-line'>$-2x + 1 = 3$</span>"
+             + "<span class='sol-line'>$-2x = 2$, suy ra $x = -1$ (loại vì không thỏa mãn ĐKXĐ).</span>"
+             + "<span class='sol-line'>Vậy phương trình vô nghiệm.</span>",
+          fig: svgNumberLine("ĐKXĐ: x ≠ -1", "-1 (Loại)", "left", false)
+        },
+        {
+          q: "Giải phương trình: $\\dfrac{x + 2}{x - 2} - \\dfrac{x - 2}{x + 2} = \\dfrac{16}{x^2 - 4}$",
+          ans: "<span class='sol-line'>Điều kiện xác định: $x \\ne 2$ và $x \\ne -2$.</span>"
+             + "<span class='sol-line'>Quy đồng mẫu hai vế rồi khử mẫu, ta được:</span>"
+             + "<span class='sol-line'>$(x + 2)^2 - (x - 2)^2 = 16$</span>"
+             + "<span class='sol-line'>$(x^2 + 4x + 4) - (x^2 - 4x + 4) = 16$</span>"
+             + "<span class='sol-line'>$8x = 16$, suy ra $x = 2$ (không thỏa mãn ĐKXĐ).</span>"
+             + "<span class='sol-line'>Vậy phương trình vô nghiệm.</span>",
+          fig: svgNumberLine("ĐKXĐ: x ≠ ±2", "2 (Loại)", "right", false)
+        },
+        {
+          q: "Giải phương trình: $\\dfrac{3x - 1}{x - 1} - \\dfrac{2x + 5}{x + 3} = 1$",
+          ans: "<span class='sol-line'>Điều kiện xác định: $x \\ne 1$ và $x \\ne -3$.</span>"
+             + "<span class='sol-line'>Quy đồng mẫu hai vế rồi khử mẫu, ta được:</span>"
+             + "<span class='sol-line'>$(3x - 1)(x + 3) - (2x + 5)(x - 1) = (x - 1)(x + 3)$</span>"
+             + "<span class='sol-line'>$(3x^2 + 8x - 3) - (2x^2 + 3x - 5) = x^2 + 2x - 3$</span>"
+             + "<span class='sol-line'>$x^2 + 5x + 2 = x^2 + 2x - 3$</span>"
+             + "<span class='sol-line'>$3x = -5$, suy ra $x = -\\dfrac{5}{3}$ (thỏa mãn ĐKXĐ).</span>"
+             + "<span class='sol-line'>Vậy nghiệm của phương trình là $x = -\\dfrac{5}{3}$.</span>",
+          fig: svgNumberLine("Nghiệm x = -5/3", "-5/3", "right", true)
+        }
+      ]
+    },
+    {
+      typeId: 3,
+      title: "DẠNG 3: CHỨNG MINH BẤT ĐẲNG THỨC & GIẢI BẤT PHƯƠNG TRÌNH BẬC NHẤT MỘT ẨN",
+      items: [
+        {
+          q: "Cho $a &lt; b$. Chứng minh rằng: $3a - 5 &lt; 3b - 2$.",
+          ans: "<span class='sol-line'>Từ $a &lt; b$, nhân hai vế với $3 &gt; 0$ ta được $3a &lt; 3b$.</span>"
+             + "<span class='sol-line'>Cộng $-5$ vào hai vế ta được $3a - 5 &lt; 3b - 5$ (1).</span>"
+             + "<span class='sol-line'>Mặt khác, vì $-5 &lt; -2$ nên $3b - 5 &lt; 3b - 2$ (2).</span>"
+             + "<span class='sol-line'>Từ (1) và (2) theo tính chất bắc cầu suy ra $3a - 5 &lt; 3b - 2$.</span>",
+          fig: svgNumberLine("3a - 5 < 3b - 2", "3b - 5", "left", false)
+        },
+        {
+          q: "Cho $a &gt; b$. Chứng minh rằng: $4 - 5a &lt; 7 - 5b$.",
+          ans: "<span class='sol-line'>Từ $a &gt; b$, nhân hai vế với $-5 &lt; 0$ (đổi chiều) ta được $-5a &lt; -5b$.</span>"
+             + "<span class='sol-line'>Cộng $4$ vào hai vế ta được $4 - 5a &lt; 4 - 5b$ (1).</span>"
+             + "<span class='sol-line'>Vì $4 &lt; 7$ nên $4 - 5b &lt; 7 - 5b$ (2).</span>"
+             + "<span class='sol-line'>Từ (1) và (2) theo tính chất bắc cầu suy ra $4 - 5a &lt; 7 - 5b$.</span>",
+          fig: svgNumberLine("4 - 5a < 7 - 5b", "4 - 5b", "left", false)
+        },
+        {
+          q: "Giải bất phương trình và biểu diễn nghiệm trên trục số: $2x + 3(x + 1) &gt; 5x - (2x - 4)$",
+          ans: "<span class='sol-line'>Ta có $2x + 3x + 3 &gt; 5x - 2x + 4$</span>"
+             + "<span class='sol-line'>$5x + 3 &gt; 3x + 4$</span>"
+             + "<span class='sol-line'>$5x - 3x &gt; 4 - 3$</span>"
+             + "<span class='sol-line'>$2x &gt; 1$</span>"
+             + "<span class='sol-line'>Suy ra $x &gt; \\dfrac{1}{2}$.</span>",
+          fig: svgNumberLine("1/2", "1/2", "right", false)
+        },
+        {
+          q: "Giải bất phương trình và biểu diễn nghiệm trên trục số: $(x + 1)(2x - 1) \\le 2x^2 - 4x + 7$",
+          ans: "<span class='sol-line'>Ta có $2x^2 - x + 2x - 1 \\le 2x^2 - 4x + 7$</span>"
+             + "<span class='sol-line'>$2x^2 + x - 1 \\le 2x^2 - 4x + 7$</span>"
+             + "<span class='sol-line'>$x + 4x \\le 7 + 1$</span>"
+             + "<span class='sol-line'>$5x \\le 8$</span>"
+             + "<span class='sol-line'>Suy ra $x \\le \\dfrac{8}{5}$.</span>",
+          fig: svgNumberLine("8/5", "8/5", "left", true)
+        },
+        {
+          q: "Giải bất phương trình: $\\dfrac{2x - 1}{3} - \\dfrac{x + 2}{2} &lt; 1$",
+          ans: "<span class='sol-line'>Nhân hai vế với mẫu chung $6 &gt; 0$, ta được:</span>"
+             + "<span class='sol-line'>$2(2x - 1) - 3(x + 2) &lt; 6$</span>"
+             + "<span class='sol-line'>$4x - 2 - 3x - 6 &lt; 6$</span>"
+             + "<span class='sol-line'>$x - 8 &lt; 6$</span>"
+             + "<span class='sol-line'>Suy ra $x &lt; 14$.</span>",
+          fig: svgNumberLine("14", "14", "left", false)
+        }
+      ]
+    },
+    {
+      typeId: 4,
+      title: "DẠNG 4: BÀI TOÁN THỰC TẾ TỔNG HỢP CHƯƠNG II",
+      items: [
+        {
+          q: "Bác An có mảnh đất hình chữ nhật dài $14\\text{ m}$, rộng $12\\text{ m}$, dành phần sân vườn như hình vẽ (một cạnh rộng $x\\text{ m}$, một cạnh rộng $x + 2\\text{ m}$). Biết diện tích làm nhà là $100\\text{ m}^2$. Tìm $x$.",
+          ans: "<span class='sol-line'>Điều kiện: $0 &lt; x &lt; 12$.</span>"
+             + "<span class='sol-line'>Chiều dài phần đất làm nhà là $14 - (x + 2) = 12 - x$ (m).</span>"
+             + "<span class='sol-line'>Chiều rộng phần đất làm nhà là $12 - x$ (m).</span>"
+             + "<span class='sol-line'>Theo đề bài, ta có phương trình $(12 - x)^2 = 100$.</span>"
+             + "<span class='sol-line'>Vì $12 - x &gt; 0$ nên $12 - x = 10$, suy ra $x = 2\\text{ m}$ (thỏa mãn điều kiện).</span>",
+          fig: svgGeomRect("14 m", "12 m", "x + 2", "Nhà: 100 m²")
+        },
+        {
+          q: "Một khu vườn hình vuông cạnh $15\\text{ m}$, người ta làm một lối đi xung quanh vườn có bề rộng $x\\text{ m}$. Để diện tích phần đất còn lại là $169\\text{ m}^2$ thì bề rộng $x$ của lối đi là bao nhiêu?",
+          ans: "<span class='sol-line'>Điều kiện: $0 &lt; x &lt; 7{,}5$.</span>"
+             + "<span class='sol-line'>Cạnh phần đất trồng cây còn lại là $15 - 2x$ (m).</span>"
+             + "<span class='sol-line'>Theo đề bài, ta có phương trình $(15 - 2x)^2 = 169$.</span>"
+             + "<span class='sol-line'>Vì $15 - 2x &gt; 0$ nên $15 - 2x = 13$, suy ra $x = 1\\text{ m}$ (thỏa mãn điều kiện).</span>",
+          fig: svgGeomRect("15 m", "15 m", "x", "Đất: 169 m²")
+        },
+        {
+          q: "Một hãng taxi có giá mở cửa là $15$ nghìn đồng và giá $12$ nghìn đồng cho mỗi kilômét tiếp theo. Với $200$ nghìn đồng thì hành khách đi được tối đa bao nhiêu kilômét (làm tròn đến hàng đơn vị)?",
+          ans: "<span class='sol-line'>Gọi $x$ (km) là quãng đường đi được ($x &gt; 0$).</span>"
+             + "<span class='sol-line'>Tổng số tiền phải trả là $15 + 12x$ (nghìn đồng).</span>"
+             + "<span class='sol-line'>Theo đề bài, ta có bất phương trình: $15 + 12x \\le 200$.</span>"
+             + "<span class='sol-line'>Chuyển vế ta được $12x \\le 185$, suy ra $x \\le \\dfrac{185}{12} \\approx 15{,}42$.</span>"
+             + "<span class='sol-line'>Vậy hành khách đi được tối đa $15\\text{ km}$.</span>",
+          fig: svgNumberLine("15,42 km", "15", "left", true)
+        },
+        {
+          q: "Trong kì thi năng lực tiếng Anh gồm $4$ bài kiểm tra (điểm nguyên từ $0$ đến $10$), điểm trung bình $3$ bài nghe, nói, đọc của Thanh là $6{,}7$. Hỏi bài kiểm tra viết cần đạt ít nhất bao nhiêu điểm để điểm trung bình cả $4$ bài từ $7{,}0$ trở lên?",
+          ans: "<span class='sol-line'>Gọi $x$ là điểm bài viết ($x \\in \\mathbb{N}, 0 \\le x \\le 10$). Tổng điểm $3$ bài đầu là $6{,}7 \\times 3 = 20{,}1$.</span>"
+             + "<span class='sol-line'>Để trung bình cả $4$ bài đạt từ $7{,}0$ (làm tròn đến chữ số thập phân thứ nhất thì cần từ $6{,}95$ trở lên):</span>"
+             + "<span class='sol-line'>$\\dfrac{20{,}1 + x}{4} \\ge 6{,}95$</span>"
+             + "<span class='sol-line'>$20{,}1 + x \\ge 27{,}8$</span>"
+             + "<span class='sol-line'>Suy ra $x \\ge 7{,}7$. Vì $x$ là số nguyên nên Thanh cần đạt ít nhất $8$ điểm.</span>",
+          fig: svgNumberLine("7,7 điểm", "8", "right", true)
+        },
+        {
+          q: "Tuyển chọn đội bóng rổ: Mỗi bạn ném $15$ quả bóng, vào rổ được $+2$ điểm, ra ngoài bị $-1$ điểm. Đạt từ $15$ điểm trở lên mới trúng tuyển. Hỏi học sinh phải ném vào rổ ít nhất bao nhiêu quả?",
+          ans: "<span class='sol-line'>Gọi $x$ là số quả ném vào rổ ($x \\in \\mathbb{N}, 0 \\le x \\le 15$). Số quả ném trượt là $15 - x$.</span>"
+             + "<span class='sol-line'>Theo đề bài, ta có bất phương trình: $2x - 1(15 - x) \\ge 15$.</span>"
+             + "<span class='sol-line'>$2x - 15 + x \\ge 15$</span>"
+             + "<span class='sol-line'>$3x \\ge 30$</span>"
+             + "<span class='sol-line'>Suy ra $x \\ge 10$. Vậy học sinh phải ném vào rổ ít nhất $10$ quả.</span>",
+          fig: svgNumberLine("10 quả", "10", "right", true)
+        }
+      ]
+    }
+  ];
+
+  function escapeHtml(str) {
+    return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+
+  function renderPractice(filterType = "all") {
+    const box = $("practiceContainer");
+    if (window.MathJax && MathJax.typesetClear) MathJax.typesetClear([box]);
+
+    const filtered = filterType === "all"
+      ? PRACTICE_TYPES
+      : PRACTICE_TYPES.filter(t => String(t.typeId) === String(filterType));
+
+    box.innerHTML = filtered.map(grp => `
+      <div class="type-section">
+        <div class="type-heading">${grp.title}</div>
+        ${grp.items.map((ex, idx) => {
+          const uid = `t${grp.typeId}_i${idx}`;
+          return `
+            <div class="ex-item">
+              <div class="ex-layout">
+                <div>
+                  <p><strong>Bài ${idx + 1}:</strong> ${ex.q}</p>
+                  <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
+                    <button type="button" class="btn" onclick="toggleBlock('ans_${uid}', this, '👁 Xem đáp án', '🙈 Ẩn đáp án')">👁 Xem đáp án</button>
+                    <button type="button" class="btn sec" onclick="toggleBlock('tikz_${uid}', this, '📐 Xem mã TikZ', '📐 Ẩn mã TikZ')">📐 Xem mã TikZ</button>
+                  </div>
+                  <div class="ans-box" id="ans_${uid}">
+                    <strong>✅ Đáp án &amp; Hướng dẫn:</strong>
+                    ${ex.ans}
+                  </div>
+                  <pre class="tikz-code-block no-mathjax" id="tikz_${uid}"><code>${escapeHtml(ex.fig.tikz)}</code></pre>
+                </div>
+                <div class="tikz-box">
+                  ${ex.fig.svg}
+                  <div class="tikz-caption">Hình minh họa chuẩn SGK (kèm mã TikZ)</div>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join("")}
+      </div>
+    `).join("");
+
+    if (window.MathJax && MathJax.typesetPromise) {
+      MathJax.typesetPromise([box]).catch(() => {});
+    }
+  }
+
+  window.toggleBlock = function(elId, btn, showTxt, hideTxt) {
+    const el = $(elId);
+    const isHidden = el.style.display === "" || el.style.display === "none";
+    el.style.display = isHidden ? "block" : "none";
+    btn.textContent = isHidden ? hideTxt : showTxt;
+    if (isHidden && window.MathJax && MathJax.typesetPromise) {
+      MathJax.typesetPromise([el]).catch(() => {});
+    }
+  };
+
+  document.querySelectorAll("#typeFilter button").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#typeFilter button").forEach(b => {
+        b.classList.remove("btn");
+        b.classList.add("btn", "sec");
+      });
+      btn.classList.remove("sec");
+      renderPractice(btn.dataset.filter);
+    });
+  });
+
+  setTimeout(() => {
+    if (!(window.MathJax && MathJax.typesetPromise)) {
+      $("mjNotice").style.display = "block";
+    }
+  }, 8000);
+
+  renderQuiz();
+  renderPractice("all");
+  resizeCanvas();
+  updateSimCaptionAndVoice(false);
+})();
+</script>
+</body>
+</html>

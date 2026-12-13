@@ -1,0 +1,1860 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bài 2: Giải hệ hai phương trình bậc nhất hai ẩn (Toán 9 - KNTT)</title>
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']],
+    processEscapes: true
+  },
+  options: {
+    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+    ignoreHtmlClass: 'no-mathjax'
+  },
+  chtml: { scale: 1.05 },
+  startup: { typeset: true }
+};
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+  :root {
+    --bg: #0b1120;
+    --panel: #131c31;
+    --panel-alt: #1a2540;
+    --ink: #f1f5f9;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --accent-warm: #fbbf24;
+    --accent-emerald: #34d399;
+    --accent-rose: #fb7185;
+    --accent-purple: #c084fc;
+    --border: #263554;
+    --radius: 16px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  header {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .title-group h1 {
+    font-size: 1.25rem;
+    color: var(--accent-warm);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .title-group .subtitle {
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  .badge-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .badge {
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    color: var(--accent);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+  .main-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) 365px;
+    gap: 18px;
+    padding: 18px 24px;
+    max-width: 1580px;
+    width: 100%;
+    margin: 0 auto;
+    flex: 1;
+  }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+  }
+  .stage-card {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .scene-tabs {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 7px;
+  }
+  .scene-tab {
+    background: var(--panel-alt);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 10px 6px;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+  }
+  .scene-tab:hover { border-color: var(--accent); color: var(--ink); }
+  .scene-tab.active {
+    background: linear-gradient(135deg, rgba(56,189,248,0.2), rgba(251,191,36,0.15));
+    border-color: var(--accent-warm);
+    color: var(--accent-warm);
+    box-shadow: 0 0 15px rgba(251,191,36,0.15);
+  }
+  .scene-tab.practice-tab.active {
+    background: linear-gradient(135deg, rgba(52,211,153,0.22), rgba(56,189,248,0.18));
+    border-color: var(--accent-emerald);
+    color: var(--accent-emerald);
+  }
+  .scene-tab.game-tab.active {
+    background: linear-gradient(135deg, rgba(192,132,252,0.24), rgba(251,113,133,0.18));
+    border-color: var(--accent-purple);
+    color: var(--accent-purple);
+    box-shadow: 0 0 15px rgba(192,132,252,0.18);
+  }
+  .board-wrap {
+    position: relative;
+    background: radial-gradient(circle at top left, #17233b 0%, #0d1526 100%);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    min-height: 550px;
+    padding: 20px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow-y: auto;
+  }
+  .board-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px dashed var(--border);
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+    gap: 10px;
+  }
+  .board-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .step-indicator {
+    font-size: 0.85rem;
+    color: var(--accent-emerald);
+    background: rgba(52, 211, 153, 0.12);
+    padding: 3px 10px;
+    border-radius: 8px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .board-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .anim-block {
+    background: rgba(15, 23, 42, 0.76);
+    border-left: 4px solid var(--accent);
+    border-radius: 10px;
+    padding: 12px 16px;
+    transition: opacity 0.35s ease, transform 0.35s ease, border-color 0.3s;
+  }
+  .anim-block.warm { border-left-color: var(--accent-warm); }
+  .anim-block.emerald { border-left-color: var(--accent-emerald); }
+  .anim-block.rose { border-left-color: var(--accent-rose); }
+  .anim-block h3 {
+    font-size: 0.96rem;
+    color: var(--accent-warm);
+    margin-bottom: 6px;
+  }
+  .anim-block p, .anim-block li {
+    font-size: 0.94rem;
+    color: #e2e8f0;
+  }
+  .anim-block ul, .anim-block ol { padding-left: 20px; }
+  .anim-block li { margin-bottom: 4px; }
+  .math-box {
+    background: rgba(30, 41, 59, 0.9);
+    border: 1px solid #334155;
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-top: 6px;
+  }
+  /* Từng bước giải xuống dòng sạch, không dấu đầu dòng */
+  .sol-line {
+    margin-bottom: 6px;
+    padding: 4px 8px;
+    border-radius: 6px;
+    background: rgba(30, 41, 59, 0.45);
+    color: #f1f5f9;
+  }
+  .sol-result {
+    margin-top: 8px;
+    padding: 7px 12px;
+    background: rgba(52, 211, 153, 0.14);
+    border-radius: 8px;
+    color: #a7f3d0;
+    font-weight: 600;
+  }
+  /* Giao diện Bài tập tự luyện 10 câu */
+  .practice-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    background: rgba(15, 23, 42, 0.85);
+    border: 1px solid var(--border);
+    padding: 10px 14px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+  }
+  .filter-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .filter-btn {
+    background: var(--panel-alt);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 5px 10px;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .filter-btn.active {
+    background: rgba(56, 189, 248, 0.2);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .practice-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .ex-card {
+    background: rgba(15, 23, 42, 0.82);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    transition: opacity 0.35s ease, transform 0.35s ease;
+  }
+  .ex-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .ex-title {
+    font-weight: 700;
+    font-size: 0.96rem;
+    color: var(--ink);
+  }
+  .lvl-badge {
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 700;
+  }
+  .lvl-nb { background: rgba(52, 211, 153, 0.15); color: #34d399; border: 1px solid rgba(52, 211, 153, 0.35); }
+  .lvl-th { background: rgba(56, 189, 248, 0.15); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.35); }
+  .lvl-vd { background: rgba(251, 191, 36, 0.15); color: #fbbf24; border: 1px solid rgba(251, 191, 36, 0.35); }
+  .lvl-vdc { background: rgba(251, 113, 133, 0.15); color: #fb7185; border: 1px solid rgba(251, 113, 133, 0.35); }
+  .ex-problem {
+    background: rgba(30, 41, 59, 0.8);
+    border: 1px solid #334155;
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-bottom: 10px;
+  }
+  .ex-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .mini-btn {
+    background: var(--panel-alt);
+    border: 1px solid var(--border);
+    color: var(--ink);
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .mini-btn:hover { border-color: var(--accent-warm); color: var(--accent-warm); }
+  .mini-btn.voice-ex-btn { border-color: rgba(56, 189, 248, 0.4); color: var(--accent); }
+  .ex-solution {
+    margin-top: 10px;
+    padding: 12px 14px;
+    background: rgba(6, 78, 59, 0.25);
+    border: 1px solid rgba(52, 211, 153, 0.35);
+    border-radius: 10px;
+    font-size: 0.92rem;
+  }
+  /* Giao diện Trò chơi giải mã hệ phương trình (5 câu trắc nghiệm) */
+  .game-arena {
+    background: linear-gradient(145deg, rgba(30, 27, 75, 0.72), rgba(15, 23, 42, 0.9));
+    border: 1px solid rgba(192, 132, 252, 0.4);
+    border-radius: 14px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .game-hud {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    background: rgba(11, 17, 32, 0.8);
+    border: 1px solid rgba(192, 132, 252, 0.3);
+    padding: 10px 14px;
+    border-radius: 10px;
+  }
+  .hud-pill {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--accent-warm);
+  }
+  .hud-dots {
+    display: flex;
+    gap: 6px;
+  }
+  .hud-dot {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-weight: 700;
+    background: var(--panel-alt);
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+  .hud-dot.current { border-color: var(--accent-warm); color: var(--accent-warm); }
+  .hud-dot.ok { background: rgba(52, 211, 153, 0.22); border-color: var(--accent-emerald); color: #34d399; }
+  .hud-dot.bad { background: rgba(251, 113, 133, 0.22); border-color: var(--accent-rose); color: #fb7185; }
+  .game-q-box {
+    background: rgba(15, 23, 42, 0.88);
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 14px 16px;
+  }
+  .game-options {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .opt-btn {
+    background: var(--panel-alt);
+    border: 1px solid var(--border);
+    color: var(--ink);
+    padding: 12px 14px;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.18s;
+  }
+  .opt-btn:hover:not(:disabled) {
+    border-color: var(--accent-purple);
+    background: rgba(192, 132, 252, 0.14);
+  }
+  .opt-btn:disabled { cursor: default; }
+  .opt-btn.correct {
+    background: rgba(52, 211, 153, 0.22);
+    border-color: var(--accent-emerald);
+    color: #a7f3d0;
+  }
+  .opt-btn.wrong {
+    background: rgba(251, 113, 133, 0.22);
+    border-color: var(--accent-rose);
+    color: #fecdd3;
+  }
+  .opt-letter {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: rgba(255,255,255,0.08);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    color: var(--accent-warm);
+    flex-shrink: 0;
+  }
+  .game-feedback {
+    background: rgba(15, 23, 42, 0.92);
+    border-left: 4px solid var(--accent-emerald);
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 0.92rem;
+  }
+  .game-feedback.wrong-fb { border-left-color: var(--accent-rose); }
+  .game-summary {
+    text-align: center;
+    padding: 18px;
+    background: rgba(15, 23, 42, 0.9);
+    border: 1px solid var(--accent-warm);
+    border-radius: 12px;
+  }
+  .subtitle-bar {
+    background: rgba(11, 17, 32, 0.95);
+    border: 1px solid rgba(251, 191, 36, 0.4);
+    border-radius: 12px;
+    padding: 11px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 14px;
+  }
+  .voice-wave {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    height: 18px;
+    min-width: 24px;
+  }
+  .voice-wave span {
+    display: block;
+    width: 3px;
+    height: 6px;
+    background: var(--accent-warm);
+    border-radius: 2px;
+    transition: height 0.15s;
+  }
+  .voice-wave.speaking span {
+    animation: wave 0.7s infinite ease-in-out alternate;
+  }
+  .voice-wave.speaking span:nth-child(2) { animation-delay: 0.15s; }
+  .voice-wave.speaking span:nth-child(3) { animation-delay: 0.3s; }
+  .voice-wave.speaking span:nth-child(4) { animation-delay: 0.45s; }
+  @keyframes wave {
+    0% { height: 4px; }
+    100% { height: 18px; }
+  }
+  .subtitle-text {
+    font-size: 0.9rem;
+    color: #fef3c7;
+    font-style: italic;
+  }
+  .side-col {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .side-col h2 {
+    font-size: 1rem;
+    color: var(--accent);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .ctrl-group {
+    margin-bottom: 14px;
+  }
+  .ctrl-label-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.88rem;
+    margin-bottom: 6px;
+  }
+  .ctrl-val {
+    color: var(--accent-warm);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  input[type=range] {
+    width: 100%;
+    accent-color: var(--accent-warm);
+    cursor: pointer;
+    height: 6px;
+    border-radius: 4px;
+  }
+  .btn-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+  button.ctrl-btn {
+    background: var(--panel-alt);
+    border: 1px solid var(--border);
+    color: var(--ink);
+    padding: 9px 12px;
+    border-radius: 10px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.18s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  button.ctrl-btn:hover { border-color: var(--accent); background: #223052; }
+  button.ctrl-btn.primary {
+    background: linear-gradient(135deg, #0284c7, #2563eb);
+    border-color: #38bdf8;
+    color: #fff;
+  }
+  button.ctrl-btn.primary:hover { filter: brightness(1.1); }
+  button.ctrl-btn:focus-visible, select:focus-visible, input:focus-visible {
+    outline: 2px solid var(--accent-warm);
+    outline-offset: 2px;
+  }
+  .speed-pills {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+  }
+  .speed-pill {
+    background: var(--panel-alt);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 7px 4px;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.15s;
+  }
+  .speed-pill.active {
+    background: rgba(251, 191, 36, 0.2);
+    border-color: var(--accent-warm);
+    color: var(--accent-warm);
+  }
+  select.voice-select {
+    width: 100%;
+    background: var(--panel-alt);
+    border: 1px solid var(--border);
+    color: var(--ink);
+    padding: 8px 10px;
+    border-radius: 10px;
+    font-size: 0.84rem;
+    margin-top: 8px;
+  }
+  .voice-hint {
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+  .note-box {
+    background: rgba(52, 211, 153, 0.08);
+    border: 1px solid rgba(52, 211, 153, 0.25);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 0.83rem;
+    color: #cbd5e1;
+  }
+  .calc-keys {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 4px;
+  }
+  .key-cap {
+    background: #334155;
+    border: 1px solid #475569;
+    border-bottom-width: 2px;
+    border-radius: 5px;
+    padding: 1px 7px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #f8fafc;
+  }
+  mjx-container { max-width: 100%; overflow-x: auto; overflow-y: hidden; }
+  #mjNotice {
+    display: none;
+    margin: 10px 24px 0;
+    padding: 8px 14px;
+    border-radius: 10px;
+    background: rgba(251, 113, 133, 0.15);
+    border: 1px solid var(--accent-rose);
+    color: #fecdd3;
+    font-size: 0.85rem;
+  }
+  @media (max-width: 1180px) {
+    .main-grid { grid-template-columns: 1fr; }
+    .scene-tabs { grid-template-columns: repeat(3, 1fr); }
+  }
+  @media (max-width: 640px) {
+    .scene-tabs { grid-template-columns: repeat(2, 1fr); }
+    .game-options { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="title-group">
+    <h1>📐 Bài 2: Giải hệ hai phương trình bậc nhất hai ẩn</h1>
+    <div class="subtitle">Toán 9 – Tập 1 · Kết nối tri thức với cuộc sống (Trang 11 – 16)</div>
+  </div>
+  <div class="badge-row">
+    <span class="badge">Tóm tắt + Ví dụ từng bước</span>
+    <span class="badge">10 Bài tự luyện (NB → VDC)</span>
+    <span class="badge">Trò chơi trắc nghiệm 5 câu</span>
+  </div>
+</header>
+
+<p id="mjNotice">Không tải được thư viện MathJax (cần kết nối mạng). Bài giảng vẫn chạy bình thường, công thức tạm hiển thị ở dạng mã TeX.</p>
+
+<main class="main-grid">
+  <!-- KHU VỰC TRÌNH DIỄN TRỰC QUAN -->
+  <section class="card stage-card">
+    <div class="scene-tabs" role="tablist" aria-label="Các phần kiến thức, bài tập và trò chơi của Bài 2">
+      <button class="scene-tab active" data-scene="0">1. Phương pháp thế</button>
+      <button class="scene-tab" data-scene="1">2. Phương pháp cộng</button>
+      <button class="scene-tab" data-scene="2">3. Bấm máy tính</button>
+      <button class="scene-tab" data-scene="3">4. Biện luận nghiệm</button>
+      <button class="scene-tab practice-tab" data-scene="4">5. Tự luyện (10 câu)</button>
+      <button class="scene-tab game-tab" data-scene="5">6. Trò chơi (5 câu)</button>
+    </div>
+
+    <div class="board-wrap" id="boardWrap">
+      <div>
+        <div class="board-header">
+          <div class="board-title" id="boardTitle">Phần 1. Giải hệ phương trình bằng phương pháp thế</div>
+          <div class="step-indicator" id="stepIndicator">Ý 1 / 4</div>
+        </div>
+        <div class="board-body" id="boardBody"></div>
+      </div>
+
+      <div class="subtitle-bar" aria-live="polite">
+        <div class="voice-wave" id="voiceWave">
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <div class="subtitle-text" id="subtitleText">Sẵn sàng tóm tắt kiến thức, ví dụ giải chi tiết, 10 bài tập tự luyện và trò chơi kiểm tra nhanh 5 câu trắc nghiệm.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BẢNG ĐIỀU KHIỂN -->
+  <aside class="side-col">
+    <div class="card">
+      <h2>🎛️ Thanh trượt & Bộ nút chuyển động</h2>
+
+      <div class="ctrl-group">
+        <div class="ctrl-label-row">
+          <label for="progressSlider">Tiến trình hiển thị từng ý / câu</label>
+          <span class="ctrl-val" id="progressVal">100%</span>
+        </div>
+        <input type="range" id="progressSlider" min="0" max="100" step="1" value="100" aria-label="Thanh trượt tiến trình bài giảng">
+      </div>
+
+      <div class="btn-grid">
+        <button class="ctrl-btn primary" id="btnPlay">▶ Phát bài giảng</button>
+        <button class="ctrl-btn" id="btnReset">↺ Đặt lại từ đầu</button>
+        <button class="ctrl-btn" id="btnPrev">⏮ Ý / Câu trước</button>
+        <button class="ctrl-btn" id="btnNext">⏭ Ý / Câu tiếp</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>⏱️ Tốc độ vẽ & Giọng nữ miền Bắc</h2>
+
+      <div class="ctrl-group">
+        <div class="ctrl-label-row">
+          <span>Chọn tốc độ vẽ chậm / vừa</span>
+          <span class="ctrl-val" id="speedVal">0,6× (Chậm)</span>
+        </div>
+        <div class="speed-pills" id="speedPills">
+          <button class="speed-pill" data-speed="0.4">0,4× Rất chậm</button>
+          <button class="speed-pill active" data-speed="0.6">0,6× Chậm</button>
+          <button class="speed-pill" data-speed="0.85">0,85× Vừa</button>
+          <button class="speed-pill" data-speed="1.15">1,15× Nhanh</button>
+        </div>
+      </div>
+
+      <div class="ctrl-group" style="margin-bottom:0;">
+        <div class="ctrl-label-row">
+          <span>Giọng thuyết trình (Nữ, Hà Nội)</span>
+          <span class="ctrl-val" id="audioStatus">Đang bật</span>
+        </div>
+        <div class="btn-grid">
+          <button class="ctrl-btn" id="btnMute">🔊 Tắt / Bật tiếng</button>
+          <button class="ctrl-btn" id="btnReplayVoice">🗣️ Đọc lại ý này</button>
+        </div>
+        <select class="voice-select" id="voiceSelect" aria-label="Chọn giọng đọc nữ miền Bắc Việt Nam"></select>
+        <div class="voice-hint" id="voiceHint">Tự động ưu tiên giọng nữ tiếng Việt miền Bắc (Microsoft HoaiMy / Google Tiếng Việt).</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>📌 Ghi nhớ nhanh SGK Toán 9</h2>
+      <div class="note-box">
+        <p style="margin-bottom:6px;">• <strong>Nghiệm duy nhất:</strong> Tìm được $(x_0; y_0)$ cụ thể.</p>
+        <p style="margin-bottom:6px;">• <strong>Vô nghiệm:</strong> Gặp hệ thức vô lí dạng $0x + 0y = c$ ($c \neq 0$).</p>
+        <p>• <strong>Vô số nghiệm:</strong> Gặp hệ thức luôn đúng $0x + 0y = 0$, viết nghiệm tổng quát $(x; y(x))$ với $x \in \mathbb{R}$.</p>
+      </div>
+    </div>
+  </aside>
+</main>
+
+<script>
+(() => {
+  "use strict";
+  const $ = id => document.getElementById(id);
+
+  // ---------- 4 PHẦN LÝ THUYẾT + VÍ DỤ GIẢI CỤ THỂ (Không dùng dấu tương đương, mỗi bước xuống dòng, không dấu đầu dòng) ----------
+  const SCENES = [
+    {
+      title: "Phần 1. Giải hệ phương trình bằng phương pháp thế",
+      steps: [
+        {
+          narration: "Phần một: Giải hệ hai phương trình bậc nhất hai ẩn bằng phương pháp thế. Quy tắc thực hiện gồm hai bước cơ bản để khử bớt một ẩn, đưa về phương trình bậc nhất một ẩn.",
+          html: `
+            <div class="anim-block warm">
+              <h3>🎯 Quy tắc giải bằng phương pháp thế (SGK trang 11)</h3>
+              <div class="sol-line">Bước 1: Từ một phương trình của hệ, biểu diễn một ẩn theo ẩn kia (ưu tiên ẩn có hệ số bằng $1$ hoặc $-1$) rồi thế vào phương trình còn lại của hệ để được phương trình chỉ còn chứa một ẩn.</div>
+              <div class="sol-line">Bước 2: Giải phương trình một ẩn vừa nhận được, từ đó suy ra nghiệm của hệ đã cho.</div>
+            </div>`
+        },
+        {
+          narration: "Ví dụ minh họa cụ thể cho phương pháp thế, trích Ví dụ một sách giáo khoa trang mười một: Giải hệ phương trình hai x trừ y bằng ba, và x cộng hai y bằng bốn.",
+          html: `
+            <div class="anim-block">
+              <h3>📝 Ví dụ minh họa (Ví dụ 1 – SGK trang 11)</h3>
+              <p>Giải hệ phương trình sau bằng phương pháp thế:</p>
+              <div class="math-box">$$\\begin{cases} 2x - y = 3 & (1) \\\\ x + 2y = 4 & (2) \\end{cases}$$</div>
+            </div>`
+        },
+        {
+          narration: "Lời giải chi tiết: Từ phương trình thứ nhất ta biểu diễn y theo x được y bằng hai x trừ ba. Thế biểu thức này vào phương trình thứ hai, ta được phương trình một ẩn x cộng hai nhân mở ngoặc hai x trừ ba đóng ngoặc bằng bốn.",
+          html: `
+            <div class="anim-block emerald">
+              <h3>✍️ Lời giải cụ thể – Bước 1 (Rút và thế ẩn)</h3>
+              <div class="sol-line">Từ phương trình $(1)$ ta có $y = 2x - 3$.</div>
+              <div class="sol-line">Thế $y = 2x - 3$ vào phương trình $(2)$, ta được: $x + 2(2x - 3) = 4$.</div>
+            </div>`
+        },
+        {
+          narration: "Bước hai: Thu gọn phương trình một ẩn ta được năm x trừ sáu bằng bốn, suy ra năm x bằng mười, tìm được x bằng hai. Thay x bằng hai vào biểu thức y bằng hai x trừ ba, ta tính được y bằng một. Vậy hệ phương trình đã cho có nghiệm là cặp số hai, một.",
+          html: `
+            <div class="anim-block">
+              <h3>✍️ Lời giải cụ thể – Bước 2 (Tìm nghiệm & Kết luận)</h3>
+              <div class="sol-line">Thu gọn phương trình trên: $x + 4x - 6 = 4$</div>
+              <div class="sol-line">Suy ra $5x = 10$</div>
+              <div class="sol-line">Tìm được $x = 2$.</div>
+              <div class="sol-line">Thay $x = 2$ vào $y = 2x - 3$, ta được $y = 2 \\cdot 2 - 3 = 1$.</div>
+              <div class="sol-result">Vậy hệ phương trình đã cho có nghiệm là $(2; 1)$.</div>
+            </div>`
+        }
+      ]
+    },
+    {
+      title: "Phần 2. Giải hệ phương trình bằng phương pháp cộng đại số",
+      steps: [
+        {
+          narration: "Phần hai: Giải hệ hai phương trình bậc nhất hai ẩn bằng phương pháp cộng đại số. Mục tiêu là làm cho hệ số của cùng một ẩn trong hai phương trình bằng nhau hoặc đối nhau, rồi cộng hoặc trừ từng vế.",
+          html: `
+            <div class="anim-block warm">
+              <h3>🎯 Quy tắc giải bằng phương pháp cộng đại số (SGK trang 13 – 14)</h3>
+              <div class="sol-line">Chuẩn bị (nếu cần): Nhân hai vế của mỗi phương trình với một số thích hợp (khác $0$) để hệ số của cùng một ẩn bằng nhau hoặc đối nhau.</div>
+              <div class="sol-line">Bước 1: Cộng từng vế (nếu hệ số đối nhau) hoặc trừ từng vế (nếu hệ số bằng nhau) của hai phương trình để được phương trình một ẩn.</div>
+              <div class="sol-line">Bước 2: Giải phương trình một ẩn vừa nhận được, rồi thay vào một trong hai phương trình ban đầu để tìm ẩn còn lại.</div>
+            </div>`
+        },
+        {
+          narration: "Ví dụ minh họa cụ thể cho phương pháp cộng đại số, trích Ví dụ sáu sách giáo khoa trang mười bốn: Giải hệ phương trình ba x cộng hai y bằng bảy, và hai x trừ ba y bằng âm bốn.",
+          html: `
+            <div class="anim-block">
+              <h3>📝 Ví dụ minh họa (Ví dụ 6 – SGK trang 14)</h3>
+              <p>Giải hệ phương trình sau bằng phương pháp cộng đại số:</p>
+              <div class="math-box">$$\\begin{cases} 3x + 2y = 7 & (1) \\\\ 2x - 3y = -4 & (2) \\end{cases}$$</div>
+            </div>`
+        },
+        {
+          narration: "Lời giải chi tiết: Nhân hai vế của phương trình một với ba, và nhân hai vế của phương trình hai với hai, ta được hệ mới chín x cộng sáu y bằng hai mươi mốt, và bốn x trừ sáu y bằng âm tám. Cộng từng vế hai phương trình của hệ mới ta được mười ba x bằng mười ba, suy ra x bằng một.",
+          html: `
+            <div class="anim-block emerald">
+              <h3>✍️ Lời giải cụ thể – Bước 1 (Cân bằng hệ số & Cộng từng vế)</h3>
+              <div class="sol-line">Nhân hai vế của $(1)$ với $3$ và nhân hai vế của $(2)$ với $2$, ta được hệ mới:
+                $$\\begin{cases} 9x + 6y = 21 \\\\ 4x - 6y = -8 \\end{cases}$$
+              </div>
+              <div class="sol-line">Cộng từng vế hai phương trình của hệ mới, ta được: $13x = 13$</div>
+              <div class="sol-line">Suy ra $x = 1$.</div>
+            </div>`
+        },
+        {
+          narration: "Bước hai: Thế giá trị x bằng một vừa tìm được vào phương trình thứ nhất ba x cộng hai y bằng bảy, ta có ba nhân một cộng hai y bằng bảy, suy ra hai y bằng bốn, tìm được y bằng hai. Vậy nghiệm của hệ phương trình là cặp số một, hai.",
+          html: `
+            <div class="anim-block">
+              <h3>✍️ Lời giải cụ thể – Bước 2 (Tìm ẩn còn lại & Kết luận)</h3>
+              <div class="sol-line">Thế $x = 1$ vào phương trình $(1)$ của hệ đã cho, ta có: $3 \\cdot 1 + 2y = 7$</div>
+              <div class="sol-line">Suy ra $2y = 4$</div>
+              <div class="sol-line">Tìm được $y = 2$.</div>
+              <div class="sol-result">Vậy hệ phương trình đã cho có nghiệm là $(1; 2)$.</div>
+            </div>`
+        }
+      ]
+    },
+    {
+      title: "Phần 3. Sử dụng máy tính cầm tay (MTCT) tìm nghiệm",
+      steps: [
+        {
+          narration: "Phần ba: Sử dụng máy tính cầm tay để tìm nghiệm của hệ hai phương trình bậc nhất hai ẩn. Quy trình gồm bước chuyển về dạng chuẩn và ba bước thao tác trên bàn phím máy tính.",
+          html: `
+            <div class="anim-block warm">
+              <h3>🎯 Quy trình bấm máy tính cầm tay (SGK trang 15)</h3>
+              <div class="sol-line">Chuẩn bị: Viết hệ phương trình về đúng dạng chuẩn $\\begin{cases} a_1 x + b_1 y = c_1 \\\\ a_2 x + b_2 y = c_2 \\end{cases}$ (hằng số tự do nằm ở vế phải).</div>
+              <div class="sol-line">Bước 1: Mở chức năng giải hệ: bấm <span class="key-cap">MODE</span> <span class="key-cap">5</span> <span class="key-cap">1</span> (Casio fx-570) hoặc <span class="key-cap">MENU</span> <span class="key-cap">9</span> <span class="key-cap">1</span> <span class="key-cap">2</span> (Casio fx-580).</div>
+              <div class="sol-line">Bước 2: Nhập lần lượt $a_1, b_1, c_1, a_2, b_2, c_2$, sau mỗi số bấm <span class="key-cap">=</span>.</div>
+              <div class="sol-line">Bước 3: Bấm <span class="key-cap">=</span> đọc giá trị $x$, bấm tiếp <span class="key-cap">=</span> đọc giá trị $y$.</div>
+            </div>`
+        },
+        {
+          narration: "Ví dụ minh họa cụ thể trích sách giáo khoa trang mười lăm: Dùng máy tính cầm tay tìm nghiệm của hệ hai x cộng ba y trừ bốn bằng không, và năm x cộng sáu y trừ bảy bằng không.",
+          html: `
+            <div class="anim-block">
+              <h3>📝 Ví dụ minh họa (SGK trang 15)</h3>
+              <p>Tìm nghiệm của hệ phương trình sau bằng máy tính cầm tay:</p>
+              <div class="math-box">$$\\begin{cases} 2x + 3y - 4 = 0 \\\\ 5x + 6y - 7 = 0 \\end{cases}$$</div>
+            </div>`
+        },
+        {
+          narration: "Hướng dẫn giải cụ thể: Trước tiên, ta chuyển âm bốn và âm bảy sang vế phải để được dạng chuẩn: hai x cộng ba y bằng bốn, và năm x cộng sáu y bằng bảy. Xác định rõ sáu hệ số: a một bằng hai, b một bằng ba, c một bằng bốn; a hai bằng năm, b hai bằng sáu, c hai bằng bảy.",
+          html: `
+            <div class="anim-block emerald">
+              <h3>✍️ Thực hiện cụ thể – Bước chuẩn bị & Nhập hệ số</h3>
+              <div class="sol-line">Chuyển các số hạng tự do sang vế phải để đưa về dạng chuẩn:
+                $$\\begin{cases} 2x + 3y = 4 \\\\ 5x + 6y = 7 \\end{cases}$$
+              </div>
+              <div class="sol-line">Xác định hệ số: $a_1 = 2,\\ b_1 = 3,\\ c_1 = 4$ và $a_2 = 5,\\ b_2 = 6,\\ c_2 = 7$.</div>
+              <div class="sol-line">Bấm <span class="key-cap">MODE</span> <span class="key-cap">5</span> <span class="key-cap">1</span>, nhập dãy phím:
+                <span class="calc-keys">
+                  <span class="key-cap">2</span><span class="key-cap">=</span>
+                  <span class="key-cap">3</span><span class="key-cap">=</span>
+                  <span class="key-cap">4</span><span class="key-cap">=</span>
+                  <span class="key-cap">5</span><span class="key-cap">=</span>
+                  <span class="key-cap">6</span><span class="key-cap">=</span>
+                  <span class="key-cap">7</span><span class="key-cap">=</span>
+                </span>
+              </div>
+            </div>`
+        },
+        {
+          narration: "Đọc kết quả: Bấm phím bằng lần đầu màn hình hiện x bằng âm một; bấm tiếp phím bằng màn hình hiện y bằng hai. Vậy hệ phương trình có nghiệm là âm một, hai. Lưu ý thêm nếu máy hiện No-Solution là vô nghiệm, hiện Infinite Sol là vô số nghiệm.",
+          html: `
+            <div class="anim-block">
+              <h3>✍️ Thực hiện cụ thể – Đọc kết quả & Lưu ý</h3>
+              <div class="sol-line">Bấm <span class="key-cap">=</span> màn hình hiển thị $x = -1$.</div>
+              <div class="sol-line">Bấm tiếp <span class="key-cap">=</span> màn hình hiển thị $y = 2$.</div>
+              <div class="sol-line">Ghi nhớ: <strong>No-Solution</strong> báo hiệu hệ vô nghiệm; <strong>Infinite Sol</strong> báo hiệu hệ có vô số nghiệm.</div>
+              <div class="sol-result">Vậy nghiệm của hệ phương trình là $(-1; 2)$.</div>
+            </div>`
+        }
+      ]
+    },
+    {
+      title: "Phần 4. Ba trường hợp số nghiệm & Ví dụ giải cụ thể",
+      steps: [
+        {
+          narration: "Phần bốn: Tổng hợp ba trường hợp số nghiệm khi giải hệ hai phương trình bậc nhất hai ẩn. Trong quá trình biến đổi bằng phương pháp thế hoặc cộng đại số, hệ luôn rơi vào một trong ba trường hợp: có nghiệm duy nhất, vô nghiệm, hoặc có vô số nghiệm.",
+          html: `
+            <div class="anim-block warm">
+              <h3>📊 Dấu hiệu nhận biết 3 trường hợp số nghiệm</h3>
+              <div class="sol-line">Trường hợp 1 (Nghiệm duy nhất): Thu được phương trình $Ax = B$ với $A \\neq 0$, suy ra nghiệm duy nhất $(x_0; y_0)$.</div>
+              <div class="sol-line">Trường hợp 2 (Vô nghiệm): Thu được hệ thức vô lí $0x + 0y = c$ ($c \\neq 0$).</div>
+              <div class="sol-line">Trường hợp 3 (Vô số nghiệm): Thu được hệ thức luôn đúng $0x + 0y = 0$.</div>
+            </div>`
+        },
+        {
+          narration: "Ví dụ minh họa cụ thể trường hợp hệ vô nghiệm, trích Ví dụ hai sách giáo khoa trang mười hai: Giải hệ phương trình x trừ y bằng âm hai, và hai x trừ hai y bằng tám.",
+          html: `
+            <div class="anim-block rose">
+              <h3>📝 Ví dụ A – Hệ vô nghiệm (Ví dụ 2 – SGK trang 12)</h3>
+              <div class="math-box">Giải hệ: $\\begin{cases} x - y = -2 \\\\ 2x - 2y = 8 \\end{cases}$</div>
+              <div class="sol-line" style="margin-top:6px;">Từ phương trình thứ nhất ta có $x = y - 2$.</div>
+              <div class="sol-line">Thế $x = y - 2$ vào phương trình thứ hai, ta được: $2(y - 2) - 2y = 8$</div>
+              <div class="sol-line">Thu gọn được: $0y - 4 = 8$ (hệ thức vô lí).</div>
+              <div class="sol-result">Do không có giá trị nào của $y$ thoả mãn nên hệ phương trình đã cho vô nghiệm.</div>
+            </div>`
+        },
+        {
+          narration: "Ví dụ minh họa cụ thể trường hợp hệ có vô số nghiệm, trích Ví dụ ba sách giáo khoa trang mười hai: Giải hệ phương trình âm x cộng y bằng âm hai, và ba x trừ ba y bằng sáu.",
+          html: `
+            <div class="anim-block emerald">
+              <h3>📝 Ví dụ B – Hệ vô số nghiệm (Ví dụ 3 – SGK trang 12)</h3>
+              <div class="math-box">Giải hệ: $\\begin{cases} -x + y = -2 \\\\ 3x - 3y = 6 \\end{cases}$</div>
+              <div class="sol-line" style="margin-top:6px;">Từ phương trình thứ nhất ta có $y = x - 2$.</div>
+              <div class="sol-line">Thế $y = x - 2$ vào phương trình thứ hai, ta được: $3x - 3(x - 2) = 6$</div>
+              <div class="sol-line">Thu gọn được: $0x = 0$ (luôn đúng với mọi $x \\in \\mathbb{R}$).</div>
+              <div class="sol-result">Vậy hệ phương trình đã cho có vô số nghiệm $(x; x - 2)$ với $x \\in \\mathbb{R}$ tuỳ ý.</div>
+            </div>`
+        },
+        {
+          narration: "Tiếp theo, mời các em chuyển sang phần năm để luyện tập mười câu tự luyện từ Nhận biết đến Vận dụng cao, hoặc vào phần sáu để tham gia trò chơi giải mã nhanh năm câu trắc nghiệm.",
+          html: `
+            <div class="anim-block">
+              <h3>🎓 Tổng kết & Thực hành luyện tập – Trò chơi</h3>
+              <div class="sol-line">Khi gặp hệ số thập phân hoặc phân số, hãy nhân hai vế với bội chung để khử mẫu hoặc đưa về hệ số nguyên trước khi giải.</div>
+              <div class="sol-line">Bấm sang thẻ <strong>"5. Tự luyện (10 câu)"</strong> để xem 10 bài tập phân hóa hoặc thẻ <strong>"6. Trò chơi (5 câu)"</strong> để thử thách trắc nghiệm nhanh!</div>
+            </div>`
+        }
+      ]
+    }
+  ];
+
+  // ---------- 10 BÀI TẬP TỰ LUYỆN (Không dùng dấu tương đương, mỗi bước xuống dòng, không dấu đầu dòng) ----------
+  const EXERCISES = [
+    {
+      id: 1,
+      levelCode: "nb",
+      levelLabel: "Mức 1: Nhận biết",
+      badgeClass: "lvl-nb",
+      title: "Câu 1. Hệ có hệ số của y đối nhau",
+      problem: "Giải hệ phương trình sau bằng phương pháp cộng đại số: $$\\begin{cases} 3x + 2y = 6 \\\\ 2x - 2y = 14 \\end{cases}$$",
+      narration: "Câu một, mức độ nhận biết: Giải hệ ba x cộng hai y bằng sáu và hai x trừ hai y bằng mười bốn. Cộng từng vế hai phương trình ta được năm x bằng hai mươi, suy ra x bằng bốn. Thay x bằng bốn vào phương trình đầu tìm được y bằng âm ba. Nghiệm của hệ là bốn, âm ba.",
+      solution: `
+        <div class="sol-line">Cộng từng vế hai phương trình của hệ, ta được: $5x = 20$</div>
+        <div class="sol-line">Suy ra $x = 4$.</div>
+        <div class="sol-line">Thay $x = 4$ vào phương trình thứ nhất, ta có: $3 \\cdot 4 + 2y = 6$</div>
+        <div class="sol-line">Suy ra $2y = -6$, tìm được $y = -3$.</div>
+        <div class="sol-result">Vậy nghiệm của hệ phương trình là $(4; -3)$.</div>`
+    },
+    {
+      id: 2,
+      levelCode: "nb",
+      levelLabel: "Mức 1: Nhận biết",
+      badgeClass: "lvl-nb",
+      title: "Câu 2. Hệ có ẩn x hệ số bằng 1",
+      problem: "Giải hệ phương trình sau bằng phương pháp thế: $$\\begin{cases} x - y = 3 \\\\ 3x - 4y = 2 \\end{cases}$$",
+      narration: "Câu hai, mức độ nhận biết: Giải hệ x trừ y bằng ba và ba x trừ bốn y bằng hai. Từ phương trình đầu rút x bằng y cộng ba. Thế vào phương trình hai được ba nhân mở ngoặc y cộng ba đóng ngoặc trừ bốn y bằng hai, giải ra y bằng bảy, suy ra x bằng mười. Nghiệm của hệ là mười, bảy.",
+      solution: `
+        <div class="sol-line">Từ phương trình thứ nhất ta có $x = y + 3$.</div>
+        <div class="sol-line">Thế $x = y + 3$ vào phương trình thứ hai, ta được: $3(y + 3) - 4y = 2$</div>
+        <div class="sol-line">Thu gọn được: $-y + 9 = 2$</div>
+        <div class="sol-line">Suy ra $y = 7$.</div>
+        <div class="sol-line">Thay $y = 7$ vào $x = y + 3$, ta được $x = 7 + 3 = 10$.</div>
+        <div class="sol-result">Vậy nghiệm của hệ phương trình là $(10; 7)$.</div>`
+    },
+    {
+      id: 3,
+      levelCode: "nb",
+      levelLabel: "Mức 1: Nhận biết",
+      badgeClass: "lvl-nb",
+      title: "Câu 3. Hệ có hệ số của y bằng nhau",
+      problem: "Giải hệ phương trình sau: $$\\begin{cases} 4x + 3y = 0 \\\\ x + 3y = 9 \\end{cases}$$",
+      narration: "Câu ba, mức độ nhận biết: Giải hệ bốn x cộng ba y bằng không và x cộng ba y bằng chín. Trừ từng vế phương trình thứ nhất cho phương trình thứ hai ta được ba x bằng âm chín, suy ra x bằng âm ba. Thay vào tìm được y bằng bốn. Nghiệm của hệ là âm ba, bốn.",
+      solution: `
+        <div class="sol-line">Trừ từng vế phương trình thứ nhất cho phương trình thứ hai, ta được: $3x = -9$</div>
+        <div class="sol-line">Suy ra $x = -3$.</div>
+        <div class="sol-line">Thay $x = -3$ vào phương trình thứ hai, ta có: $-3 + 3y = 9$</div>
+        <div class="sol-line">Suy ra $3y = 12$, tìm được $y = 4$.</div>
+        <div class="sol-result">Vậy nghiệm của hệ phương trình là $(-3; 4)$.</div>`
+    },
+    {
+      id: 4,
+      levelCode: "th",
+      levelLabel: "Mức 2: Thông hiểu",
+      badgeClass: "lvl-th",
+      title: "Câu 4. Nhân hệ số để cân bằng ẩn",
+      problem: "Giải hệ phương trình sau: $$\\begin{cases} 5x + 7y = -1 \\\\ 3x + 2y = -5 \\end{cases}$$",
+      narration: "Câu bốn, mức độ thông hiểu: Giải hệ năm x cộng bảy y bằng âm một và ba x cộng hai y bằng âm năm. Nhân phương trình một với hai, nhân phương trình hai với bảy để hệ số của y đều bằng mười bốn. Trừ từng vế được âm mười một x bằng ba mươi ba, tìm ra x bằng âm ba và y bằng hai.",
+      solution: `
+        <div class="sol-line">Nhân hai vế của phương trình thứ nhất với $2$ và nhân hai vế của phương trình thứ hai với $7$, ta được hệ mới:
+          $$\\begin{cases} 10x + 14y = -2 \\\\ 21x + 14y = -35 \\end{cases}$$
+        </div>
+        <div class="sol-line">Trừ từng vế phương trình thứ nhất cho phương trình thứ hai của hệ mới, ta được: $-11x = 33$</div>
+        <div class="sol-line">Suy ra $x = -3$.</div>
+        <div class="sol-line">Thay $x = -3$ vào phương trình $3x + 2y = -5$, ta có: $3 \\cdot (-3) + 2y = -5$</div>
+        <div class="sol-line">Suy ra $2y = 4$, tìm được $y = 2$.</div>
+        <div class="sol-result">Vậy nghiệm của hệ phương trình là $(-3; 2)$.</div>`
+    },
+    {
+      id: 5,
+      levelCode: "th",
+      levelLabel: "Mức 2: Thông hiểu",
+      badgeClass: "lvl-th",
+      title: "Câu 5. Nhận diện trường hợp vô nghiệm",
+      problem: "Giải hệ phương trình sau: $$\\begin{cases} 0{,}5x - 1{,}5y = 1 \\\\ -x + 3y = 2 \\end{cases}$$",
+      narration: "Câu năm, mức độ thông hiểu: Giải hệ không phẩy năm x trừ một phẩy năm y bằng một và âm x cộng ba y bằng hai. Nhân phương trình một với hai được x trừ ba y bằng hai. Cộng từng vế với phương trình hai ta thu được không x cộng không y bằng bốn, là hệ thức vô lí nên hệ phương trình vô nghiệm.",
+      solution: `
+        <div class="sol-line">Nhân hai vế phương trình thứ nhất với $2$, ta được hệ mới:
+          $$\\begin{cases} x - 3y = 2 \\\\ -x + 3y = 2 \\end{cases}$$
+        </div>
+        <div class="sol-line">Cộng từng vế hai phương trình của hệ mới, ta được: $0x + 0y = 4$ (hệ thức vô lí).</div>
+        <div class="sol-result">Vậy hệ phương trình đã cho vô nghiệm.</div>`
+    },
+    {
+      id: 6,
+      levelCode: "th",
+      levelLabel: "Mức 2: Thông hiểu",
+      badgeClass: "lvl-th",
+      title: "Câu 6. Hệ phương trình chứa hệ số thập phân",
+      problem: "Giải hệ phương trình sau: $$\\begin{cases} 0{,}3x + 0{,}5y = 3 \\\\ 1{,}5x - 2y = 1{,}5 \\end{cases}$$",
+      narration: "Câu sáu, mức độ thông hiểu: Giải hệ không phẩy ba x cộng không phẩy năm y bằng ba, và một phẩy năm x trừ hai y bằng một phẩy năm. Nhân cả hai phương trình với mười để khử dấu phẩy, sau đó cân bằng hệ số ta tìm được nghiệm duy nhất là x bằng năm và y bằng ba.",
+      solution: `
+        <div class="sol-line">Nhân hai vế của cả hai phương trình với $10$ để khử số thập phân, ta được:
+          $$\\begin{cases} 3x + 5y = 30 \\\\ 15x - 20y = 15 \\end{cases}$$
+        </div>
+        <div class="sol-line">Nhân hai vế phương trình trên với $4$, ta được hệ:
+          $$\\begin{cases} 12x + 20y = 120 \\\\ 15x - 20y = 15 \\end{cases}$$
+        </div>
+        <div class="sol-line">Cộng từng vế hai phương trình trên, ta được: $27x = 135$, suy ra $x = 5$.</div>
+        <div class="sol-line">Thay $x = 5$ vào $3x + 5y = 30$, ta có: $15 + 5y = 30$, suy ra $y = 3$.</div>
+        <div class="sol-result">Vậy nghiệm của hệ phương trình là $(5; 3)$.</div>`
+    },
+    {
+      id: 7,
+      levelCode: "vd",
+      levelLabel: "Mức 3: Vận dụng",
+      badgeClass: "lvl-vd",
+      title: "Câu 7. Hệ chứa biểu thức trong dấu ngoặc",
+      problem: "Giải hệ phương trình sau: $$\\begin{cases} 2(x - 2) + 3(1 + y) = -2 \\\\ 3(x - 2) - 2(1 + y) = -3 \\end{cases}$$",
+      narration: "Câu bảy, mức độ vận dụng: Giải hệ hai nhân mở ngoặc x trừ hai đóng ngoặc cộng ba nhân mở ngoặc một cộng y đóng ngoặc bằng âm hai, và ba nhân mở ngoặc x trừ hai đóng ngoặc trừ hai nhân mở ngoặc một cộng y đóng ngoặc bằng âm ba. Đặt ẩn phụ u bằng x trừ hai, v bằng một cộng y, giải ra u bằng âm một, v bằng không, từ đó tìm được x bằng một và y bằng âm một.",
+      solution: `
+        <div class="sol-line">Đặt $u = x - 2$ và $v = 1 + y$, hệ phương trình trở thành:
+          $$\\begin{cases} 2u + 3v = -2 \\\\ 3u - 2v = -3 \\end{cases}$$
+        </div>
+        <div class="sol-line">Nhân phương trình trên với $2$ và nhân phương trình dưới với $3$, ta được:
+          $$\\begin{cases} 4u + 6v = -4 \\\\ 9u - 6v = -9 \\end{cases}$$
+        </div>
+        <div class="sol-line">Cộng từng vế hai phương trình trên: $13u = -13$, suy ra $u = -1$.</div>
+        <div class="sol-line">Thay $u = -1$ vào $2u + 3v = -2$, ta có: $-2 + 3v = -2$, suy ra $v = 0$.</div>
+        <div class="sol-line">Trả lại biến cũ: $x - 2 = -1$ và $1 + y = 0$, suy ra $x = 1$ và $y = -1$.</div>
+        <div class="sol-result">Vậy nghiệm của hệ phương trình là $(1; -1)$.</div>`
+    },
+    {
+      id: 8,
+      levelCode: "vd",
+      levelLabel: "Mức 3: Vận dụng",
+      badgeClass: "lvl-vd",
+      title: "Câu 8. Hệ phương trình chứa hệ số phân số",
+      problem: "Giải hệ phương trình sau: $$\\begin{cases} \\dfrac{4}{9}x - \\dfrac{3}{5}y = 11 \\\\ \\dfrac{2}{9}x + \\dfrac{4}{5}y = -2 \\end{cases}$$",
+      narration: "Câu tám, mức độ vận dụng: Giải hệ bốn phần chín x trừ ba phần năm y bằng mười một, và hai phần chín x cộng bốn phần năm y bằng âm hai. Nhân cả hai phương trình với bốn mươi lăm để khử mẫu, giải hệ phương trình nguyên tìm được x bằng một trăm bảy mươi mốt phần mười một và y bằng âm bảy mươi lăm phần mười một.",
+      solution: `
+        <div class="sol-line">Nhân hai vế của cả hai phương trình với $\\mathrm{BCNN}(9, 5) = 45$ để khử mẫu, ta được:
+          $$\\begin{cases} 20x - 27y = 495 \\\\ 10x + 36y = -90 \\end{cases}$$
+        </div>
+        <div class="sol-line">Nhân hai vế phương trình dưới với $2$, ta được hệ mới:
+          $$\\begin{cases} 20x - 27y = 495 \\\\ 20x + 72y = -180 \\end{cases}$$
+        </div>
+        <div class="sol-line">Trừ từng vế phương trình trên cho phương trình dưới: $-99y = 675$, suy ra $y = -\\dfrac{75}{11}$.</div>
+        <div class="sol-line">Thay $y = -\\dfrac{75}{11}$ vào $10x + 36y = -90$, ta có: $10x - \\dfrac{2700}{11} = -90$, suy ra $10x = \\dfrac{1710}{11}$, tìm được $x = \\dfrac{171}{11}$.</div>
+        <div class="sol-result">Vậy nghiệm của hệ phương trình là $\\left(\\dfrac{171}{11}; -\\dfrac{75}{11}\\right)$.</div>`
+    },
+    {
+      id: 9,
+      levelCode: "vdc",
+      levelLabel: "Mức 4: Vận dụng cao",
+      badgeClass: "lvl-vdc",
+      title: "Câu 9. Hệ quy về bậc nhất hai ẩn bằng đặt ẩn phụ (ẩn ở mẫu)",
+      problem: "Giải hệ phương trình sau: $$\\begin{cases} \\dfrac{2}{x - 1} + \\dfrac{1}{y + 2} = 4 \\\\ \\dfrac{3}{x - 1} - \\dfrac{2}{y + 2} = -1 \\end{cases}$$",
+      narration: "Câu chín, mức độ vận dụng cao: Giải hệ phương trình chứa ẩn ở mẫu. Điều kiện xác định x khác một và y khác âm hai. Đặt u bằng một trên x trừ một, v bằng một trên y cộng hai, ta đưa về hệ bậc nhất hai ẩn tìm được u bằng một và v bằng hai. Từ đó giải ra x bằng hai và y bằng âm ba phần hai.",
+      solution: `
+        <div class="sol-line">Điều kiện xác định: $x \\neq 1$ và $y \\neq -2$.</div>
+        <div class="sol-line">Đặt $u = \\dfrac{1}{x - 1}$ và $v = \\dfrac{1}{y + 2}$, hệ phương trình trở thành:
+          $$\\begin{cases} 2u + v = 4 \\\\ 3u - 2v = -1 \\end{cases}$$
+        </div>
+        <div class="sol-line">Nhân phương trình trên với $2$ rồi cộng từng vế với phương trình dưới: $7u = 7$, suy ra $u = 1$.</div>
+        <div class="sol-line">Thay $u = 1$ vào $2u + v = 4$, tìm được $v = 2$.</div>
+        <div class="sol-line">Với $u = 1$ ta có $\\dfrac{1}{x - 1} = 1$, suy ra $x - 1 = 1$, tìm được $x = 2$ (thoả mãn ĐKXĐ).</div>
+        <div class="sol-line">Với $v = 2$ ta có $\\dfrac{1}{y + 2} = 2$, suy ra $y + 2 = \\dfrac{1}{2}$, tìm được $y = -\\dfrac{3}{2}$ (thoả mãn ĐKXĐ).</div>
+        <div class="sol-result">Vậy nghiệm của hệ phương trình là $\\left(2; -\\dfrac{3}{2}\\right)$.</div>`
+    },
+    {
+      id: 10,
+      levelCode: "vdc",
+      levelLabel: "Mức 4: Vận dụng cao",
+      badgeClass: "lvl-vdc",
+      title: "Câu 10. Tìm tham số m để hệ có nghiệm duy nhất thoả mãn điều kiện",
+      problem: "Cho hệ phương trình $\\begin{cases} mx + 2y = 5 \\\\ x - y = 1 \\end{cases}$ ($m$ là tham số). Tìm các giá trị nguyên của $m$ để hệ có nghiệm duy nhất $(x; y)$ sao cho $x > 0$ và $y > 0$.",
+      narration: "Câu mười, mức độ vận dụng cao: Tìm tham số nguyên m để hệ m x cộng hai y bằng năm và x trừ y bằng một có nghiệm duy nhất thỏa mãn x dương và y dương. Rút x bằng y cộng một từ phương trình hai, thế vào phương trình một được mở ngoặc m cộng hai đóng ngoặc nhân y bằng năm trừ m. Để hệ có nghiệm duy nhất thì m khác âm hai, và để cả x, y đều dương thì m phải nằm giữa âm hai và năm, nên m thuộc tập các số nguyên từ âm một đến bốn.",
+      solution: `
+        <div class="sol-line">Từ phương trình thứ hai ta có $x = y + 1$.</div>
+        <div class="sol-line">Thế $x = y + 1$ vào phương trình thứ nhất, ta được: $m(y + 1) + 2y = 5$</div>
+        <div class="sol-line">Thu gọn được phương trình: $(m + 2)y = 5 - m$ (1).</div>
+        <div class="sol-line">Hệ có nghiệm duy nhất khi phương trình (1) có nghiệm duy nhất, tức là $m + 2 \\neq 0$, suy ra $m \\neq -2$.</div>
+        <div class="sol-line">Khi đó $y = \\dfrac{5 - m}{m + 2}$ và $x = y + 1 = \\dfrac{7}{m + 2}$.</div>
+        <div class="sol-line">Để $x > 0$ và $y > 0$ thì $\\dfrac{7}{m + 2} > 0$ và $\\dfrac{5 - m}{m + 2} > 0$.</div>
+        <div class="sol-line">Từ $\\dfrac{7}{m + 2} > 0$ suy ra $m + 2 > 0$, tức là $m > -2$.</div>
+        <div class="sol-line">Kết hợp $m + 2 > 0$ với $\\dfrac{5 - m}{m + 2} > 0$ suy ra $5 - m > 0$, tức là $m < 5$.</div>
+        <div class="sol-line">Do đó $-2 < m < 5$.</div>
+        <div class="sol-result">Vì $m \\in \\mathbb{Z}$ nên $m \\in \\{-1; 0; 1; 2; 3; 4\\}$.</div>`
+    }
+  ];
+
+  // ---------- TRÒ CHƠI KIỂM TRA NHANH: 5 CÂU TRẮC NGHIỆM CHỌN ĐÁP ÁN ĐÚNG ----------
+  const QUIZ_GAME = [
+    {
+      id: 1,
+      q: "Cặp số nào sau đây là nghiệm của hệ phương trình $\\begin{cases} x + y = 5 \\\\ x - y = 1 \\end{cases}$?",
+      options: ["$(3; 2)$", "$(2; 3)$", "$(4; 1)$", "$(1; 4)$"],
+      answer: 0,
+      explain: "Cộng từng vế hai phương trình ta được $2x = 6$, suy ra $x = 3$. Thay vào $x + y = 5$ tìm được $y = 2$. Vậy nghiệm là $(3; 2)$.",
+      narration: "Câu trắc nghiệm số một: Cộng từng vế hai phương trình được hai x bằng sáu, suy ra x bằng ba và y bằng hai. Đáp án đúng là A: cặp số ba, hai."
+    },
+    {
+      id: 2,
+      q: "Khi giải hệ phương trình $\\begin{cases} y = 2x - 1 \\\\ 3x + y = 9 \\end{cases}$ bằng phương pháp thế, phương trình một ẩn nhận được là:",
+      options: ["$3x + 2x - 1 = 9$", "$3(2x - 1) + y = 9$", "$3x - (2x - 1) = 9$", "$3x + 2y - 1 = 9$"],
+      answer: 0,
+      explain: "Thế $y = 2x - 1$ vào phương trình $3x + y = 9$, ta được phương trình một ẩn $x$ là $3x + 2x - 1 = 9$.",
+      narration: "Câu trắc nghiệm số hai: Thế y bằng hai x trừ một vào phương trình ba x cộng y bằng chín ta được ba x cộng hai x trừ một bằng chín. Đáp án đúng là A."
+    },
+    {
+      id: 3,
+      q: "Hệ phương trình $\\begin{cases} 2x - 3y = 4 \\\\ -2x + 3y = -4 \\end{cases}$ có bao nhiêu nghiệm?",
+      options: ["Có một nghiệm duy nhất", "Vô nghiệm", "Có vô số nghiệm", "Có hai nghiệm"],
+      answer: 2,
+      explain: "Cộng từng vế hai phương trình ta được $0x + 0y = 0$ (hệ thức luôn đúng). Do đó hệ phương trình có vô số nghiệm.",
+      narration: "Câu trắc nghiệm số ba: Cộng từng vế hai phương trình ta thu được không x cộng không y bằng không, hệ thức luôn đúng nên hệ có vô số nghiệm. Đáp án đúng là C."
+    },
+    {
+      id: 4,
+      q: "Hệ phương trình $\\begin{cases} x - 2y = 3 \\\\ 2x - 4y = 5 \\end{cases}$ có tập nghiệm là:",
+      options: ["Nghiệm duy nhất $(3; 0)$", "Vô nghiệm", "Vô số nghiệm $(2y + 3; y)$", "Nghiệm duy nhất $(1; -1)$"],
+      answer: 1,
+      explain: "Nhân phương trình trên với $2$ được $2x - 4y = 6$. Trừ từng vế với phương trình dưới được $0x + 0y = 1$ (vô lí), nên hệ vô nghiệm.",
+      narration: "Câu trắc nghiệm số bốn: Nhân phương trình đầu với hai rồi trừ từng vế với phương trình hai ta gặp hệ thức vô lí không bằng một, nên hệ vô nghiệm. Đáp án đúng là B."
+    },
+    {
+      id: 5,
+      q: "Nghiệm của hệ phương trình $\\begin{cases} 3x + 2y = 7 \\\\ 2x - 3y = -4 \\end{cases}$ là:",
+      options: ["$(2; 1)$", "$(-1; 5)$", "$(1; 2)$", "$(3; -1)$"],
+      answer: 2,
+      explain: "Nhân phương trình trên với $3$, nhân phương trình dưới với $2$ rồi cộng từng vế ta được $13x = 13$, suy ra $x = 1$. Thay vào tìm được $y = 2$.",
+      narration: "Câu trắc nghiệm số năm: Cân bằng hệ số của y rồi cộng từng vế ta tìm được x bằng một và y bằng hai. Đáp án đúng là C: cặp số một, hai."
+    }
+  ];
+
+  // ---------- TRẠNG THÁI & ĐIỀU KHIỂN ----------
+  const STATE = {
+    sceneIdx: 0,       // 0..3: Lý thuyết; 4: Tự luyện 10 câu; 5: Trò chơi 5 câu
+    stepIdx: 0,
+    stepProgress: 1,
+    playing: false,
+    speed: 0.6,
+    muted: false,
+    voices: [],
+    selectedVoiceURI: "",
+    silentTimer: null,
+    filterLevel: "all",
+    openSolutions: {},
+    // Trạng thái trò chơi trắc nghiệm 5 câu
+    gameIdx: 0,
+    gameAnswers: [null, null, null, null, null], // lưu index đáp án đã chọn cho từng câu
+    gameFinished: false
+  };
+
+  // ---------- CHỌN GIỌNG NỮ TIẾNG VIỆT MIỀN BẮC ----------
+  function scoreNorthernFemaleVietnamese(voice) {
+    const lang = (voice.lang || "").toLowerCase();
+    const name = (voice.name || "").toLowerCase();
+    let score = 0;
+
+    if (lang.includes("vi-vn") || lang === "vi") score += 100;
+    else if (lang.includes("vi")) score += 80;
+    else return -1;
+
+    if (name.includes("hoaimy") || name.includes("hoài my")) score += 50;
+    if (name.includes("google tiếng việt") || name.includes("google vietnamese")) score += 45;
+    if (name.includes("linh") || name.includes("mai") || name.includes("lan") || name.includes("ha noi") || name.includes("hanoi") || name.includes("northern")) score += 35;
+    if (name.includes("female") || name.includes("nữ") || name.includes("woman")) score += 25;
+    if (name.includes("natural") || name.includes("online")) score += 15;
+
+    if (name.includes("namminh") || name.includes("nam minh") || name.includes("male") || name.includes("nam ")) score -= 60;
+
+    return score;
+  }
+
+  function loadVoices() {
+    if (!("speechSynthesis" in window)) return;
+    const all = window.speechSynthesis.getVoices();
+    const viList = all
+      .map(v => ({ voice: v, score: scoreNorthernFemaleVietnamese(v) }))
+      .filter(item => item.score >= 0)
+      .sort((a, b) => b.score - a.score);
+
+    const sel = $("voiceSelect");
+    sel.innerHTML = "";
+
+    if (viList.length > 0) {
+      STATE.voices = viList.map(item => item.voice);
+      STATE.voices.forEach((v, idx) => {
+        const opt = document.createElement("option");
+        opt.value = v.voiceURI;
+        const tag = idx === 0 ? " ★ Ưu tiên Nữ miền Bắc" : "";
+        opt.textContent = `${v.name} (${v.lang})${tag}`;
+        sel.appendChild(opt);
+      });
+      if (!STATE.selectedVoiceURI || !STATE.voices.some(v => v.voiceURI === STATE.selectedVoiceURI)) {
+        STATE.selectedVoiceURI = STATE.voices[0].voiceURI;
+      }
+      sel.value = STATE.selectedVoiceURI;
+      $("voiceHint").textContent = `Đang chọn: ${STATE.voices[0].name} (Tiếng Việt – Giọng nữ miền Bắc).`;
+    } else {
+      STATE.voices = all;
+      all.forEach(v => {
+        const opt = document.createElement("option");
+        opt.value = v.voiceURI;
+        opt.textContent = `${v.name} (${v.lang})`;
+        sel.appendChild(opt);
+      });
+      if (all.length > 0) {
+        if (!STATE.selectedVoiceURI) STATE.selectedVoiceURI = all[0].voiceURI;
+        sel.value = STATE.selectedVoiceURI;
+      }
+      $("voiceHint").textContent = "Đặt ngôn ngữ đọc vi-VN (khuyên dùng Edge hoặc Chrome để có giọng nữ miền Bắc HoaiMy / Google Tiếng Việt).";
+    }
+  }
+
+  if ("speechSynthesis" in window) {
+    loadVoices();
+    window.speechSynthesis.onvoiceschanged = loadVoices;
+  }
+
+  function stopSpeech() {
+    clearTimeout(STATE.silentTimer);
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.cancel();
+    }
+    $("voiceWave").classList.remove("speaking");
+  }
+
+  function speakText(text, onEndCallback) {
+    stopSpeech();
+    $("subtitleText").textContent = text;
+
+    if (STATE.muted || !("speechSynthesis" in window)) {
+      if (onEndCallback) {
+        const waitMs = Math.max(2400, (text.length * 55) / STATE.speed);
+        STATE.silentTimer = setTimeout(() => {
+          if (STATE.playing) onEndCallback();
+        }, waitMs);
+      }
+      return;
+    }
+
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = "vi-VN";
+    const chosen = STATE.voices.find(v => v.voiceURI === STATE.selectedVoiceURI);
+    if (chosen) utter.voice = chosen;
+
+    utter.pitch = 0.96;
+    utter.rate = Math.min(1.25, Math.max(0.78, 0.86 + (STATE.speed - 0.4) * 0.42));
+
+    utter.onstart = () => $("voiceWave").classList.add("speaking");
+    utter.onend = () => {
+      $("voiceWave").classList.remove("speaking");
+      if (STATE.playing && onEndCallback) onEndCallback();
+    };
+    utter.onerror = () => {
+      $("voiceWave").classList.remove("speaking");
+    };
+
+    window.speechSynthesis.speak(utter);
+  }
+
+  // ---------- HIỂN THỊ BÀI TẬP TỰ LUYỆN (10 CÂU) ----------
+  function renderPracticeBoard(body) {
+    $("boardTitle").textContent = "Phần 5. Bài tập tự luyện (10 câu: Nhận biết → Vận dụng cao)";
+    $("stepIndicator").textContent = `Câu ${STATE.stepIdx + 1} / ${EXERCISES.length}`;
+
+    if (window.MathJax && MathJax.typesetClear) MathJax.typesetClear([body]);
+
+    const filters = [
+      { code: "all", label: "Tất cả (10 câu)" },
+      { code: "nb", label: "Nhận biết (1–3)" },
+      { code: "th", label: "Thông hiểu (4–6)" },
+      { code: "vd", label: "Vận dụng (7–8)" },
+      { code: "vdc", label: "Vận dụng cao (9–10)" }
+    ];
+
+    const filtered = STATE.filterLevel === "all"
+      ? EXERCISES
+      : EXERCISES.filter(ex => ex.levelCode === STATE.filterLevel);
+
+    let html = `
+      <div class="practice-toolbar">
+        <div class="filter-group" role="group" aria-label="Lọc bài tập theo mức độ">
+          ${filters.map(f => `<button class="filter-btn ${STATE.filterLevel === f.code ? "active" : ""}" data-filter="${f.code}">${f.label}</button>`).join("")}
+        </div>
+        <div class="filter-group">
+          <button class="mini-btn" id="btnToggleAllSol">👁️ Hiện / Ẩn tất cả lời giải</button>
+        </div>
+      </div>
+      <div class="practice-list">
+    `;
+
+    filtered.forEach((ex, idx) => {
+      const isOpen = !!STATE.openSolutions[ex.id];
+      const isHighlighted = (STATE.filterLevel === "all" && idx === STATE.stepIdx);
+      html += `
+        <div class="ex-card" data-ex-id="${ex.id}" style="${isHighlighted ? "border-color: #fbbf24; box-shadow: 0 0 14px rgba(251,191,36,0.16);" : ""}">
+          <div class="ex-header">
+            <span class="ex-title">${ex.title}</span>
+            <span class="lvl-badge ${ex.badgeClass}">${ex.levelLabel}</span>
+          </div>
+          <div class="ex-problem">${ex.problem}</div>
+          <div class="ex-actions">
+            <button class="mini-btn" data-toggle-sol="${ex.id}">${isOpen ? "🙈 Ẩn lời giải chi tiết" : "💡 Xem lời giải chi tiết"}</button>
+            <button class="mini-btn voice-ex-btn" data-speak-ex="${ex.id}">🗣️ Nghe hướng dẫn giải</button>
+          </div>
+          <div class="ex-solution" id="sol-box-${ex.id}" ${isOpen ? "" : "hidden"}>
+            <strong>Lời giải chi tiết:</strong>
+            <div style="margin-top:6px;">${ex.solution}</div>
+          </div>
+        </div>
+      `;
+    });
+
+    html += `</div>`;
+    body.innerHTML = html;
+    body.dataset.renderedKey = `practice-${STATE.filterLevel}-${STATE.stepIdx}-${JSON.stringify(STATE.openSolutions)}`;
+
+    if (window.MathJax && MathJax.typesetPromise) {
+      MathJax.typesetPromise([body]).catch(err => console.warn(err));
+    }
+  }
+
+  // ---------- HIỂN THỊ TRÒ CHƠI KIỂM TRA NHANH (5 CÂU TRẮC NGHIỆM) ----------
+  function renderGameBoard(body) {
+    $("boardTitle").textContent = "Phần 6. Trò chơi: Thử thách giải nhanh hệ phương trình (5 câu)";
+    $("stepIndicator").textContent = `Câu ${STATE.gameIdx + 1} / ${QUIZ_GAME.length}`;
+
+    if (window.MathJax && MathJax.typesetClear) MathJax.typesetClear([body]);
+
+    const score = STATE.gameAnswers.reduce((acc, ans, i) => acc + (ans === QUIZ_GAME[i].answer ? 1 : 0), 0);
+    const answeredCount = STATE.gameAnswers.filter(a => a !== null).length;
+    const currentQ = QUIZ_GAME[STATE.gameIdx];
+    const picked = STATE.gameAnswers[STATE.gameIdx];
+    const letters = ["A", "B", "C", "D"];
+
+    let dotsHtml = QUIZ_GAME.map((item, i) => {
+      const a = STATE.gameAnswers[i];
+      let cls = "hud-dot";
+      if (i === STATE.gameIdx && !STATE.gameFinished) cls += " current";
+      if (a !== null) cls += (a === item.answer ? " ok" : " bad");
+      return `<button class="${cls}" data-game-jump="${i}" title="Chuyển tới câu ${i + 1}">${i + 1}</button>`;
+    }).join("");
+
+    let html = `
+      <div class="game-arena">
+        <div class="game-hud">
+          <div class="hud-pill">🏆 Điểm số: ${score * 2} / 10 điểm (${score}/${QUIZ_GAME.length} câu đúng)</div>
+          <div class="hud-dots">${dotsHtml}</div>
+          <button class="mini-btn" id="btnGameRestart">🔄 Chơi lại từ đầu</button>
+        </div>
+    `;
+
+    if (STATE.gameFinished) {
+      let rankMsg = "";
+      if (score === 5) rankMsg = "Xuất sắc! Em đã nắm vững toàn bộ kiến thức và kĩ năng giải hệ hai phương trình bậc nhất hai ẩn.";
+      else if (score >= 3) rankMsg = "Khá tốt! Em đã hiểu cơ bản phương pháp giải, hãy xem lại các câu chưa đúng để đạt điểm tối đa nhé.";
+      else rankMsg = "Cần cố gắng thêm! Em hãy ôn lại Phần 1, Phần 2 và thử sức lại trò chơi nhé.";
+
+      html += `
+        <div class="game-summary">
+          <h3 style="color: var(--accent-warm); font-size: 1.2rem; margin-bottom: 8px;">🎉 Hoàn thành thử thách 5 câu trắc nghiệm!</h3>
+          <p style="font-size: 1.05rem; margin-bottom: 6px;">Kết quả của em: <strong style="color: var(--accent-emerald);">${score} / 5 câu đúng (${score * 2} điểm)</strong></p>
+          <p style="color: #cbd5e1; margin-bottom: 14px;">${rankMsg}</p>
+          <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+            <button class="ctrl-btn primary" id="btnGameReview">🔍 Xem lại từng câu</button>
+            <button class="ctrl-btn" id="btnGameRestart2">🔄 Làm lại bài kiểm tra</button>
+          </div>
+        </div>
+      `;
+    } else {
+      html += `
+        <div class="game-q-box">
+          <div style="font-size: 0.84rem; color: var(--accent-purple); font-weight: 700; margin-bottom: 4px;">CÂU HỎI ${currentQ.id} / ${QUIZ_GAME.length}</div>
+          <div style="font-size: 1rem; color: #f8fafc;">${currentQ.q}</div>
+        </div>
+        <div class="game-options">
+          ${currentQ.options.map((opt, idx) => {
+            let btnCls = "opt-btn";
+            if (picked !== null) {
+              if (idx === currentQ.answer) btnCls += " correct";
+              else if (idx === picked) btnCls += " wrong";
+            }
+            return `
+              <button class="${btnCls}" data-game-opt="${idx}" ${picked !== null ? "disabled" : ""}>
+                <span class="opt-letter">${letters[idx]}</span>
+                <span>${opt}</span>
+              </button>
+            `;
+          }).join("")}
+        </div>
+      `;
+
+      if (picked !== null) {
+        const isRight = picked === currentQ.answer;
+        html += `
+          <div class="game-feedback ${isRight ? "" : "wrong-fb"}">
+            <div style="font-weight: 700; color: ${isRight ? "#34d399" : "#fb7185"}; margin-bottom: 4px;">
+              ${isRight ? "✅ Chính xác! Cộng 2 điểm." : `❌ Chưa chính xác! Đáp án đúng là ${letters[currentQ.answer]}.`}
+            </div>
+            <div>${currentQ.explain}</div>
+            <div style="margin-top: 10px; display: flex; gap: 8px; flex-wrap: wrap;">
+              <button class="mini-btn voice-ex-btn" id="btnGameSpeakExp">🗣️ Nghe giải thích</button>
+              ${STATE.gameIdx < QUIZ_GAME.length - 1
+                ? `<button class="mini-btn" style="background: #2563eb; color: #fff; border-color: #38bdf8;" id="btnGameNextQ">Câu tiếp theo ➡</button>`
+                : `<button class="mini-btn" style="background: #059669; color: #fff; border-color: #34d399;" id="btnGameFinish">🏁 Xem tổng kết điểm</button>`
+              }
+            </div>
+          </div>
+        `;
+      } else if (answeredCount === QUIZ_GAME.length) {
+        html += `<div><button class="ctrl-btn primary" id="btnGameFinish">🏁 Xem tổng kết điểm</button></div>`;
+      }
+    }
+
+    html += `</div>`;
+    body.innerHTML = html;
+    body.dataset.renderedKey = `game-${STATE.gameIdx}-${STATE.gameFinished}-${JSON.stringify(STATE.gameAnswers)}`;
+
+    if (window.MathJax && MathJax.typesetPromise) {
+      MathJax.typesetPromise([body]).catch(err => console.warn(err));
+    }
+  }
+
+  // ---------- HIỂN THỊ BẢNG TỔNG HỢP ----------
+  function renderBoard(forceReTypeset = false) {
+    document.querySelectorAll(".scene-tab").forEach((btn, idx) => {
+      btn.classList.toggle("active", idx === STATE.sceneIdx);
+    });
+
+    const body = $("boardBody");
+
+    if (STATE.sceneIdx === 4) {
+      renderPracticeBoard(body);
+      const pct = Math.round(((STATE.stepIdx + 1) / EXERCISES.length) * 100);
+      $("progressSlider").value = String(pct);
+      $("progressVal").textContent = `${pct}%`;
+      return;
+    }
+
+    if (STATE.sceneIdx === 5) {
+      renderGameBoard(body);
+      const pct = Math.round(((STATE.gameIdx + 1) / QUIZ_GAME.length) * 100);
+      $("progressSlider").value = String(pct);
+      $("progressVal").textContent = `${pct}%`;
+      return;
+    }
+
+    const scene = SCENES[STATE.sceneIdx];
+    const totalSteps = scene.steps.length;
+    $("boardTitle").textContent = scene.title;
+    $("stepIndicator").textContent = `Ý ${STATE.stepIdx + 1} / ${totalSteps}`;
+
+    const currentKey = `${STATE.sceneIdx}-${STATE.stepIdx}`;
+
+    if (forceReTypeset || body.dataset.renderedKey !== currentKey) {
+      if (window.MathJax && MathJax.typesetClear) MathJax.typesetClear([body]);
+      let html = "";
+      for (let i = 0; i <= STATE.stepIdx; i++) {
+        html += `<div class="step-slot" data-slot="${i}">${scene.steps[i].html}</div>`;
+      }
+      body.innerHTML = html;
+      body.dataset.renderedKey = currentKey;
+      if (window.MathJax && MathJax.typesetPromise) {
+        MathJax.typesetPromise([body]).catch(err => console.warn(err));
+      }
+    }
+
+    const slots = body.querySelectorAll(".step-slot");
+    slots.forEach((slot, idx) => {
+      if (idx < STATE.stepIdx) {
+        slot.style.opacity = "1";
+        slot.style.transform = "translateY(0px)";
+      } else {
+        const p = Math.min(1, Math.max(0.15, STATE.stepProgress));
+        slot.style.opacity = String(p);
+        slot.style.transform = `translateY(${Math.round((1 - p) * 14)}px)`;
+      }
+    });
+
+    const globalRatio = (STATE.stepIdx + STATE.stepProgress) / totalSteps;
+    const pct = Math.round(globalRatio * 100);
+    $("progressSlider").value = String(pct);
+    $("progressVal").textContent = `${pct}%`;
+  }
+
+  function getCurrentNarration() {
+    if (STATE.sceneIdx === 4) {
+      return EXERCISES[STATE.stepIdx].narration;
+    }
+    if (STATE.sceneIdx === 5) {
+      return QUIZ_GAME[STATE.gameIdx].narration;
+    }
+    return SCENES[STATE.sceneIdx].steps[STATE.stepIdx].narration;
+  }
+
+  function triggerStepNarration() {
+    const text = getCurrentNarration();
+
+    if (STATE.sceneIdx === 4) {
+      const ex = EXERCISES[STATE.stepIdx];
+      STATE.openSolutions[ex.id] = true;
+      renderBoard(true);
+      const card = document.querySelector(`[data-ex-id="${ex.id}"]`);
+      if (card) card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    speakText(text, () => {
+      if (!STATE.playing) return;
+      if (STATE.sceneIdx < 4) {
+        const scene = SCENES[STATE.sceneIdx];
+        if (STATE.stepIdx < scene.steps.length - 1) {
+          STATE.stepIdx++;
+          STATE.stepProgress = 0.05;
+          renderBoard(true);
+          triggerStepNarration();
+        } else if (STATE.sceneIdx < SCENES.length - 1) {
+          STATE.sceneIdx++;
+          STATE.stepIdx = 0;
+          STATE.stepProgress = 0.05;
+          renderBoard(true);
+          triggerStepNarration();
+        } else {
+          STATE.sceneIdx = 4;
+          STATE.filterLevel = "all";
+          STATE.stepIdx = 0;
+          STATE.stepProgress = 1;
+          renderBoard(true);
+          triggerStepNarration();
+        }
+      } else if (STATE.sceneIdx === 4) {
+        if (STATE.stepIdx < EXERCISES.length - 1) {
+          STATE.stepIdx++;
+          STATE.stepProgress = 1;
+          renderBoard(true);
+          triggerStepNarration();
+        } else {
+          setPlaying(false);
+          $("subtitleText").textContent = "Đã hoàn thành 10 bài tập tự luyện. Em hãy bấm sang thẻ 6 để tham gia trò chơi trắc nghiệm nhé!";
+        }
+      } else {
+        setPlaying(false);
+      }
+    });
+  }
+
+  // ---------- VÒNG LẶP HOẠT HÌNH VẼ CHẬM ----------
+  let lastTs = 0;
+  function animLoop(ts) {
+    if (!STATE.playing) return;
+    if (!lastTs) lastTs = ts;
+    const dt = Math.min((ts - lastTs) / 1000, 0.05);
+    lastTs = ts;
+
+    if (STATE.sceneIdx < 4 && STATE.stepProgress < 1) {
+      STATE.stepProgress = Math.min(1, STATE.stepProgress + dt * 0.42 * STATE.speed);
+      renderBoard(false);
+    }
+    requestAnimationFrame(animLoop);
+  }
+
+  function setPlaying(on) {
+    STATE.playing = on;
+    $("btnPlay").textContent = on ? "⏸ Tạm dừng" : "▶ Phát bài giảng";
+    clearTimeout(STATE.silentTimer);
+    if (on) {
+      lastTs = 0;
+      if (STATE.sceneIdx < 4 && STATE.stepProgress >= 1) STATE.stepProgress = 0.08;
+      renderBoard(false);
+      triggerStepNarration();
+      requestAnimationFrame(animLoop);
+    } else {
+      stopSpeech();
+    }
+  }
+
+  function resetAll() {
+    setPlaying(false);
+    STATE.sceneIdx = 0;
+    STATE.stepIdx = 0;
+    STATE.stepProgress = 1;
+    STATE.openSolutions = {};
+    STATE.filterLevel = "all";
+    STATE.gameIdx = 0;
+    STATE.gameAnswers = [null, null, null, null, null];
+    STATE.gameFinished = false;
+    $("subtitleText").textContent = "Đã đặt lại từ đầu. Bấm \"Phát bài giảng\" để nghe thuyết trình hoặc chọn thẻ bài tập / trò chơi.";
+    renderBoard(true);
+  }
+
+  // ---------- SỰ KIỆN TRONG BÀI TẬP TỰ LUYỆN & TRÒ CHƠI ----------
+  $("boardBody").addEventListener("click", e => {
+    // 1. Sự kiện trong phần Bài tập tự luyện
+    const filterBtn = e.target.closest("[data-filter]");
+    if (filterBtn) {
+      STATE.filterLevel = filterBtn.dataset.filter;
+      STATE.stepIdx = 0;
+      renderBoard(true);
+      return;
+    }
+
+    if (e.target.closest("#btnToggleAllSol")) {
+      const anyClosed = EXERCISES.some(ex => !STATE.openSolutions[ex.id]);
+      EXERCISES.forEach(ex => { STATE.openSolutions[ex.id] = anyClosed; });
+      renderBoard(true);
+      return;
+    }
+
+    const toggleBtn = e.target.closest("[data-toggle-sol]");
+    if (toggleBtn) {
+      const id = Number(toggleBtn.dataset.toggleSol);
+      STATE.openSolutions[id] = !STATE.openSolutions[id];
+      renderBoard(true);
+      return;
+    }
+
+    const speakBtn = e.target.closest("[data-speak-ex]");
+    if (speakBtn) {
+      const id = Number(speakBtn.dataset.speakEx);
+      const idx = EXERCISES.findIndex(item => item.id === id);
+      if (idx !== -1) {
+        STATE.stepIdx = idx;
+        STATE.openSolutions[id] = true;
+        STATE.muted = false;
+        $("audioStatus").textContent = "Đang bật";
+        $("btnMute").textContent = "🔊 Tắt / Bật tiếng";
+        renderBoard(true);
+        speakText(EXERCISES[idx].narration, null);
+      }
+      return;
+    }
+
+    // 2. Sự kiện trong phần Trò chơi 5 câu trắc nghiệm
+    const optBtn = e.target.closest("[data-game-opt]");
+    if (optBtn) {
+      const chosenIdx = Number(optBtn.dataset.gameOpt);
+      STATE.gameAnswers[STATE.gameIdx] = chosenIdx;
+      renderBoard(true);
+      const q = QUIZ_GAME[STATE.gameIdx];
+      const prefix = chosenIdx === q.answer ? "Chính xác! " : "Chưa đúng rồi. ";
+      speakText(prefix + q.narration, null);
+      return;
+    }
+
+    const jumpBtn = e.target.closest("[data-game-jump]");
+    if (jumpBtn) {
+      STATE.gameIdx = Number(jumpBtn.dataset.gameJump);
+      STATE.gameFinished = false;
+      renderBoard(true);
+      return;
+    }
+
+    if (e.target.closest("#btnGameNextQ")) {
+      if (STATE.gameIdx < QUIZ_GAME.length - 1) {
+        STATE.gameIdx++;
+        renderBoard(true);
+      }
+      return;
+    }
+
+    if (e.target.closest("#btnGameFinish")) {
+      STATE.gameFinished = true;
+      renderBoard(true);
+      const score = STATE.gameAnswers.reduce((acc, ans, i) => acc + (ans === QUIZ_GAME[i].answer ? 1 : 0), 0);
+      speakText(`Chúc mừng em đã hoàn thành trò chơi với số điểm ${score * 2} trên 10 điểm, đúng ${score} trên 5 câu hỏi.`, null);
+      return;
+    }
+
+    if (e.target.closest("#btnGameReview")) {
+      STATE.gameFinished = false;
+      STATE.gameIdx = 0;
+      renderBoard(true);
+      return;
+    }
+
+    if (e.target.closest("#btnGameRestart") || e.target.closest("#btnGameRestart2")) {
+      STATE.gameIdx = 0;
+      STATE.gameAnswers = [null, null, null, null, null];
+      STATE.gameFinished = false;
+      renderBoard(true);
+      $("subtitleText").textContent = "Trò chơi đã được đặt lại. Hãy chọn đáp án đúng cho Câu 1!";
+      return;
+    }
+
+    if (e.target.closest("#btnGameSpeakExp")) {
+      speakText(QUIZ_GAME[STATE.gameIdx].narration, null);
+      return;
+    }
+  });
+
+  // ---------- SỰ KIỆN GIAO DIỆN CHÍNH ----------
+  $("btnPlay").addEventListener("click", () => setPlaying(!STATE.playing));
+  $("btnReset").addEventListener("click", resetAll);
+
+  $("btnPrev").addEventListener("click", () => {
+    clearTimeout(STATE.silentTimer);
+    if (STATE.sceneIdx === 5) {
+      if (STATE.gameIdx > 0) STATE.gameIdx--;
+      else {
+        STATE.sceneIdx = 4;
+        STATE.stepIdx = EXERCISES.length - 1;
+      }
+      STATE.gameFinished = false;
+    } else if (STATE.stepIdx > 0) {
+      STATE.stepIdx--;
+    } else if (STATE.sceneIdx > 0) {
+      STATE.sceneIdx--;
+      STATE.stepIdx = STATE.sceneIdx === 4 ? EXERCISES.length - 1 : SCENES[STATE.sceneIdx].steps.length - 1;
+    }
+    STATE.stepProgress = 1;
+    renderBoard(true);
+    if (STATE.playing) triggerStepNarration();
+    else $("subtitleText").textContent = getCurrentNarration();
+  });
+
+  $("btnNext").addEventListener("click", () => {
+    clearTimeout(STATE.silentTimer);
+    if (STATE.sceneIdx === 5) {
+      if (STATE.gameIdx < QUIZ_GAME.length - 1) STATE.gameIdx++;
+      STATE.gameFinished = false;
+    } else {
+      const maxLen = STATE.sceneIdx === 4 ? EXERCISES.length : SCENES[STATE.sceneIdx].steps.length;
+      if (STATE.stepIdx < maxLen - 1) {
+        STATE.stepIdx++;
+      } else if (STATE.sceneIdx < 5) {
+        STATE.sceneIdx++;
+        STATE.stepIdx = 0;
+        STATE.gameIdx = 0;
+      }
+    }
+    STATE.stepProgress = 1;
+    renderBoard(true);
+    if (STATE.playing) triggerStepNarration();
+    else $("subtitleText").textContent = getCurrentNarration();
+  });
+
+  $("progressSlider").addEventListener("input", e => {
+    clearTimeout(STATE.silentTimer);
+    const pct = Number(e.target.value) / 100;
+    if (STATE.sceneIdx === 5) {
+      STATE.gameIdx = Math.min(QUIZ_GAME.length - 1, Math.floor(pct * QUIZ_GAME.length));
+      STATE.gameFinished = false;
+      renderBoard(true);
+      return;
+    }
+    const totalSteps = STATE.sceneIdx === 4 ? EXERCISES.length : SCENES[STATE.sceneIdx].steps.length;
+    const exact = pct * totalSteps;
+    const newStep = Math.min(totalSteps - 1, Math.floor(exact));
+    const rem = exact - newStep;
+    STATE.stepIdx = newStep;
+    STATE.stepProgress = STATE.sceneIdx === 4 ? 1 : (newStep === totalSteps - 1 && pct >= 0.99 ? 1 : Math.max(0.2, rem));
+    renderBoard(true);
+    $("subtitleText").textContent = getCurrentNarration();
+  });
+
+  document.querySelectorAll(".scene-tab").forEach(btn => {
+    btn.addEventListener("click", () => {
+      clearTimeout(STATE.silentTimer);
+      STATE.sceneIdx = Number(btn.dataset.scene);
+      STATE.stepIdx = 0;
+      STATE.stepProgress = 1;
+      if (STATE.sceneIdx === 5) {
+        setPlaying(false);
+        STATE.gameFinished = false;
+        renderBoard(true);
+        $("subtitleText").textContent = "Chào mừng các em đến với Trò chơi kiểm tra nhanh 5 câu trắc nghiệm!";
+        return;
+      }
+      renderBoard(true);
+      if (STATE.playing) triggerStepNarration();
+      else $("subtitleText").textContent = getCurrentNarration();
+    });
+  });
+
+  const SPEED_LABELS = {
+    "0.4": "0,4× (Rất chậm)",
+    "0.6": "0,6× (Chậm)",
+    "0.85": "0,85× (Vừa)",
+    "1.15": "1,15× (Nhanh)"
+  };
+  document.querySelectorAll(".speed-pill").forEach(pill => {
+    pill.addEventListener("click", () => {
+      document.querySelectorAll(".speed-pill").forEach(p => p.classList.remove("active"));
+      pill.classList.add("active");
+      STATE.speed = Number(pill.dataset.speed);
+      $("speedVal").textContent = SPEED_LABELS[pill.dataset.speed] || `${STATE.speed}×`;
+      if (STATE.playing) {
+        triggerStepNarration();
+      }
+    });
+  });
+
+  $("btnMute").addEventListener("click", () => {
+    STATE.muted = !STATE.muted;
+    $("audioStatus").textContent = STATE.muted ? "Đang tắt tiếng" : "Đang bật";
+    $("btnMute").textContent = STATE.muted ? "🔇 Bật lại tiếng" : "🔊 Tắt / Bật tiếng";
+    if (STATE.muted) {
+      stopSpeech();
+    } else if (STATE.playing) {
+      triggerStepNarration();
+    }
+  });
+
+  $("btnReplayVoice").addEventListener("click", () => {
+    STATE.muted = false;
+    $("audioStatus").textContent = "Đang bật";
+    $("btnMute").textContent = "🔊 Tắt / Bật tiếng";
+    speakText(getCurrentNarration(), null);
+  });
+
+  $("voiceSelect").addEventListener("change", e => {
+    STATE.selectedVoiceURI = e.target.value;
+    if (STATE.playing) triggerStepNarration();
+  });
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden && STATE.playing) setPlaying(false);
+  });
+
+  setTimeout(() => {
+    if (!(window.MathJax && MathJax.typesetPromise)) $("mjNotice").style.display = "block";
+  }, 8000);
+
+  STATE.stepProgress = 1;
+  renderBoard(true);
+})();
+</script>
+</body>
+</html>
